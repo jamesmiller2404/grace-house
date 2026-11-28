@@ -9,6 +9,7 @@ import {
   getCustomNavItems,
   getFooterContact,
   getHeaderTopBar,
+  getNewsAndSupportVisibility,
 } from "@/payload/queries";
 import "./globals.css";
 
@@ -42,11 +43,13 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [customNav, footerContact, headerTopBar] = await Promise.all([
-    getCustomNavItems(),
-    getFooterContact(),
-    getHeaderTopBar(),
-  ]);
+  const [customNav, footerContact, headerTopBar, newsAndSupportVisibility] =
+    await Promise.all([
+      getCustomNavItems(),
+      getFooterContact(),
+      getHeaderTopBar(),
+      getNewsAndSupportVisibility(),
+    ]);
 
   return (
     <html lang="en" className={`${dmSerif.variable} ${source.variable}`}>
@@ -55,6 +58,7 @@ export default async function RootLayout({
           lifeLinks={customNav.lifeLinks}
           moreLinks={customNav.moreLinks}
           topBar={headerTopBar}
+          showNewsAndSupport={newsAndSupportVisibility.isPageVisible}
         />
         {children}
         <Footer

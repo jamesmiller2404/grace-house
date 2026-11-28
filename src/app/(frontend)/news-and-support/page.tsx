@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import PressCard from "@/components/PressCard";
-import { getNewsAndSupport } from "@/payload/queries";
+import {
+  getNewsAndSupport,
+  getNewsAndSupportVisibility,
+} from "@/payload/queries";
 
 export const metadata: Metadata = {
   title: "News & Support — Grace House",
@@ -16,12 +20,25 @@ type SearchParams = {
 export default async function NewsAndSupportPage({
   searchParams,
 }: SearchParams) {
-  const { year: rawYear } = await searchParams;
-  const allItems = await getNewsAndSupport();
+  const [{ year: rawYear }, visibility] = await Promise.all([
+    searchParams,
+    getNewsAndSupportVisibility(),
+  ]);
 
-  const years = Array.from(new Set(allItems.map((item) => item.year))).sort(
-    (a, b) => b - a,
+  if (!visibility.isPageVisible) {
+    notFound();
+  }
+
+  const allItems = await getNewsAndSupport();
+  const visibleItems = allItems.filter(
+    (item) =>
+      (item.type === "news" && visibility.showNews) ||
+      (item.type === "letter" && visibility.showSupport),
   );
+
+  const years = Array.from(
+    new Set(visibleItems.map((item) => item.year)),
+  ).sort((a, b) => b - a);
 
   const selectedYear =
     rawYear && /^\d{4}$/.test(rawYear) && years.includes(Number(rawYear))
@@ -29,11 +46,15 @@ export default async function NewsAndSupportPage({
       : null;
 
   const filtered = selectedYear
-    ? allItems.filter((item) => item.year === selectedYear)
-    : allItems;
+    ? visibleItems.filter((item) => item.year === selectedYear)
+    : visibleItems;
 
-  const newsItems = filtered.filter((item) => item.type === "news");
-  const letterItems = filtered.filter((item) => item.type === "letter");
+  const newsItems = visibility.showNews
+    ? filtered.filter((item) => item.type === "news")
+    : [];
+  const letterItems = visibility.showSupport
+    ? filtered.filter((item) => item.type === "letter")
+    : [];
 
   return (
     <main className="bg-cream flex-1 px-6 py-14">

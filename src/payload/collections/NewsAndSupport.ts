@@ -97,6 +97,7 @@ export const NewsAndSupport: CollectionConfig = {
     components: {
       beforeList: [
         { path: "./src/payload/components/DashboardListButton.tsx" },
+        { path: "./src/payload/collections/NewsAndSupportVisibilityPanel.tsx" },
       ],
     },
   },

@@ -21,6 +21,7 @@ import { HomeLayout } from "@/payload/globals/HomeLayout";
 import { Header } from "@/payload/globals/Header";
 import { ContactInfo } from "@/payload/globals/ContactInfo";
 import { Footer } from "@/payload/globals/Footer";
+import { NewsAndSupportSettings } from "@/payload/globals/NewsAndSupportSettings";
 import { Faq } from "@/payload/collections/Faq";
 import { FeedingTheStreets } from "@/payload/collections/FeedingTheStreets";
 import { NewsAndSupport } from "@/payload/collections/NewsAndSupport";
@@ -74,7 +75,7 @@ export default buildConfig({
     Users,
     AdminNotifications,
   ],
-  globals: [HomeLayout, Header, Footer, ContactInfo],
+  globals: [HomeLayout, Header, Footer, ContactInfo, NewsAndSupportSettings],
   serverURL: siteURL,
   cors: trustedOrigins,
   csrf: trustedOrigins,

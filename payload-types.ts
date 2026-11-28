@@ -120,12 +120,14 @@ export interface Config {
     header: Header;
     footer: Footer;
     'contact-info': ContactInfo;
+    'news-and-support-settings': NewsAndSupportSetting;
   };
   globalsSelect: {
     'home-layout': HomeLayoutSelect<false> | HomeLayoutSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'contact-info': ContactInfoSelect<false> | ContactInfoSelect<true>;
+    'news-and-support-settings': NewsAndSupportSettingsSelect<false> | NewsAndSupportSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -2088,6 +2090,18 @@ export interface ContactInfo {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news-and-support-settings".
+ */
+export interface NewsAndSupportSetting {
+  id: number;
+  pageEnabled?: boolean | null;
+  showNews?: boolean | null;
+  showSupport?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-layout_select".
  */
 export interface HomeLayoutSelect<T extends boolean = true> {
@@ -2191,6 +2205,18 @@ export interface ContactInfoSelect<T extends boolean = true> {
         value?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news-and-support-settings_select".
+ */
+export interface NewsAndSupportSettingsSelect<T extends boolean = true> {
+  pageEnabled?: T;
+  showNews?: T;
+  showSupport?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

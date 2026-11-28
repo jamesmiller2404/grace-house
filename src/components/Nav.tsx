@@ -116,10 +116,12 @@ export default function Nav({
   lifeLinks = [],
   moreLinks = [],
   topBar = headerTopBarDefaults,
+  showNewsAndSupport = true,
 }: {
   lifeLinks?: CustomNavLink[];
   moreLinks?: CustomNavLink[];
   topBar?: HeaderTopBarContent;
+  showNewsAndSupport?: boolean;
 }) {
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
   const topBarContainerRef = useRef<HTMLDivElement>(null);
@@ -127,13 +129,23 @@ export default function Nav({
   const centerMeasureRef = useRef<HTMLDivElement>(null);
   const rightMeasureRef = useRef<HTMLDivElement>(null);
   const [topBarWrapped, setTopBarWrapped] = useState(false);
+  const [suppressedDropdown, setSuppressedDropdown] = useState<string | null>(null);
 
   const nav: Array<{
     label: string;
     href?: string;
     children?: Array<{ label: string; href: string }>;
   }> = [
-    ...site.nav,
+    ...site.nav.map((item) =>
+      item.children && !showNewsAndSupport
+        ? {
+            ...item,
+            children: item.children.filter(
+              (child) => child.href !== "/news-and-support",
+            ),
+          }
+        : item,
+    ),
     {
       label: "Life at Grace House",
       children: lifeLinks.map((link) => ({
@@ -390,9 +402,22 @@ export default function Nav({
           >
             {nav.map((l) =>
               l.children ? (
-                <div key={l.label} className="group relative">
+                <div
+                  key={l.label}
+                  className="group relative"
+                  onMouseLeave={() =>
+                    setSuppressedDropdown((prev) =>
+                      prev === l.label ? null : prev,
+                    )
+                  }
+                >
                   <button
                     type="button"
+                    onClick={() =>
+                      setSuppressedDropdown((prev) =>
+                        prev === l.label ? null : prev,
+                      )
+                    }
                     className="border-cream/25 text-cream/90 hover:text-lift flex cursor-pointer items-center gap-1 rounded-md border px-2 py-1 font-sans font-medium whitespace-nowrap focus-visible:outline-lift focus-visible:outline-2 focus-visible:outline-offset-2 xl:gap-1.5 xl:px-3 xl:py-1.5"
                   >
                     {l.label}
@@ -400,7 +425,9 @@ export default function Nav({
                       aria-hidden="true"
                       viewBox="0 0 20 20"
                       fill="currentColor"
-                      className="h-4 w-4 shrink-0 transition-transform group-hover:rotate-180"
+                      className={`h-4 w-4 shrink-0 transition-transform ${
+                        suppressedDropdown === l.label ? "" : "group-hover:rotate-180"
+                      }`}
                     >
                       <path
                         fillRule="evenodd"
@@ -409,13 +436,25 @@ export default function Nav({
                       />
                     </svg>
                   </button>
-                  <div className="invisible absolute right-0 top-full z-20 pt-2 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div
+                    className={`invisible absolute right-0 top-full z-20 pt-2 opacity-0 transition-opacity duration-150 ${
+                      suppressedDropdown === l.label
+                        ? "pointer-events-none"
+                        : "group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+                    }`}
+                  >
                     <div className="bg-anchor ring-cream/20 w-56 rounded-md p-2 shadow-lg ring-1">
                       {l.children.length > 0 ? (
                         l.children.map((c) => (
                           <Link
                             key={c.href}
                             href={c.href}
+                            onClick={() => {
+                              setSuppressedDropdown(l.label);
+                              if (document.activeElement instanceof HTMLElement) {
+                                document.activeElement.blur();
+                              }
+                            }}
                             className="text-cream/90 hover:bg-cream/10 hover:text-lift block rounded-md px-3 py-2 font-sans text-base font-medium"
                           >
                             {c.label}

@@ -1442,6 +1442,54 @@ export const getNewsAndSupport = cache(
   },
 );
 
+export type NewsAndSupportVisibility = {
+  pageEnabled: boolean;
+  showNews: boolean;
+  showSupport: boolean;
+  /** True only when the page is enabled AND at least one section is enabled. */
+  isPageVisible: boolean;
+};
+
+/**
+ * Visibility settings for the /news-and-support page from the
+ * `news-and-support-settings` global. Defaults to everything visible if not
+ * yet configured.
+ */
+export const getNewsAndSupportVisibility = cache(
+  async (): Promise<NewsAndSupportVisibility> => {
+    await connection();
+    const payload = await getPayload({ config });
+    try {
+      const doc = (await payload.findGlobal({
+        slug: "news-and-support-settings" as never,
+        depth: 0,
+      })) as {
+        pageEnabled?: boolean | null;
+        showNews?: boolean | null;
+        showSupport?: boolean | null;
+      };
+
+      const pageEnabled = doc?.pageEnabled !== false;
+      const showNews = doc?.showNews !== false;
+      const showSupport = doc?.showSupport !== false;
+
+      return {
+        pageEnabled,
+        showNews,
+        showSupport,
+        isPageVisible: pageEnabled && (showNews || showSupport),
+      };
+    } catch {
+      return {
+        pageEnabled: true,
+        showNews: true,
+        showSupport: true,
+        isPageVisible: true,
+      };
+    }
+  },
+);
+
 /**
  * Site-wide header top utility bar configuration from the `header` global
  * (/admin/globals/header). Falls back to `headerTopBarDefaults` before the

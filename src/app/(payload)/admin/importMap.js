@@ -57,6 +57,7 @@ import { default as default_2cca5cc940b58ed57d9c98c3075e0d7d } from '../../../..
 import { default as default_3baff53da50f9c5ccb5f6c18d399aca9 } from '../../../../src/payload/collections/CustomPages/CancelToDashboardButton.tsx'
 import { default as default_17ca3f6b2636ac0759afd28b5fbd9451 } from '../../../../src/payload/collections/CustomPages/DoneToListButton.tsx'
 import { default as default_58e59a9c023b9646ed7227811de2e9fa } from '../../../../src/payload/collections/CustomPages/EditView.tsx'
+import { default as default_91365598db64bf7534ffb79652e3a2c0 } from '../../../../src/payload/collections/NewsAndSupportVisibilityPanel.tsx'
 import { default as default_cbedc06d0c6a24fd7af3c10e92f850b2 } from '../../../../src/payload/collections/MediaVideoField.tsx'
 import { default as default_1a8422613ec1c5c50d9e7d1e9d6fa5c4 } from '../../../../src/payload/collections/MediaDownloadCell.tsx'
 import { default as default_c8ad4c18c750a643537cc845c379b91a } from '../../../../src/payload/collections/MediaLiveStatusCell.tsx'
@@ -181,6 +182,7 @@ export const importMap = {
   "./src/payload/collections/CustomPages/CancelToDashboardButton.tsx#default": default_3baff53da50f9c5ccb5f6c18d399aca9,
   "./src/payload/collections/CustomPages/DoneToListButton.tsx#default": default_17ca3f6b2636ac0759afd28b5fbd9451,
   "./src/payload/collections/CustomPages/EditView.tsx#default": default_58e59a9c023b9646ed7227811de2e9fa,
+  "./src/payload/collections/NewsAndSupportVisibilityPanel.tsx#default": default_91365598db64bf7534ffb79652e3a2c0,
   "./src/payload/collections/MediaVideoField.tsx#default": default_cbedc06d0c6a24fd7af3c10e92f850b2,
   "./src/payload/collections/MediaDownloadCell.tsx#default": default_1a8422613ec1c5c50d9e7d1e9d6fa5c4,
   "./src/payload/collections/MediaLiveStatusCell.tsx#default": default_c8ad4c18c750a643537cc845c379b91a,
