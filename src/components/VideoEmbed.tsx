@@ -10,6 +10,11 @@ type YTPlayerInstance = {
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   getCurrentTime: () => number;
   getDuration: () => number;
+  getVolume: () => number;
+  setVolume: (volume: number) => void;
+  mute: () => void;
+  unMute: () => void;
+  isMuted: () => boolean;
   loadModule?: (module: string) => void;
   unloadModule?: (module: string) => void;
   setOption?: (module: string, option: string, value: unknown) => void;
@@ -45,10 +50,17 @@ type VimeoPlayerInstance = {
   getDuration: () => Promise<number>;
   getVideoWidth: () => Promise<number>;
   getVideoHeight: () => Promise<number>;
+  getVolume: () => Promise<number>;
+  setVolume: (volume: number) => Promise<number>;
+  getMuted: () => Promise<boolean>;
+  setMuted: (muted: boolean) => Promise<boolean>;
   getTextTracks?: () => Promise<VimeoTextTrack[]>;
   enableTextTrack?: (language: string, kind?: string) => Promise<unknown>;
   disableTextTrack?: () => Promise<void>;
-  on: (event: string, callback: (data?: { seconds?: number; duration?: number }) => void) => void;
+  on: (
+    event: string,
+    callback: (data?: { seconds?: number; duration?: number; volume?: number }) => void,
+  ) => void;
   destroy: () => Promise<void>;
 };
 
@@ -152,6 +164,44 @@ function formatTime(seconds: number): string {
   return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
+const AUDIO_PREFS_KEY = "gh-video-audio-prefs";
+
+type SavedAudioPrefs = {
+  volume: number;
+  muted: boolean;
+};
+
+function readSavedAudioPrefs(): SavedAudioPrefs | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(AUDIO_PREFS_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { volume?: unknown; muted?: unknown };
+    if (typeof parsed?.volume !== "number" || !Number.isFinite(parsed.volume)) {
+      return null;
+    }
+    return {
+      volume: Math.max(0, Math.min(100, Math.round(parsed.volume))),
+      muted: Boolean(parsed.muted),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveAudioPrefs(volume: number, muted: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    const clamped = Math.max(0, Math.min(100, Math.round(volume)));
+    window.localStorage.setItem(
+      AUDIO_PREFS_KEY,
+      JSON.stringify({ volume: clamped, muted }),
+    );
+  } catch {
+    // Ignore storage errors (e.g. private browsing / quota).
+  }
+}
+
 export type VideoEmbedProps = {
   videoUrl: string;
   caption?: string;
@@ -172,11 +222,15 @@ export default function VideoEmbed({
   const vimeoPlayerRef = useRef<VimeoPlayerInstance | null>(null);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef(false);
+  const volumeDraggingRef = useRef(false);
+  const lastVolumeRef = useRef(100);
 
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(100);
+  const [muted, setMuted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [captionsOn, setCaptionsOn] = useState(false);
   const [vimeoTracks, setVimeoTracks] = useState<VimeoTextTrack[]>([]);
@@ -229,8 +283,31 @@ export default function VideoEmbed({
         events: {
           onReady: () => {
             if (cancelled || !ytPlayerRef.current) return;
+            const yt = ytPlayerRef.current;
+            const saved = readSavedAudioPrefs();
+            if (saved) {
+              const targetVol = saved.volume > 0 ? saved.volume : 100;
+              lastVolumeRef.current = targetVol;
+              if (saved.muted || saved.volume === 0) {
+                yt.setVolume(targetVol);
+                yt.mute();
+                setVolume(targetVol);
+                setMuted(true);
+              } else {
+                yt.unMute();
+                yt.setVolume(targetVol);
+                setVolume(targetVol);
+                setMuted(false);
+              }
+            } else {
+              const initialVol = Math.max(0, Math.min(100, Math.round(yt.getVolume())));
+              const initialMuted = yt.isMuted() || initialVol === 0;
+              if (initialVol > 0) lastVolumeRef.current = initialVol;
+              setVolume(initialVol);
+              setMuted(initialMuted);
+            }
             setReady(true);
-            setDuration(ytPlayerRef.current.getDuration() || 0);
+            setDuration(yt.getDuration() || 0);
           },
           onStateChange: (event) => {
             if (cancelled) return;
@@ -274,7 +351,9 @@ export default function VideoEmbed({
         player.getVideoWidth().catch(() => 0),
         player.getVideoHeight().catch(() => 0),
         player.getTextTracks ? player.getTextTracks().catch(() => []) : Promise.resolve([]),
-      ]).then(([dur, w, h, tracks]) => {
+        player.getVolume().catch(() => 1),
+        player.getMuted().catch(() => false),
+      ]).then(([dur, w, h, tracks, initialVimeoVol, initialVimeoMuted]) => {
         if (!cancelled) {
           if (Number.isFinite(dur) && dur > 0) setDuration(dur);
           if (w > 0 && h > 0) setAspectRatio(w / h);
@@ -282,7 +361,42 @@ export default function VideoEmbed({
             setVimeoTracks(tracks);
             setCaptionsOn(tracks.some((t) => t.mode === "showing"));
           }
+          const saved = readSavedAudioPrefs();
+          if (saved) {
+            const targetVol = saved.volume > 0 ? saved.volume : 100;
+            lastVolumeRef.current = targetVol;
+            if (saved.muted || saved.volume === 0) {
+              setVolume(targetVol);
+              setMuted(true);
+              void player.setMuted(true).catch(() => undefined);
+            } else {
+              setVolume(targetVol);
+              setMuted(false);
+              void player.setMuted(false).catch(() => undefined);
+              void player.setVolume(targetVol / 100).catch(() => undefined);
+            }
+          } else {
+            const pct = Math.max(0, Math.min(100, Math.round(initialVimeoVol * 100)));
+            const isMuted = Boolean(initialVimeoMuted) || pct === 0;
+            if (pct > 0) lastVolumeRef.current = pct;
+            setVolume(pct > 0 ? pct : 100);
+            setMuted(isMuted);
+          }
           setReady(true);
+        }
+      });
+
+      player.on("volumechange", (data) => {
+        if (cancelled || volumeDraggingRef.current) return;
+        if (typeof data?.volume === "number") {
+          const pct = Math.max(0, Math.min(100, Math.round(data.volume * 100)));
+          if (pct === 0) {
+            setMuted(true);
+          } else {
+            lastVolumeRef.current = pct;
+            setVolume(pct);
+            setMuted(false);
+          }
         }
       });
 
@@ -389,6 +503,79 @@ export default function VideoEmbed({
       void vimeoPlayerRef.current?.setCurrentTime(nextSeconds);
     }
   };
+
+  const handleVolumeChange = (rawVolume: number) => {
+    const next = Math.max(0, Math.min(100, Math.round(rawVolume)));
+    if (next > 0) {
+      lastVolumeRef.current = next;
+      setVolume(next);
+      setMuted(false);
+      saveAudioPrefs(next, false);
+      if (!ready) return;
+      if (parsed.provider === "youtube") {
+        const yt = ytPlayerRef.current;
+        if (!yt) return;
+        yt.unMute();
+        yt.setVolume(next);
+      } else {
+        const vimeo = vimeoPlayerRef.current;
+        if (!vimeo) return;
+        void vimeo.setMuted(false).catch(() => undefined);
+        void vimeo.setVolume(next / 100).catch(() => undefined);
+      }
+      return;
+    }
+
+    const savedRestore = lastVolumeRef.current > 0 ? lastVolumeRef.current : 100;
+    setVolume(0);
+    setMuted(true);
+    saveAudioPrefs(savedRestore, true);
+    if (!ready) return;
+    if (parsed.provider === "youtube") {
+      const yt = ytPlayerRef.current;
+      if (!yt) return;
+      yt.setVolume(0);
+      yt.mute();
+    } else {
+      const vimeo = vimeoPlayerRef.current;
+      if (!vimeo) return;
+      void vimeo.setMuted(true).catch(() => undefined);
+      void vimeo.setVolume(0).catch(() => undefined);
+    }
+  };
+
+  const toggleMute = () => {
+    if (!ready) return;
+    if (muted || volume === 0) {
+      const restored = lastVolumeRef.current > 0 ? lastVolumeRef.current : 100;
+      setMuted(false);
+      setVolume(restored);
+      saveAudioPrefs(restored, false);
+      if (parsed.provider === "youtube") {
+        const yt = ytPlayerRef.current;
+        if (!yt) return;
+        yt.unMute();
+        yt.setVolume(restored);
+      } else {
+        const vimeo = vimeoPlayerRef.current;
+        if (!vimeo) return;
+        void vimeo.setMuted(false).catch(() => undefined);
+        void vimeo.setVolume(restored / 100).catch(() => undefined);
+      }
+      return;
+    }
+
+    lastVolumeRef.current = volume;
+    setMuted(true);
+    saveAudioPrefs(volume, true);
+    if (parsed.provider === "youtube") {
+      ytPlayerRef.current?.mute();
+    } else {
+      void vimeoPlayerRef.current?.setMuted(true).catch(() => undefined);
+    }
+  };
+
+  const effectiveVolume = muted ? 0 : volume;
 
   const toggleCaptions = () => {
     if (!ready) return;
@@ -561,6 +748,122 @@ export default function VideoEmbed({
           <span className="ml-auto font-mono text-xs whitespace-nowrap text-[#dad5dd] sm:ml-0 sm:min-w-[78px] sm:text-right">
             {formatTime(currentTime)} / {formatTime(duration)}
           </span>
+
+          <div
+            className="flex shrink-0 items-center gap-1.5"
+            style={{
+              display: "flex",
+              flexShrink: 0,
+              alignItems: "center",
+              gap: "6px",
+            }}
+          >
+            <button
+              type="button"
+              disabled={!ready}
+              onClick={toggleMute}
+              aria-pressed={effectiveVolume === 0}
+              aria-label={effectiveVolume === 0 ? "Unmute video" : "Mute video"}
+              title={effectiveVolume === 0 ? "Unmute" : "Mute"}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#4a405c] bg-[#261e32] text-[#f5f1ea] transition hover:border-[#c9a45c] disabled:opacity-50"
+              style={{
+                display: "inline-flex",
+                height: "32px",
+                width: "32px",
+                flexShrink: 0,
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: "4px",
+                border:
+                  effectiveVolume === 0
+                    ? "1px solid #c9a45c"
+                    : "1px solid #4a405c",
+                background: effectiveVolume === 0 ? "#c9a45c" : "#261e32",
+                color: effectiveVolume === 0 ? "#141118" : "#f5f1ea",
+                cursor: ready ? "pointer" : "not-allowed",
+              }}
+            >
+              {effectiveVolume === 0 ? (
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <line x1="23" y1="9" x2="17" y2="15" />
+                  <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+              ) : effectiveVolume < 50 ? (
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+              ) : (
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+              )}
+            </button>
+
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={1}
+              value={effectiveVolume}
+              disabled={!ready}
+              aria-label="Volume"
+              aria-valuetext={
+                effectiveVolume === 0 ? "Muted" : `${effectiveVolume}%`
+              }
+              onPointerDown={() => {
+                volumeDraggingRef.current = true;
+              }}
+              onPointerUp={() => {
+                volumeDraggingRef.current = false;
+              }}
+              onPointerCancel={() => {
+                volumeDraggingRef.current = false;
+              }}
+              onChange={(event) =>
+                handleVolumeChange(Number(event.currentTarget.value))
+              }
+              className="h-1.5 w-16 cursor-pointer accent-[#c9a45c] disabled:opacity-50 sm:w-20"
+              style={{
+                width: "72px",
+                accentColor: "#c9a45c",
+                cursor: ready ? "pointer" : "not-allowed",
+              }}
+            />
+          </div>
 
           {canToggleCaptions && (
             <button
