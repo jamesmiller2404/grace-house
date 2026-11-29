@@ -277,7 +277,7 @@ const NewsAndSupportVisibilityPanel: React.FC<BeforeListClientProps> = () => {
           color: var(--theme-elevation-600);
         }
         .gh-ns-visibility__saved {
-          color: #86efac;
+          color: var(--gh-success-text, #86efac);
         }
         .gh-ns-visibility__badge {
           display: inline-flex;
@@ -289,14 +289,14 @@ const NewsAndSupportVisibilityPanel: React.FC<BeforeListClientProps> = () => {
           white-space: nowrap;
         }
         .gh-ns-visibility__badge.is-live {
-          background: #1f3a2e;
-          border: 1px solid #2f6b4f;
-          color: #a7f3d0;
+          background: var(--gh-success-bg, #1f3a2e);
+          border: 1px solid var(--gh-success-border, #2f6b4f);
+          color: var(--gh-success-text, #a7f3d0);
         }
         .gh-ns-visibility__badge.is-hidden {
-          background: #3a2323;
-          border: 1px solid #6b3434;
-          color: #fecaca;
+          background: var(--gh-danger-bg, #3a2323);
+          border: 1px solid var(--gh-danger-border, #6b3434);
+          color: var(--gh-danger-text, #fecaca);
         }
         .gh-ns-visibility__grid {
           display: grid;
@@ -369,16 +369,16 @@ const NewsAndSupportVisibilityPanel: React.FC<BeforeListClientProps> = () => {
           margin: 12px 0 0;
           padding: 8px 12px;
           border-radius: 6px;
-          border: 1px solid #6b5324;
-          background: #332814;
-          color: #fde68a;
+          border: 1px solid var(--gh-warning-border, #6b5324);
+          background: var(--gh-warning-bg, #332814);
+          color: var(--gh-warning-text, #fde68a);
           font-size: 12px;
           line-height: 1.4;
         }
         .gh-ns-visibility__error {
           margin: 10px 0 0;
           font-size: 12px;
-          color: #fca5a5;
+          color: var(--gh-danger-text, #fca5a5);
         }
         @media (max-width: 900px) {
           .gh-ns-visibility__grid {

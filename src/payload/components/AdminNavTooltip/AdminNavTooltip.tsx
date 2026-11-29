@@ -67,6 +67,12 @@ const css = `
   transform: translateY(4px);
   transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
 }
+html[data-theme='light'] .gh-admin-tooltip {
+  background: #261e32;
+  color: #f5f1ea;
+  border-color: #c49a45;
+  box-shadow: 0 8px 24px rgba(29, 22, 38, 0.25);
+}
 .gh-admin-tooltip.visible {
   opacity: 1;
   visibility: visible;

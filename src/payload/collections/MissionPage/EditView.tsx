@@ -34,27 +34,18 @@ import React from "react";
  * Payload applies to its text inputs.
  */
 const css = `
-/* The Mission Page form palette. The values on .gh-mission-edit are the DARK
-   scheme (the original mockup); the html[data-theme='light'] block below
-   repaints the same variables for the Light theme. */
+/* The Mission Page form palette — derives both Dark and Light themes from
+   the shared semantic tokens in src/app/(payload)/custom.css. */
 .gh-mission-edit {
-  --gh-mission-bg: #141118; /* page background */
-  --gh-mission-frame: #1d1825; /* the rounded form frame */
-  --gh-mission-field: #100d14; /* text field boxes */
-  --gh-mission-field-text: #f6f3eb; /* text typed into the fields */
-  --gh-mission-text: #f6f3eb; /* labels, general text */
-  --gh-mission-help: #b8afc4; /* field helper text */
+  --gh-mission-bg: var(--theme-bg, #141118);
+  --gh-mission-frame: var(--gh-surface-card, #1d1825);
+  --gh-mission-field: var(--gh-surface-input, #100d14);
+  --gh-mission-field-text: var(--gh-text-primary, #f6f3eb);
+  --gh-mission-text: var(--gh-text-primary, #f6f3eb);
+  --gh-mission-help: var(--gh-text-muted, #b8afc4);
   background: var(--gh-mission-bg);
   min-height: 100%;
   padding-bottom: 40px;
-}
-html[data-theme='light'] .gh-mission-edit {
-  --gh-mission-bg: #bab3d2;
-  --gh-mission-frame: #bbc0ff;
-  --gh-mission-field: #8787a9;
-  --gh-mission-field-text: #525267;
-  --gh-mission-text: #000000;
-  --gh-mission-help: #525267;
 }
 /* The rounded frame that holds every form field. The document meta
    (breadcrumb, Last Modified / Created, Save) renders above this wrapper,
@@ -62,7 +53,7 @@ html[data-theme='light'] .gh-mission-edit {
 .gh-mission-edit .collection-edit__main-wrapper {
   background: var(--gh-mission-frame);
   border: 1px solid var(--gh-border-subtle, #312a3d);
-  box-shadow: 0 8px 30px rgba(6, 4, 10, 0.4);
+  box-shadow: var(--gh-shadow-frame, 0 8px 30px rgba(6, 4, 10, 0.4));
   border-radius: 16px;
   margin-top: 12px;
   padding: 28px;
@@ -97,7 +88,7 @@ html[data-theme='light'] .gh-mission-edit {
 .gh-mission-edit input:not([type="checkbox"]):not([type="radio"]),
 .gh-mission-edit textarea {
   background: var(--gh-mission-field) !important;
-  border: 1px solid var(--gh-mission-field) !important;
+  border: 1px solid var(--gh-border-subtle, #312a3d) !important;
   border-radius: 8px !important;
   color: var(--gh-mission-field-text);
 }

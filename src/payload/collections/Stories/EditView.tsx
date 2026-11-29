@@ -35,36 +35,22 @@ import React from "react";
  * used by the custom ImagePosition field component.
  */
 const css = `
-/* The Stories form palette. The values on .gh-stories-edit are the DARK scheme
-   (the original mockup); the html[data-theme='light'] block below repaints
-   the same variables for the Light theme. --gh-ev-placeholder is the variable
-   the shared ImagePosition field component reads for its preview gradient. */
+/* The Stories form palette — derives both Dark and Light themes from
+   the shared semantic tokens in src/app/(payload)/custom.css. */
 .gh-stories-edit {
-  --gh-st-bg: #141118; /* page background */
-  --gh-st-frame: #1d1825; /* the rounded form frame */
-  --gh-st-field: #100d14; /* text field boxes */
-  --gh-st-field-text: #f6f3eb; /* text typed into the fields */
-  --gh-st-text: #f6f3eb; /* labels, menu options, general text */
-  --gh-st-menu: #241f2d; /* select dropdown options menu */
-  --gh-st-hover: #32243f; /* dropdown hover / current option */
-  --gh-st-upload: #261e32; /* Upload / Choose from Media buttons */
-  --gh-st-help: #b8afc4; /* field helper text */
-  --gh-ev-placeholder: linear-gradient(126deg, #32243f, #141118); /* image preview */
+  --gh-st-bg: var(--theme-bg, #141118);
+  --gh-st-frame: var(--gh-surface-card, #1d1825);
+  --gh-st-field: var(--gh-surface-input, #100d14);
+  --gh-st-field-text: var(--gh-text-primary, #f6f3eb);
+  --gh-st-text: var(--gh-text-primary, #f6f3eb);
+  --gh-st-menu: var(--theme-elevation-100, #241f2d);
+  --gh-st-hover: var(--gh-aubergine, #32243f);
+  --gh-st-upload: var(--gh-aubergine-soft, #261e32);
+  --gh-st-help: var(--gh-text-muted, #b8afc4);
+  --gh-ev-placeholder: var(--gh-placeholder-gradient, linear-gradient(126deg, #32243f, #141118));
   background: var(--gh-st-bg);
   min-height: 100%;
   padding-bottom: 40px;
-}
-html[data-theme='light'] .gh-stories-edit {
-  --gh-st-bg: #bab3d2;
-  --gh-st-frame: #bbc0ff;
-  --gh-st-field: #8787a9;
-  --gh-st-field-text: #525267;
-  --gh-st-text: #000000;
-  --gh-st-menu: #bbc0ff;
-  --gh-st-hover: #8787a9;
-  --gh-st-upload: #717dbc;
-  --gh-st-help: #525267;
-  --gh-ev-placeholder: linear-gradient(126deg, #c4bedd, #8787a9);
 }
 /* The rounded frame that holds every form field. The document meta
    (breadcrumb, Last Modified / Created, Save) renders above this wrapper,
@@ -72,7 +58,7 @@ html[data-theme='light'] .gh-stories-edit {
 .gh-stories-edit .collection-edit__main-wrapper {
   background: var(--gh-st-frame);
   border: 1px solid var(--gh-border-subtle, #312a3d);
-  box-shadow: 0 8px 30px rgba(6, 4, 10, 0.4);
+  box-shadow: var(--gh-shadow-frame, 0 8px 30px rgba(6, 4, 10, 0.4));
   border-radius: 16px;
   margin-top: 12px;
   padding: 28px;
@@ -150,7 +136,7 @@ html[data-theme='light'] .gh-stories-edit {
 .gh-stories-edit input:not([type="checkbox"]):not([type="radio"]),
 .gh-stories-edit textarea {
   background: var(--gh-st-field) !important;
-  border: 1px solid var(--gh-st-field) !important;
+  border: 1px solid var(--gh-border-subtle, #312a3d) !important;
   border-radius: 8px !important;
   color: var(--gh-st-field-text);
 }
@@ -163,7 +149,7 @@ html[data-theme='light'] .gh-stories-edit {
    classes, like the Events Status dropdown. */
 .gh-stories-edit .rs__control {
   background: var(--gh-st-field);
-  border-color: var(--gh-st-field);
+  border-color: var(--gh-border-subtle, #312a3d);
   border-radius: 8px;
   color: var(--gh-st-field-text);
 }
@@ -429,7 +415,7 @@ html[data-theme='light'] .gh-stories-edit {
   align-items: center;
   justify-content: center;
   padding: 18px;
-  background: rgba(10, 8, 14, 0.85);
+  background: var(--gh-backdrop, rgba(10, 8, 14, 0.85));
   backdrop-filter: blur(4px);
 }
 .gh-story-preview-dialog {
@@ -442,7 +428,7 @@ html[data-theme='light'] .gh-stories-edit {
   border: 1px solid var(--gh-border-strong, #4a405c);
   border-radius: 12px;
   background: var(--theme-elevation-50, #1c1823);
-  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.65);
+  box-shadow: var(--gh-shadow-modal, 0 18px 70px rgba(0, 0, 0, 0.65));
 }
 .gh-story-preview-toolbar {
   display: flex;
@@ -512,7 +498,7 @@ html[data-theme='light'] .gh-stories-edit {
   min-height: 0;
   overflow: auto;
   padding: 14px;
-  background: #221d2b;
+  background: var(--gh-preview-stage, #221d2b);
 }
 .gh-story-preview-frame {
   display: block;

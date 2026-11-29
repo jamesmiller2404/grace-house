@@ -28,28 +28,18 @@ import React from "react";
  * panel.
  */
 const css = `
-/* The Media form palette. The values on .gh-media-edit are the DARK scheme
-   (the original mockup); the html[data-theme='light'] block below repaints
-   the same variables for the Light theme. */
+/* The Media form palette — derives both Dark and Light themes from
+   the shared semantic tokens in src/app/(payload)/custom.css. */
 .gh-media-edit {
-  --gh-ev-bg: #141118; /* page background */
-  --gh-ev-frame: #1d1825; /* the rounded form frame */
-  --gh-ev-field: #100d14; /* text field boxes */
-  --gh-ev-field-text: #f6f3eb; /* text typed into the fields */
-  --gh-ev-text: #f6f3eb; /* labels, general text */
-  --gh-ev-help: #b8afc4; /* field helper text */
+  --gh-ev-bg: var(--theme-bg, #141118);
+  --gh-ev-frame: var(--gh-surface-card, #1d1825);
+  --gh-ev-field: var(--gh-surface-input, #100d14);
+  --gh-ev-field-text: var(--gh-text-primary, #f6f3eb);
+  --gh-ev-text: var(--gh-text-primary, #f6f3eb);
+  --gh-ev-help: var(--gh-text-muted, #b8afc4);
   background: var(--gh-ev-bg);
   min-height: 100%;
   padding-bottom: 40px;
-}
-
-html[data-theme='light'] .gh-media-edit {
-  --gh-ev-bg: #bab3d2;
-  --gh-ev-frame: #bbc0ff;
-  --gh-ev-field: #8787a9;
-  --gh-ev-field-text: #525267;
-  --gh-ev-text: #000000;
-  --gh-ev-help: #525267;
 }
 
 /* The rounded frame that holds every form field. The document meta
@@ -58,7 +48,7 @@ html[data-theme='light'] .gh-media-edit {
 .gh-media-edit .collection-edit__main-wrapper {
   background: var(--gh-ev-frame);
   border: 1px solid var(--gh-border-subtle, #312a3d);
-  box-shadow: 0 8px 30px rgba(6, 4, 10, 0.4);
+  box-shadow: var(--gh-shadow-frame, 0 8px 30px rgba(6, 4, 10, 0.4));
   border-radius: 16px;
   margin-top: 12px;
   padding: 28px;

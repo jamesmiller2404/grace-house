@@ -57,14 +57,14 @@ const css = `
 .gh-hero-edit .gh-story-preview-backdrop {
   position: fixed; z-index: 100000; inset: 0; display: flex;
   align-items: center; justify-content: center; padding: 18px;
-  background: rgba(10, 8, 14, 0.85);
+  background: var(--gh-backdrop, rgba(10, 8, 14, 0.85));
   backdrop-filter: blur(4px);
 }
 .gh-hero-edit .gh-story-preview-dialog {
   display: flex; flex-direction: column; width: min(1500px, 100%);
   height: min(94vh, 1100px); min-height: 0; overflow: hidden;
   border: 1px solid var(--gh-border-strong, #4a405c); border-radius: 12px; background: var(--theme-elevation-50, #1c1823);
-  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.65);
+  box-shadow: var(--gh-shadow-modal, 0 18px 70px rgba(0, 0, 0, 0.65));
 }
 .gh-hero-edit .gh-story-preview-toolbar {
   display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between;
@@ -90,7 +90,7 @@ const css = `
 .gh-hero-edit .gh-story-preview-close:hover { background: var(--gh-aubergine, #32243f); border-color: var(--gh-accent, #c9a45c); }
 .gh-hero-edit .gh-story-preview-stage {
   display: flex; flex: 1 1 auto; justify-content: center; min-height: 0;
-  overflow: auto; padding: 14px; background: #221d2b;
+  overflow: auto; padding: 14px; background: var(--gh-preview-stage, #221d2b);
 }
 .gh-hero-edit .gh-story-preview-frame {
   display: block; flex: 0 0 auto; height: 100%; min-height: 500px; max-width: 100%;
@@ -107,29 +107,19 @@ const css = `
   .gh-hero-edit .gh-story-preview-frame { min-height: 420px; }
 }
 
-/* The Hero form palette. The values on .gh-hero-edit are the DARK scheme
-   (the original mockup); the html[data-theme='light'] block below repaints
-   the same variables for the Light theme. */
+/* The Hero form palette — derives both Dark and Light themes from
+   the shared semantic tokens in src/app/(payload)/custom.css. */
 .gh-hero-edit {
-  --gh-hero-bg: #141118; /* page background */
-  --gh-hero-frame: #1d1825; /* the rounded form frame */
-  --gh-hero-field: #100d14; /* text field boxes */
-  --gh-hero-field-text: #f6f3eb; /* text typed into the fields */
-  --gh-hero-text: #f6f3eb; /* labels, general text */
-  --gh-hero-upload: #261e32; /* Upload / Choose from Media buttons */
-  --gh-hero-help: #b8afc4; /* field helper text */
+  --gh-hero-bg: var(--theme-bg, #141118);
+  --gh-hero-frame: var(--gh-surface-card, #1d1825);
+  --gh-hero-field: var(--gh-surface-input, #100d14);
+  --gh-hero-field-text: var(--gh-text-primary, #f6f3eb);
+  --gh-hero-text: var(--gh-text-primary, #f6f3eb);
+  --gh-hero-upload: var(--gh-aubergine-soft, #261e32);
+  --gh-hero-help: var(--gh-text-muted, #b8afc4);
   background: var(--gh-hero-bg);
   min-height: 100%;
   padding-bottom: 40px;
-}
-html[data-theme='light'] .gh-hero-edit {
-  --gh-hero-bg: #bab3d2;
-  --gh-hero-frame: #bbc0ff;
-  --gh-hero-field: #8787a9;
-  --gh-hero-field-text: #525267;
-  --gh-hero-text: #000000;
-  --gh-hero-upload: #717dbc;
-  --gh-hero-help: #525267;
 }
 /* The rounded frame that holds every form field. The document meta
    (breadcrumb, Last Modified / Created, Save) renders above this wrapper,
@@ -137,7 +127,7 @@ html[data-theme='light'] .gh-hero-edit {
 .gh-hero-edit .collection-edit__main-wrapper {
   background: var(--gh-hero-frame);
   border: 1px solid var(--gh-border-subtle, #312a3d);
-  box-shadow: 0 8px 30px rgba(6, 4, 10, 0.4);
+  box-shadow: var(--gh-shadow-frame, 0 8px 30px rgba(6, 4, 10, 0.4));
   border-radius: 16px;
   margin-top: 12px;
   padding: 28px;

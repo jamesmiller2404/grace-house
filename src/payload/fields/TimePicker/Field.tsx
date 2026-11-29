@@ -45,22 +45,15 @@ const timeOptions = buildTimeOptions();
  */
 const popupCss = `
 .time-picker-popup {
-  --gh-tp-panel: #241f2d;
-  --gh-tp-border: #4a405c;
-  --gh-tp-text: #b8afc4;
-  --gh-tp-hover: #32243f;
-  --gh-tp-current-text: #c9a45c;
+  --gh-tp-panel: var(--theme-elevation-100, #241f2d);
+  --gh-tp-border: var(--gh-border-strong, #4a405c);
+  --gh-tp-text: var(--gh-text-muted, #b8afc4);
+  --gh-tp-hover: var(--gh-aubergine, #32243f);
+  --gh-tp-current-text: var(--gh-accent-text, var(--gh-accent, #c9a45c));
   display: grid;
   grid-auto-flow: column;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   grid-template-rows: repeat(6, auto);
-}
-html[data-theme='light'] .time-picker-popup {
-  --gh-tp-panel: #bbc0ff;
-  --gh-tp-border: #8787a9;
-  --gh-tp-text: #000000;
-  --gh-tp-hover: #8787a9;
-  --gh-tp-current-text: #000000;
 }
 /* On narrow (mobile) screens, reflow to 4 columns × 12 rows so the popup
    fits the viewport width instead of being cut off. */
@@ -87,12 +80,12 @@ html[data-theme='light'] .time-picker-popup {
 }
 .time-picker-popup .tp-option:hover {
   background: var(--gh-tp-hover);
-  border-color: #c9a45c;
-  color: #f6f3eb;
+  border-color: var(--gh-accent, #c9a45c);
+  color: var(--gh-text-primary, #f6f3eb);
 }
 .time-picker-popup .tp-option.tp-option-current {
-  background: rgba(201, 164, 92, 0.15);
-  border-color: #c9a45c;
+  background: var(--gh-accent-soft, rgba(201, 164, 92, 0.15));
+  border-color: var(--gh-accent, #c9a45c);
   color: var(--gh-tp-current-text);
   font-weight: 600;
 }

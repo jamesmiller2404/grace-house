@@ -162,9 +162,9 @@ const MediaTagFilters: React.FC<BeforeListClientProps> = () => {
           background: var(--theme-elevation-100);
         }
         .gh-media-tag-filters__link.is-active {
-          border-color: #8b70d6;
-          background: #34294f;
-          color: #e3d8ff;
+          border-color: var(--gh-accent, #c9a45c);
+          background: var(--gh-accent-soft, rgba(201, 164, 92, 0.16));
+          color: var(--theme-elevation-1000);
           font-weight: 600;
         }
         @media (max-width: 767px) {

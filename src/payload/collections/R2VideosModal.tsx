@@ -511,8 +511,9 @@ const R2VideosModal: React.FC<BeforeListClientProps> = () => {
                             disabled={deletingKey === video.key}
                             onClick={() => void handleDelete(video)}
                             style={{
-                              borderColor: "var(--gh-danger, #c45645)",
-                              color: "#f5c2ba",
+                              borderColor: "var(--gh-danger-border, var(--gh-danger, #c45645))",
+                              background: "var(--gh-danger-bg, var(--gh-aubergine-soft))",
+                              color: "var(--gh-danger-text, #f5c2ba)",
                             }}
                           >
                             {deletingKey === video.key ? "Deleting…" : "Delete"}

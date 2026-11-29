@@ -243,7 +243,7 @@ export default function NotificationBell() {
             borderRadius: "12px",
             border: "1px solid var(--gh-border-strong, #4a405c)",
             background: "var(--gh-surface-card, #1d1825)",
-            boxShadow: "0 16px 40px rgba(0, 0, 0, 0.55)",
+            boxShadow: "var(--gh-shadow-dropdown, 0 16px 40px rgba(0, 0, 0, 0.55))",
             overflow: "hidden",
           }}
         >
@@ -286,7 +286,7 @@ export default function NotificationBell() {
                     borderRadius: "6px",
                     border: "1px solid var(--gh-accent-border, rgba(201, 164, 92, 0.45))",
                     background: "var(--gh-accent-soft, rgba(201, 164, 92, 0.14))",
-                    color: "var(--gh-accent, #c9a45c)",
+                    color: "var(--gh-accent-text, var(--gh-accent, #c9a45c))",
                     fontSize: "0.75rem",
                     fontWeight: 600,
                     cursor: "pointer",
@@ -326,7 +326,7 @@ export default function NotificationBell() {
                     borderBottom: "1px solid var(--gh-border-subtle, #312a3d)",
                     background: item.isRead
                       ? "transparent"
-                      : "rgba(201, 164, 92, 0.08)",
+                      : "var(--gh-accent-soft, rgba(201, 164, 92, 0.08))",
                     cursor: "pointer",
                   }}
                 >

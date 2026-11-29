@@ -150,14 +150,11 @@ export default buildConfig({
   // Payload's per-view generateMetadata spreads admin.meta into the Next
   // metadata of every admin page, emitting the robots tag there.
   admin: {
-    // Lock the admin panel to the dark scheme. Payload's default is `"all"`,
-    // which lets every user pick Light / Dark / Auto in Account -> Settings
-    // (the radio group rendered by Payload's ToggleTheme). Setting `"dark"`
-    // forces the dark palette server-side (`data-theme="dark"` on <html>, no
-    // cookie or OS lookup) and hides those Light / Dark / Auto options, so
-    // the panel always matches the dark schemes in
-    // src/app/(payload)/custom.css and the EditView palettes.
-    theme: "dark",
+    // Allow Light / Dark / Automatic theme switching via Payload's native
+    // Account -> Settings selector and the header ThemeToggle action button.
+    // New browsers without a saved `payload-theme` cookie default to Auto
+    // (following the user's OS color scheme).
+    theme: "all",
     meta: {
       robots: "noindex, nofollow",
     },
@@ -176,6 +173,9 @@ export default buildConfig({
     // See src/payload/components/AdminNavTooltip/AdminNavTooltip.tsx
     components: {
       actions: [
+        {
+          path: "./src/payload/components/ThemeToggle.tsx",
+        },
         {
           path: "./src/payload/components/NotificationBell.tsx",
         },

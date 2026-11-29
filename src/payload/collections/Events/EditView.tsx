@@ -54,14 +54,14 @@ const css = `
 .gh-event-edit .gh-story-preview-backdrop {
   position: fixed; z-index: 100000; inset: 0; display: flex;
   align-items: center; justify-content: center; padding: 18px;
-  background: rgba(10, 8, 14, 0.85);
+  background: var(--gh-backdrop, rgba(10, 8, 14, 0.85));
   backdrop-filter: blur(4px);
 }
 .gh-event-edit .gh-story-preview-dialog {
   display: flex; flex-direction: column; width: min(1500px, 100%);
   height: min(94vh, 1100px); min-height: 0; overflow: hidden;
   border: 1px solid var(--gh-border-strong, #4a405c); border-radius: 12px; background: var(--theme-elevation-50, #1c1823);
-  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.65);
+  box-shadow: var(--gh-shadow-modal, 0 18px 70px rgba(0, 0, 0, 0.65));
 }
 .gh-event-edit .gh-story-preview-toolbar {
   display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between;
@@ -87,7 +87,7 @@ const css = `
 .gh-event-edit .gh-story-preview-close:hover { background: var(--gh-aubergine, #32243f); border-color: var(--gh-accent, #c9a45c); }
 .gh-event-edit .gh-story-preview-stage {
   display: flex; flex: 1 1 auto; justify-content: center; min-height: 0;
-  overflow: auto; padding: 14px; background: #221d2b;
+  overflow: auto; padding: 14px; background: var(--gh-preview-stage, #221d2b);
 }
 .gh-event-edit .gh-story-preview-frame {
   display: block; flex: 0 0 auto; height: 100%; min-height: 500px; max-width: 100%;
@@ -104,36 +104,22 @@ const css = `
   .gh-event-edit .gh-story-preview-frame { min-height: 420px; }
 }
 
-/* The Events form palette. The values on .gh-event-edit are the DARK scheme
-   (the original mockup); the html[data-theme='light'] block below repaints
-   the same variables for the Light theme. The custom field components
-   (TimePicker popup, ImagePosition preview) read these variables too. */
+/* The Events form palette — derives both Dark and Light themes from
+   the shared semantic tokens in src/app/(payload)/custom.css. */
 .gh-event-edit {
-  --gh-ev-bg: #141118; /* page background */
-  --gh-ev-frame: #1d1825; /* the rounded form frame */
-  --gh-ev-field: #100d14; /* text field boxes */
-  --gh-ev-field-text: #f6f3eb; /* text typed into the fields */
-  --gh-ev-text: #f6f3eb; /* labels, menu options, general text */
-  --gh-ev-menu: #241f2d; /* Status dropdown options menu */
-  --gh-ev-hover: #32243f; /* dropdown hover / current option */
-  --gh-ev-upload: #261e32; /* Upload / Choose from Media buttons */
-  --gh-ev-help: #b8afc4; /* field helper text */
-  --gh-ev-placeholder: linear-gradient(126deg, #32243f, #141118); /* image preview */
+  --gh-ev-bg: var(--theme-bg, #141118);
+  --gh-ev-frame: var(--gh-surface-card, #1d1825);
+  --gh-ev-field: var(--gh-surface-input, #100d14);
+  --gh-ev-field-text: var(--gh-text-primary, #f6f3eb);
+  --gh-ev-text: var(--gh-text-primary, #f6f3eb);
+  --gh-ev-menu: var(--theme-elevation-100, #241f2d);
+  --gh-ev-hover: var(--gh-aubergine, #32243f);
+  --gh-ev-upload: var(--gh-aubergine-soft, #261e32);
+  --gh-ev-help: var(--gh-text-muted, #b8afc4);
+  --gh-ev-placeholder: var(--gh-placeholder-gradient, linear-gradient(126deg, #32243f, #141118));
   background: var(--gh-ev-bg);
   min-height: 100%;
   padding-bottom: 40px;
-}
-html[data-theme='light'] .gh-event-edit {
-  --gh-ev-bg: #bab3d2;
-  --gh-ev-frame: #bbc0ff;
-  --gh-ev-field: #8787a9;
-  --gh-ev-field-text: #525267;
-  --gh-ev-text: #000000;
-  --gh-ev-menu: #bbc0ff;
-  --gh-ev-hover: #8787a9;
-  --gh-ev-upload: #717dbc;
-  --gh-ev-help: #525267;
-  --gh-ev-placeholder: linear-gradient(126deg, #c4bedd, #8787a9);
 }
 /* The rounded frame that holds every form field. The document meta
    (breadcrumb, Last Modified / Created, Save) renders above this wrapper,
@@ -141,7 +127,7 @@ html[data-theme='light'] .gh-event-edit {
 .gh-event-edit .collection-edit__main-wrapper {
   background: var(--gh-ev-frame);
   border: 1px solid var(--gh-border-subtle, #312a3d);
-  box-shadow: 0 8px 30px rgba(6, 4, 10, 0.4);
+  box-shadow: var(--gh-shadow-frame, 0 8px 30px rgba(6, 4, 10, 0.4));
   border-radius: 16px;
   margin-top: 12px;
   padding: 28px;
@@ -197,7 +183,7 @@ html[data-theme='light'] .gh-event-edit {
 .gh-event-edit input:not([type="checkbox"]):not([type="radio"]),
 .gh-event-edit textarea {
   background: var(--gh-ev-field) !important;
-  border: 1px solid var(--gh-ev-field) !important;
+  border: 1px solid var(--gh-border-subtle, #312a3d) !important;
   border-radius: 8px !important;
   color: var(--gh-ev-field-text);
 }
@@ -209,7 +195,7 @@ html[data-theme='light'] .gh-event-edit {
 /* Select dropdowns (Status) — react-select "rs__" classes */
 .gh-event-edit .rs__control {
   background: var(--gh-ev-field);
-  border-color: var(--gh-ev-field);
+  border-color: var(--gh-border-subtle, #312a3d);
   border-radius: 8px;
   color: var(--gh-ev-field-text);
 }

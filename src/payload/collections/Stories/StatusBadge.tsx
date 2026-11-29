@@ -44,20 +44,23 @@ const StatusBadge: React.FC = () => {
   }, [isPublished]);
 
   let label = "Unsaved";
-  let dotColor = "#9ca3af"; // subtle neutral gray
-  let borderColor = "rgba(156, 163, 175, 0.35)";
-  let textColor = "var(--gh-st-help, #b8afc4)";
+  let dotColor = "var(--theme-elevation-450, #9ca3af)";
+  let borderColor = "var(--gh-border-strong, rgba(156, 163, 175, 0.35))";
+  let textColor = "var(--gh-text-muted, #b8afc4)";
+  let backgroundColor = "var(--gh-badge-bg, rgba(0, 0, 0, 0.18))";
 
   if (isPublished) {
     label = modified ? "Published · Unsaved" : "Published";
-    dotColor = "#4ade80"; // subtle green
-    borderColor = "rgba(74, 222, 128, 0.35)";
-    textColor = "#bbf7d0";
+    dotColor = "var(--gh-success, #4ade80)";
+    borderColor = "var(--gh-success-border, rgba(74, 222, 128, 0.35))";
+    textColor = "var(--gh-success-text, #bbf7d0)";
+    backgroundColor = "var(--gh-success-bg, rgba(0, 0, 0, 0.18))";
   } else if (!isNew) {
     label = modified ? "Draft · Unsaved" : "Draft";
-    dotColor = "#e3a857"; // subtle gold/amber
-    borderColor = "rgba(227, 168, 87, 0.4)";
-    textColor = "#fde68a";
+    dotColor = "var(--gh-warning, #e3a857)";
+    borderColor = "var(--gh-warning-border, rgba(227, 168, 87, 0.4))";
+    textColor = "var(--gh-warning-text, #fde68a)";
+    backgroundColor = "var(--gh-warning-bg, rgba(0, 0, 0, 0.18))";
   }
 
   return (
@@ -85,7 +88,7 @@ const StatusBadge: React.FC = () => {
           fontWeight: 600,
           letterSpacing: "0.02em",
           color: textColor,
-          background: "rgba(0, 0, 0, 0.18)",
+          background: backgroundColor,
           whiteSpace: "nowrap",
           userSelect: "none",
         }}

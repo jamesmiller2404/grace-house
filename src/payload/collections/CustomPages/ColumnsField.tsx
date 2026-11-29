@@ -84,8 +84,8 @@ const ColumnsField: SelectFieldClientComponent = ({ field, path }) => {
                   ? "1.5px solid var(--gh-accent, #c9a45c)"
                   : "1px solid var(--gh-border-subtle, #312a3d)",
                 background: active
-                  ? "rgba(201, 164, 92, 0.14)"
-                  : "var(--theme-elevation-0, #100d14)",
+                  ? "var(--gh-accent-soft, rgba(201, 164, 92, 0.14))"
+                  : "var(--gh-surface-input, #100d14)",
                 color: "var(--gh-text-primary, #f6f3eb)",
                 cursor: "pointer",
                 transition: "all 140ms ease",
@@ -94,7 +94,7 @@ const ColumnsField: SelectFieldClientComponent = ({ field, path }) => {
               <span
                 style={{
                   color: active
-                    ? "var(--gh-accent, #c9a45c)"
+                    ? "var(--gh-accent-text, var(--gh-accent, #c9a45c))"
                     : "var(--gh-text-muted, #b8afc4)",
                   flexShrink: 0,
                   display: "inline-flex",

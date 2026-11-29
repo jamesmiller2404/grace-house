@@ -38,31 +38,20 @@ import React from "react";
  * styles Payload applies to its text inputs.
  */
 const css = `
-/* The Contact Info palette. The values on .gh-contact-info-edit are the DARK
-   scheme (the original mockup); the html[data-theme='light'] block below
-   repaints the same variables for the Light theme. */
+/* The Contact Info palette — derives both Dark and Light themes from
+   the shared semantic tokens in src/app/(payload)/custom.css. */
 .gh-contact-info-edit {
-  --gh-ci-bg: #141118; /* page background */
-  --gh-ci-card: #1d1825; /* each contact row card */
-  --gh-ci-card-header: #261e32; /* the card's header strip */
-  --gh-ci-field: #100d14; /* the Label / value boxes */
-  --gh-ci-field-text: #f6f3eb; /* text typed into the boxes */
-  --gh-ci-text: #f6f3eb; /* list titles, field labels, menu options */
-  --gh-ci-hover: #32243f; /* the card header's hover fill */
-  --gh-ci-help: #b8afc4; /* field helper text, "Add ..." buttons */
+  --gh-ci-bg: var(--theme-bg, #141118);
+  --gh-ci-card: var(--gh-surface-card, #1d1825);
+  --gh-ci-card-header: var(--gh-aubergine-soft, #261e32);
+  --gh-ci-field: var(--gh-surface-input, #100d14);
+  --gh-ci-field-text: var(--gh-text-primary, #f6f3eb);
+  --gh-ci-text: var(--gh-text-primary, #f6f3eb);
+  --gh-ci-hover: var(--gh-aubergine, #32243f);
+  --gh-ci-help: var(--gh-text-muted, #b8afc4);
   background: var(--gh-ci-bg);
   min-height: 100%;
   padding-bottom: 40px;
-}
-html[data-theme='light'] .gh-contact-info-edit {
-  --gh-ci-bg: #bab3d2;
-  --gh-ci-card: #bbc0ff;
-  --gh-ci-card-header: #8787a9;
-  --gh-ci-field: #8787a9;
-  --gh-ci-field-text: #525267;
-  --gh-ci-text: #000000;
-  --gh-ci-hover: #8787a9;
-  --gh-ci-help: #525267;
 }
 /* The list titles ("Phone Numbers", "Emails", "Addresses") — kept, since they
    are what tells the three lists apart on this page. */
@@ -77,7 +66,7 @@ html[data-theme='light'] .gh-contact-info-edit {
 .gh-contact-info-edit .array-field__row.collapsible {
   background: var(--gh-ci-card);
   border: 1px solid var(--gh-border-subtle, #312a3d);
-  box-shadow: 0 4px 16px rgba(6, 4, 10, 0.25);
+  box-shadow: var(--gh-shadow-card, 0 4px 16px rgba(6, 4, 10, 0.25));
   border-radius: 14px;
 }
 /* Header strip (drag handle, the "1. Office — (916) 470-0408" label, the
@@ -131,7 +120,7 @@ html[data-theme='light'] .gh-contact-info-edit {
 }
 /* "Add Phone Number" / "Add Email" / "Add Address" buttons below each list. */
 .gh-contact-info-edit .array-field__add-row.btn {
-  --btn-color: var(--gh-accent, #c9a45c);
+  --btn-color: var(--gh-accent-text, var(--gh-accent, #c9a45c));
   border-color: var(--gh-border-subtle, #312a3d);
 }
 .gh-contact-info-edit .array-field__add-row.btn:hover {

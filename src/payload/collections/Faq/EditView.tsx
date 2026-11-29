@@ -35,27 +35,18 @@ import React from "react";
  * Payload applies to its text inputs and textareas.
  */
 const css = `
-/* The Faq form palette. The values on .gh-faq-edit are the DARK scheme
-   (the original mockup); the html[data-theme='light'] block below repaints
-   the same variables for the Light theme. */
+/* The Faq form palette — derives both Dark and Light themes from
+   the shared semantic tokens in src/app/(payload)/custom.css. */
 .gh-faq-edit {
-  --gh-faq-bg: #141118; /* page background */
-  --gh-faq-frame: #1d1825; /* the rounded form frame */
-  --gh-faq-field: #100d14; /* text field boxes / textareas */
-  --gh-faq-field-text: #f6f3eb; /* text typed into the fields */
-  --gh-faq-text: #f6f3eb; /* labels, general text */
-  --gh-faq-help: #b8afc4; /* field helper text */
+  --gh-faq-bg: var(--theme-bg, #141118);
+  --gh-faq-frame: var(--gh-surface-card, #1d1825);
+  --gh-faq-field: var(--gh-surface-input, #100d14);
+  --gh-faq-field-text: var(--gh-text-primary, #f6f3eb);
+  --gh-faq-text: var(--gh-text-primary, #f6f3eb);
+  --gh-faq-help: var(--gh-text-muted, #b8afc4);
   background: var(--gh-faq-bg);
   min-height: 100%;
   padding-bottom: 40px;
-}
-html[data-theme='light'] .gh-faq-edit {
-  --gh-faq-bg: #bab3d2;
-  --gh-faq-frame: #bbc0ff;
-  --gh-faq-field: #8787a9;
-  --gh-faq-field-text: #525267;
-  --gh-faq-text: #000000;
-  --gh-faq-help: #525267;
 }
 /* The rounded frame that holds every form field. The document meta
    (breadcrumb, Last Modified / Created, Save) renders above this wrapper,
@@ -63,7 +54,7 @@ html[data-theme='light'] .gh-faq-edit {
 .gh-faq-edit .collection-edit__main-wrapper {
   background: var(--gh-faq-frame);
   border: 1px solid var(--gh-border-subtle, #312a3d);
-  box-shadow: 0 8px 30px rgba(6, 4, 10, 0.4);
+  box-shadow: var(--gh-shadow-frame, 0 8px 30px rgba(6, 4, 10, 0.4));
   border-radius: 16px;
   margin-top: 12px;
   padding: 28px;
@@ -75,7 +66,7 @@ html[data-theme='light'] .gh-faq-edit {
 .gh-faq-edit input:not([type="checkbox"]):not([type="radio"]),
 .gh-faq-edit textarea {
   background: var(--gh-faq-field) !important;
-  border: 1px solid var(--gh-faq-field) !important;
+  border: 1px solid var(--gh-border-subtle, #312a3d) !important;
   border-radius: 8px !important;
   color: var(--gh-faq-field-text);
 }
@@ -102,7 +93,7 @@ html[data-theme='light'] .gh-faq-edit {
 .gh-faq-edit .rich-text-lexical__wrap {
   /* Give the rich text field a visible box like the text inputs above it. */
   background: var(--gh-faq-field) !important;
-  border: 1px solid var(--gh-faq-field) !important;
+  border: 1px solid var(--gh-border-subtle, #312a3d) !important;
   border-radius: 8px !important;
   padding: 8px !important;
   box-sizing: border-box;
@@ -127,13 +118,12 @@ html[data-theme='light'] .gh-faq-edit {
   color: var(--gh-faq-field-text);
   opacity: 0.33;
 }
-/* Floating rich-text formatting toolbar (bold, italic, lists, link, etc.) —
-   repaint for the dark theme so the controls are visible and usable. */
+/* Floating rich-text formatting toolbar (bold, italic, lists, link, etc.) */
 .gh-faq-edit .fixed-toolbar {
-  background: var(--gh-faq-field) !important;
-  border: 1px solid var(--gh-faq-field) !important;
+  background: var(--gh-surface-card, #1d1825) !important;
+  border: 1px solid var(--gh-border-subtle, #312a3d) !important;
   border-radius: 6px !important;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3) !important;
+  box-shadow: var(--gh-shadow-card, 0 4px 16px rgba(0, 0, 0, 0.3)) !important;
 }
 .gh-faq-edit .fixed-toolbar button,
 .gh-faq-edit .fixed-toolbar [role="button"] {
@@ -141,18 +131,18 @@ html[data-theme='light'] .gh-faq-edit {
 }
 .gh-faq-edit .fixed-toolbar button:hover,
 .gh-faq-edit .fixed-toolbar [role="button"]:hover {
-  background: var(--gh-elevation-300, #414141) !important;
+  background: var(--gh-aubergine, #32243f) !important;
 }
 .gh-faq-edit .fixed-toolbar button.active,
 .gh-faq-edit .fixed-toolbar [role="button"].active {
-  background: var(--gh-elevation-200, #343434) !important;
+  background: var(--gh-aubergine-soft, #261e32) !important;
 }
 /* Inline popup toolbar that appears when text is selected. */
 .gh-faq-edit .inline-toolbar-popup {
-  background: var(--gh-faq-field) !important;
-  border: 1px solid var(--gh-faq-field) !important;
+  background: var(--gh-surface-card, #1d1825) !important;
+  border: 1px solid var(--gh-border-subtle, #312a3d) !important;
   border-radius: 6px !important;
-  box-shadow: 0 1px 2px 1px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.1) !important;
+  box-shadow: var(--gh-shadow-dropdown, 0 4px 16px rgba(0, 0, 0, 0.3)) !important;
 }
 .gh-faq-edit .inline-toolbar-popup button,
 .gh-faq-edit .inline-toolbar-popup [role="button"] {

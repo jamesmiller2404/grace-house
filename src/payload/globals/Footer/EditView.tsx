@@ -34,31 +34,20 @@ import React from "react";
  * Payload applies to its text inputs.
  */
 const css = `
-/* The Footer form palette. The values on .gh-footer-edit are the DARK scheme
-   (the original mockup); the html[data-theme='light'] block below repaints the
-   same variables for the Light theme. */
+/* The Footer form palette — derives both Dark and Light themes from
+   the shared semantic tokens in src/app/(payload)/custom.css. */
 .gh-footer-edit {
-  --gh-ft-bg: #141118; /* page background */
-  --gh-ft-frame: #1d1825; /* the rounded form frame */
-  --gh-ft-field: #100d14; /* text field boxes and the pickers */
-  --gh-ft-field-text: #f6f3eb; /* text typed into the fields */
-  --gh-ft-text: #f6f3eb; /* labels, menu options, general text */
-  --gh-ft-menu: #241f2d; /* picker options menu */
-  --gh-ft-hover: #32243f; /* dropdown hover / current option */
-  --gh-ft-help: #b8afc4; /* field helper text */
+  --gh-ft-bg: var(--theme-bg, #141118);
+  --gh-ft-frame: var(--gh-surface-card, #1d1825);
+  --gh-ft-field: var(--gh-surface-input, #100d14);
+  --gh-ft-field-text: var(--gh-text-primary, #f6f3eb);
+  --gh-ft-text: var(--gh-text-primary, #f6f3eb);
+  --gh-ft-menu: var(--theme-elevation-100, #241f2d);
+  --gh-ft-hover: var(--gh-aubergine, #32243f);
+  --gh-ft-help: var(--gh-text-muted, #b8afc4);
   background: var(--gh-ft-bg);
   min-height: 100%;
   padding-bottom: 40px;
-}
-html[data-theme='light'] .gh-footer-edit {
-  --gh-ft-bg: #bab3d2;
-  --gh-ft-frame: #bbc0ff;
-  --gh-ft-field: #8787a9;
-  --gh-ft-field-text: #525267;
-  --gh-ft-text: #000000;
-  --gh-ft-menu: #bbc0ff;
-  --gh-ft-hover: #8787a9;
-  --gh-ft-help: #525267;
 }
 /* The rounded frame that holds every form field. The document meta
    (breadcrumb, Last Modified / Created, Save) renders above this wrapper,
@@ -66,7 +55,7 @@ html[data-theme='light'] .gh-footer-edit {
 .gh-footer-edit .collection-edit__main-wrapper {
   background: var(--gh-ft-frame);
   border: 1px solid var(--gh-border-subtle, #312a3d);
-  box-shadow: 0 8px 30px rgba(6, 4, 10, 0.4);
+  box-shadow: var(--gh-shadow-frame, 0 8px 30px rgba(6, 4, 10, 0.4));
   border-radius: 16px;
   margin-top: 12px;
   padding: 28px;
@@ -80,7 +69,7 @@ html[data-theme='light'] .gh-footer-edit {
 .gh-footer-edit input:not([type="checkbox"]):not([type="radio"]),
 .gh-footer-edit textarea {
   background: var(--gh-ft-field) !important;
-  border: 1px solid var(--gh-ft-field) !important;
+  border: 1px solid var(--gh-border-subtle, #312a3d) !important;
   border-radius: 8px !important;
   color: var(--gh-ft-field-text);
 }
@@ -94,7 +83,7 @@ html[data-theme='light'] .gh-footer-edit {
    dropdown. */
 .gh-footer-edit .rs__control {
   background: var(--gh-ft-field);
-  border-color: var(--gh-ft-field);
+  border-color: var(--gh-border-subtle, #312a3d);
   border-radius: 8px;
   color: var(--gh-ft-field-text);
 }
@@ -152,7 +141,7 @@ html[data-theme='light'] .gh-footer-edit {
   align-items: center;
   justify-content: center;
   padding: 18px;
-  background: rgba(10, 8, 14, 0.85);
+  background: var(--gh-backdrop, rgba(10, 8, 14, 0.85));
   backdrop-filter: blur(4px);
 }
 .gh-footer-edit .gh-story-preview-dialog {
@@ -165,7 +154,7 @@ html[data-theme='light'] .gh-footer-edit {
   border: 1px solid var(--gh-border-strong, #4a405c);
   border-radius: 12px;
   background: var(--theme-elevation-50, #1c1823);
-  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.65);
+  box-shadow: var(--gh-shadow-modal, 0 18px 70px rgba(0, 0, 0, 0.65));
 }
 .gh-footer-edit .gh-story-preview-toolbar {
   display: flex;
@@ -216,7 +205,7 @@ html[data-theme='light'] .gh-footer-edit {
   min-height: 0;
   overflow: auto;
   padding: 14px;
-  background: #221d2b;
+  background: var(--gh-preview-stage, #221d2b);
 }
 .gh-footer-edit .gh-story-preview-frame {
   display: block;

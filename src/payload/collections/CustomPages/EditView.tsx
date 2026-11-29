@@ -58,14 +58,14 @@ const css = `
 .gh-custom-pages-edit .gh-story-preview-backdrop {
   position: fixed; z-index: 100000; inset: 0; display: flex;
   align-items: center; justify-content: center; padding: 18px;
-  background: rgba(10, 8, 14, 0.85);
+  background: var(--gh-backdrop, rgba(10, 8, 14, 0.85));
   backdrop-filter: blur(4px);
 }
 .gh-custom-pages-edit .gh-story-preview-dialog {
   display: flex; flex-direction: column; width: min(1500px, 100%);
   height: min(94vh, 1100px); min-height: 0; overflow: hidden;
   border: 1px solid var(--gh-border-strong, #4a405c); border-radius: 12px; background: var(--theme-elevation-50, #1c1823);
-  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.65);
+  box-shadow: var(--gh-shadow-modal, 0 18px 70px rgba(0, 0, 0, 0.65));
 }
 .gh-custom-pages-edit .gh-story-preview-toolbar {
   display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between;
@@ -91,7 +91,7 @@ const css = `
 .gh-custom-pages-edit .gh-story-preview-close:hover { background: var(--gh-aubergine, #32243f); border-color: var(--gh-accent, #c9a45c); }
 .gh-custom-pages-edit .gh-story-preview-stage {
   display: flex; flex: 1 1 auto; justify-content: center; min-height: 0;
-  overflow: auto; padding: 14px; background: #221d2b;
+  overflow: auto; padding: 14px; background: var(--gh-preview-stage, #221d2b);
 }
 .gh-custom-pages-edit .gh-story-preview-frame {
   display: block; flex: 0 0 auto; height: 100%; min-height: 500px; max-width: 100%;
@@ -108,27 +108,18 @@ const css = `
   .gh-custom-pages-edit .gh-story-preview-frame { min-height: 420px; }
 }
 
-/* The Custom Pages form palette. The values on .gh-custom-pages-edit are the
-   DARK scheme (the original mockup); the html[data-theme='light'] block
-   below repaints the same variables for the Light theme. */
+/* The Custom Pages form palette — derives both Dark and Light themes from
+   the shared semantic tokens in src/app/(payload)/custom.css. */
 .gh-custom-pages-edit {
-  --gh-custom-pages-bg: #141118; /* page background */
-  --gh-custom-pages-frame: #1d1825; /* the rounded form frame */
-  --gh-custom-pages-field: #100d14; /* text field boxes */
-  --gh-custom-pages-field-text: #f6f3eb; /* text typed into the fields */
-  --gh-custom-pages-text: #f6f3eb; /* labels, general text */
-  --gh-custom-pages-help: #b8afc4; /* field helper text */
+  --gh-custom-pages-bg: var(--theme-bg, #141118);
+  --gh-custom-pages-frame: var(--gh-surface-card, #1d1825);
+  --gh-custom-pages-field: var(--gh-surface-input, #100d14);
+  --gh-custom-pages-field-text: var(--gh-text-primary, #f6f3eb);
+  --gh-custom-pages-text: var(--gh-text-primary, #f6f3eb);
+  --gh-custom-pages-help: var(--gh-text-muted, #b8afc4);
   background: var(--gh-custom-pages-bg);
   min-height: 100%;
   padding-bottom: 40px;
-}
-html[data-theme='light'] .gh-custom-pages-edit {
-  --gh-custom-pages-bg: #bab3d2;
-  --gh-custom-pages-frame: #bbc0ff;
-  --gh-custom-pages-field: #8787a9;
-  --gh-custom-pages-field-text: #525267;
-  --gh-custom-pages-text: #000000;
-  --gh-custom-pages-help: #525267;
 }
 /* The rounded frame that holds every form field. The document meta
    (breadcrumb, Last Modified / Created, Save) renders above this wrapper,
@@ -136,7 +127,7 @@ html[data-theme='light'] .gh-custom-pages-edit {
 .gh-custom-pages-edit .collection-edit__main-wrapper {
   background: var(--gh-custom-pages-frame);
   border: 1px solid var(--gh-border-subtle, #312a3d);
-  box-shadow: 0 8px 30px rgba(6, 4, 10, 0.4);
+  box-shadow: var(--gh-shadow-frame, 0 8px 30px rgba(6, 4, 10, 0.4));
   border-radius: 16px;
   margin-top: 12px;
   padding: 28px;
@@ -166,7 +157,7 @@ html[data-theme='light'] .gh-custom-pages-edit {
 .gh-custom-pages-edit input:not([type="checkbox"]):not([type="radio"]),
 .gh-custom-pages-edit textarea {
   background: var(--gh-custom-pages-field) !important;
-  border: 1px solid var(--gh-custom-pages-field) !important;
+  border: 1px solid var(--gh-border-subtle, #312a3d) !important;
   border-radius: 8px !important;
   color: var(--gh-custom-pages-field-text);
 }

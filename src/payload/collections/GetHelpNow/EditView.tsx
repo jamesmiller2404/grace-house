@@ -33,27 +33,18 @@ import React from "react";
  * Payload applies to its text inputs.
  */
 const css = `
-/* The Get Help Now form palette. The values on .gh-get-help-edit are the DARK
-   scheme (the original mockup); the html[data-theme='light'] block below
-   repaints the same variables for the Light theme. */
+/* The Get Help Now form palette — derives both Dark and Light themes from
+   the shared semantic tokens in src/app/(payload)/custom.css. */
 .gh-get-help-edit {
-  --gh-gh-bg: #141118; /* page background */
-  --gh-gh-frame: #1d1825; /* the rounded form frame */
-  --gh-gh-field: #100d14; /* text field boxes and textareas */
-  --gh-gh-field-text: #f6f3eb; /* text typed into the fields */
-  --gh-gh-text: #f6f3eb; /* labels, general text */
-  --gh-gh-help: #b8afc4; /* field helper text */
+  --gh-gh-bg: var(--theme-bg, #141118);
+  --gh-gh-frame: var(--gh-surface-card, #1d1825);
+  --gh-gh-field: var(--gh-surface-input, #100d14);
+  --gh-gh-field-text: var(--gh-text-primary, #f6f3eb);
+  --gh-gh-text: var(--gh-text-primary, #f6f3eb);
+  --gh-gh-help: var(--gh-text-muted, #b8afc4);
   background: var(--gh-gh-bg);
   min-height: 100%;
   padding-bottom: 40px;
-}
-html[data-theme='light'] .gh-get-help-edit {
-  --gh-gh-bg: #bab3d2;
-  --gh-gh-frame: #bbc0ff;
-  --gh-gh-field: #8787a9;
-  --gh-gh-field-text: #525267;
-  --gh-gh-text: #000000;
-  --gh-gh-help: #525267;
 }
 /* The rounded frame that holds every form field. The document meta
    (breadcrumb, Last Modified / Created, Save) renders above this wrapper,
@@ -61,7 +52,7 @@ html[data-theme='light'] .gh-get-help-edit {
 .gh-get-help-edit .collection-edit__main-wrapper {
   background: var(--gh-gh-frame);
   border: 1px solid var(--gh-border-subtle, #312a3d);
-  box-shadow: 0 8px 30px rgba(6, 4, 10, 0.4);
+  box-shadow: var(--gh-shadow-frame, 0 8px 30px rgba(6, 4, 10, 0.4));
   border-radius: 16px;
   margin-top: 12px;
   padding: 28px;
@@ -130,12 +121,12 @@ html[data-theme='light'] .gh-get-help-edit {
 .gh-get-help-edit .gh-story-preview-hint { color: var(--gh-gh-help); font-size: 1rem; line-height: 1.5; }
 .gh-get-help-edit .gh-story-preview-backdrop {
   position: fixed; z-index: 100000; inset: 0; display: flex; align-items: center;
-  justify-content: center; padding: 18px; background: rgba(10, 8, 14, 0.85); backdrop-filter: blur(4px);
+  justify-content: center; padding: 18px; background: var(--gh-backdrop, rgba(10, 8, 14, 0.85)); backdrop-filter: blur(4px);
 }
 .gh-get-help-edit .gh-story-preview-dialog {
   display: flex; flex-direction: column; width: min(1500px,100%); height: min(94vh,1100px);
   min-height: 0; overflow: hidden; border: 1px solid var(--gh-border-strong, #4a405c); border-radius: 12px;
-  background: var(--theme-elevation-50, #1c1823); box-shadow: 0 18px 70px rgba(0,0,0,.65);
+  background: var(--theme-elevation-50, #1c1823); box-shadow: var(--gh-shadow-modal, 0 18px 70px rgba(0,0,0,.65));
 }
 .gh-get-help-edit .gh-story-preview-toolbar {
   display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between;
@@ -162,7 +153,7 @@ html[data-theme='light'] .gh-get-help-edit {
 .gh-get-help-edit .gh-story-preview-close:hover { background: var(--gh-aubergine, #32243f); border-color: var(--gh-accent, #c9a45c); }
 .gh-get-help-edit .gh-story-preview-stage {
   display: flex; flex: 1 1 auto; justify-content: center; min-height: 0; overflow: auto;
-  padding: 14px; background: #221d2b;
+  padding: 14px; background: var(--gh-preview-stage, #221d2b);
 }
 .gh-get-help-edit .gh-story-preview-frame {
   display: block; flex: 0 0 auto; height: 100%; min-height: 500px; max-width: 100%;

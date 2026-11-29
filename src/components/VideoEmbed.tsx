@@ -165,6 +165,7 @@ function formatTime(seconds: number): string {
 }
 
 const AUDIO_PREFS_KEY = "gh-video-audio-prefs";
+const DEFAULT_VOLUME = 75;
 
 type SavedAudioPrefs = {
   volume: number;
@@ -223,13 +224,13 @@ export default function VideoEmbed({
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef(false);
   const volumeDraggingRef = useRef(false);
-  const lastVolumeRef = useRef(100);
+  const lastVolumeRef = useRef(DEFAULT_VOLUME);
 
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(100);
+  const [volume, setVolume] = useState(DEFAULT_VOLUME);
   const [muted, setMuted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [captionsOn, setCaptionsOn] = useState(false);
@@ -241,6 +242,20 @@ export default function VideoEmbed({
   const provider = parsed?.provider ?? null;
   const videoId = parsed?.id ?? null;
   const vimeoHash = parsed?.provider === "vimeo" ? parsed.hash : undefined;
+
+  // Hydrate any saved user audio preference right after mount so the slider
+  // doesn't start at DEFAULT_VOLUME and visually snap once the player loads.
+  useEffect(() => {
+    const saved = readSavedAudioPrefs();
+    if (!saved) return;
+    const frame = window.requestAnimationFrame(() => {
+      const targetVol = saved.volume > 0 ? saved.volume : DEFAULT_VOLUME;
+      lastVolumeRef.current = targetVol;
+      setVolume(targetVol);
+      setMuted(saved.muted || saved.volume === 0);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     if (provider !== "youtube" || !videoId) return;
@@ -286,7 +301,7 @@ export default function VideoEmbed({
             const yt = ytPlayerRef.current;
             const saved = readSavedAudioPrefs();
             if (saved) {
-              const targetVol = saved.volume > 0 ? saved.volume : 100;
+              const targetVol = saved.volume > 0 ? saved.volume : DEFAULT_VOLUME;
               lastVolumeRef.current = targetVol;
               if (saved.muted || saved.volume === 0) {
                 yt.setVolume(targetVol);
@@ -300,11 +315,11 @@ export default function VideoEmbed({
                 setMuted(false);
               }
             } else {
-              const initialVol = Math.max(0, Math.min(100, Math.round(yt.getVolume())));
-              const initialMuted = yt.isMuted() || initialVol === 0;
-              if (initialVol > 0) lastVolumeRef.current = initialVol;
-              setVolume(initialVol);
-              setMuted(initialMuted);
+              lastVolumeRef.current = DEFAULT_VOLUME;
+              yt.unMute();
+              yt.setVolume(DEFAULT_VOLUME);
+              setVolume(DEFAULT_VOLUME);
+              setMuted(false);
             }
             setReady(true);
             setDuration(yt.getDuration() || 0);
@@ -345,49 +360,48 @@ export default function VideoEmbed({
       if (cancelled || !vimeoIframeRef.current) return;
       const player = new Vimeo.Player(vimeoIframeRef.current);
       vimeoPlayerRef.current = player;
+      let initialVolumeSynced = false;
 
       void Promise.all([
         player.getDuration().catch(() => 0),
         player.getVideoWidth().catch(() => 0),
         player.getVideoHeight().catch(() => 0),
         player.getTextTracks ? player.getTextTracks().catch(() => []) : Promise.resolve([]),
-        player.getVolume().catch(() => 1),
-        player.getMuted().catch(() => false),
-      ]).then(([dur, w, h, tracks, initialVimeoVol, initialVimeoMuted]) => {
-        if (!cancelled) {
-          if (Number.isFinite(dur) && dur > 0) setDuration(dur);
-          if (w > 0 && h > 0) setAspectRatio(w / h);
-          if (Array.isArray(tracks)) {
-            setVimeoTracks(tracks);
-            setCaptionsOn(tracks.some((t) => t.mode === "showing"));
-          }
-          const saved = readSavedAudioPrefs();
-          if (saved) {
-            const targetVol = saved.volume > 0 ? saved.volume : 100;
-            lastVolumeRef.current = targetVol;
-            if (saved.muted || saved.volume === 0) {
-              setVolume(targetVol);
-              setMuted(true);
-              void player.setMuted(true).catch(() => undefined);
-            } else {
-              setVolume(targetVol);
-              setMuted(false);
-              void player.setMuted(false).catch(() => undefined);
-              void player.setVolume(targetVol / 100).catch(() => undefined);
-            }
-          } else {
-            const pct = Math.max(0, Math.min(100, Math.round(initialVimeoVol * 100)));
-            const isMuted = Boolean(initialVimeoMuted) || pct === 0;
-            if (pct > 0) lastVolumeRef.current = pct;
-            setVolume(pct > 0 ? pct : 100);
-            setMuted(isMuted);
-          }
-          setReady(true);
+      ]).then(async ([dur, w, h, tracks]) => {
+        if (cancelled) return;
+        if (Number.isFinite(dur) && dur > 0) setDuration(dur);
+        if (w > 0 && h > 0) setAspectRatio(w / h);
+        if (Array.isArray(tracks)) {
+          setVimeoTracks(tracks);
+          setCaptionsOn(tracks.some((t) => t.mode === "showing"));
         }
+        const saved = readSavedAudioPrefs();
+        if (saved) {
+          const targetVol = saved.volume > 0 ? saved.volume : DEFAULT_VOLUME;
+          lastVolumeRef.current = targetVol;
+          if (saved.muted || saved.volume === 0) {
+            setVolume(targetVol);
+            setMuted(true);
+            await player.setMuted(true).catch(() => undefined);
+          } else {
+            setVolume(targetVol);
+            setMuted(false);
+            await player.setMuted(false).catch(() => undefined);
+            await player.setVolume(targetVol / 100).catch(() => undefined);
+          }
+        } else {
+          lastVolumeRef.current = DEFAULT_VOLUME;
+          setVolume(DEFAULT_VOLUME);
+          setMuted(false);
+          await player.setMuted(false).catch(() => undefined);
+          await player.setVolume(DEFAULT_VOLUME / 100).catch(() => undefined);
+        }
+        initialVolumeSynced = true;
+        if (!cancelled) setReady(true);
       });
 
       player.on("volumechange", (data) => {
-        if (cancelled || volumeDraggingRef.current) return;
+        if (cancelled || !initialVolumeSynced || volumeDraggingRef.current) return;
         if (typeof data?.volume === "number") {
           const pct = Math.max(0, Math.min(100, Math.round(data.volume * 100)));
           if (pct === 0) {
@@ -526,7 +540,7 @@ export default function VideoEmbed({
       return;
     }
 
-    const savedRestore = lastVolumeRef.current > 0 ? lastVolumeRef.current : 100;
+    const savedRestore = lastVolumeRef.current > 0 ? lastVolumeRef.current : DEFAULT_VOLUME;
     setVolume(0);
     setMuted(true);
     saveAudioPrefs(savedRestore, true);
@@ -547,7 +561,7 @@ export default function VideoEmbed({
   const toggleMute = () => {
     if (!ready) return;
     if (muted || volume === 0) {
-      const restored = lastVolumeRef.current > 0 ? lastVolumeRef.current : 100;
+      const restored = lastVolumeRef.current > 0 ? lastVolumeRef.current : DEFAULT_VOLUME;
       setMuted(false);
       setVolume(restored);
       saveAudioPrefs(restored, false);

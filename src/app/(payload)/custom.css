@@ -8,30 +8,31 @@
  * Payload derives every admin surface (page background, sidebar nav and its
  * borders, header, list views, form fields, buttons) from the --theme-*
  * custom properties. It sets `data-theme` on <html> — server-side, and again
- * when the Light / Dark / Auto selector in Account -> Settings changes — so
- * the panel is painted from one of the two schemes below:
+ * when the header ThemeToggle or Account -> Settings (Light / Dark / Auto)
+ * selector changes — so the panel is painted from one of the two schemes below:
  *
- *   DARK (the original scheme)      LIGHT
- *   page background  #111115        #bab3d2
- *   panels/borders   #2d2d33        #8787a9
- *   input boxes      #101012        #8787a9
- *   dropdown menus   #222222        #bbc0ff
- *   hover fill       #414141        #8787a9
- *   primary text     #f0f0f3        #000000
- *   helper text      #9d9da4        #525267
+ *   DARK ("Midnight Aubergine & Gold")   LIGHT ("Sunlit Mauve & Sand", 4-Tier)
+ *   page canvas      #141118             #e3dacb (Tier 3: warm oat-sand)
+ *   sidebar          #1c1823             #e3dacb (Tier 3 + border)
+ *   cards / frames   #1d1825             #efe8dc (Tier 2: warm linen)
+ *   inputs / editors #100d14             #f8f5ee (Tier 1: soft cream-linen)
+ *   headers / soft   #261e32             #d7cad9 (Tier 4: dusty mauve, hover #c6b4ca)
+ *   borders          #312a3d / #4a405c   #beb0be / #958298
+ *   gold accent      #c9a45c             #c99c47 (text #875a11 AA+)
+ *   primary text     #f5f1ea             #241c2c
+ *   helper text      #b8afc4             #57495e
  *
  * The values are unlayered, so they beat Payload's own
- * `html[data-theme=...]` definitions. The "Create New Event" form
- * (src/payload/collections/Events/EditView.tsx) is painted from the same two
- * schemes, and its custom field components (TimePicker, ImagePosition) read
- * the theme variables defined there.
+ * `html[data-theme=...]` definitions. Shared --gh-* semantic tokens below
+ * form the single source of truth for both themes across custom.css,
+ * EditViews, and custom field/header components.
  */
 
 html[data-theme='dark'] {
   /* Warm "Midnight Aubergine & Gold" palette inspired by Grace House's
      public brand tokens (aubergine #32243f, gold #c9a45c, warm amber #e3a857,
-     ivory #f5f1ea). Scoped strictly to dark mode; light mode remains locked
-     off in payload.config.ts. */
+     ivory #f5f1ea). */
+  color-scheme: dark;
   --theme-bg: #141118;
   --theme-text: #f5f1ea;
   --theme-input-bg: #100d14;
@@ -66,61 +67,149 @@ html[data-theme='dark'] {
   --theme-error-500: #d46655;
 
   /* Shared Grace House admin semantic tokens (used across dashboard,
-     navigation, buttons, cards, and custom edit views) */
+     navigation, buttons, cards, modals, and custom edit views) */
+  --gh-text-primary: #f5f1ea;
+  --gh-text-muted: #b8afc4;
   --gh-accent: #c9a45c;
   --gh-accent-hover: #e3a857;
+  --gh-accent-text: #c9a45c;
   --gh-accent-ink: #141118;
   --gh-accent-soft: rgba(201, 164, 92, 0.14);
   --gh-accent-border: rgba(201, 164, 92, 0.45);
   --gh-aubergine: #32243f;
   --gh-aubergine-soft: #261e32;
+  --gh-surface-sidebar: #1c1823;
   --gh-surface-card: #1d1825;
   --gh-surface-card-hover: #262030;
   --gh-surface-input: #100d14;
   --gh-border-subtle: #312a3d;
   --gh-border-strong: #4a405c;
+  --gh-banner-bg:
+    radial-gradient(circle at top right, rgba(201, 164, 92, 0.14), transparent 45%),
+    linear-gradient(135deg, #261d34 0%, #1b1625 60%, #1d1827 100%);
+  --gh-banner-border: rgba(201, 164, 92, 0.28);
+  --gh-emblem-bg: rgba(20, 17, 24, 0.65);
+  --gh-emblem-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --gh-stat-bg: rgba(20, 17, 24, 0.55);
+  --gh-stat-hover-bg: rgba(50, 36, 63, 0.55);
+  --gh-badge-bg: rgba(20, 17, 24, 0.6);
+  --gh-divider-soft: rgba(255, 255, 255, 0.08);
+  --gh-table-row-hover: rgba(201, 164, 92, 0.05);
+  --gh-backdrop: rgba(10, 8, 14, 0.85);
+  --gh-placeholder-gradient: linear-gradient(126deg, #32243f, #141118);
+  --gh-preview-stage: #221d2b;
   --gh-danger: #c45645;
   --gh-danger-hover: #d46655;
+  --gh-danger-bg: #3a2323;
+  --gh-danger-border: #6b3434;
+  --gh-danger-text: #fecaca;
   --gh-success: #5fa883;
   --gh-success-soft: rgba(95, 168, 131, 0.16);
+  --gh-success-bg: #1f3a2e;
+  --gh-success-border: #2f6b4f;
+  --gh-success-text: #a7f3d0;
   --gh-warning: #e3a857;
   --gh-warning-soft: rgba(227, 168, 87, 0.16);
+  --gh-warning-bg: #332814;
+  --gh-warning-border: #6b5324;
+  --gh-warning-text: #fde68a;
   --gh-shadow-card: 0 4px 16px rgba(6, 4, 10, 0.32);
   --gh-shadow-card-hover: 0 10px 26px rgba(6, 4, 10, 0.48);
+  --gh-shadow-frame: 0 8px 30px rgba(6, 4, 10, 0.4);
+  --gh-shadow-dropdown: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --gh-shadow-modal: 0 20px 70px rgba(0, 0, 0, 0.65);
 }
 
 html[data-theme='light'] {
-  /* Page background and core text colors. The panel background is the
-     requested #bab3d2, text is black. */
-  --theme-bg: #bab3d2;
-  --theme-text: #000000;
-  --theme-input-bg: #080808;
+  /* "Sunlit Mauve & Sand" — 4-tier warm light theme echoing Grace House's
+     public site (Input #f8f5ee -> Card #efe8dc -> Canvas/Sidebar #e3dacb
+     -> Dusty Mauve Headers/Secondary #d7cad9, hover #c6b4ca). Zero stark
+     white glare, with deep aubergine ink and WCAG AA+ antique-gold accents. */
+  color-scheme: light;
+  --theme-bg: #e3dacb;
+  --theme-text: #241c2c;
+  --theme-input-bg: #f8f5ee;
 
-  /* Payload's elevation scale, remapped to the light scheme. Low steps are
-     light surfaces, high steps are dark (text on light), the inverse of the
-     dark theme above. Accent steps (the Save button and its hover) come from
-     the requested #00aeef. */
-  --theme-elevation-0: #bab3d2; /* page background */
-  --theme-elevation-50: #c4bedd; /* subtle layer above the page */
-  --theme-elevation-100: #bbc0ff; /* dropdown menus, secondary fills */
-  --theme-elevation-150: #8787a9; /* borders, the form "frame" */
-  --theme-elevation-200: #7e7ea3; /* secondary fills (input borders) */
-  --theme-elevation-250: #75759b;
-  --theme-elevation-300: #8787a9; /* hover fills */
-  --theme-elevation-350: #6b6b91;
-  --theme-elevation-400: #62628a; /* muted labels (sidebar group headers) */
-  --theme-elevation-450: #5a5a80;
-  --theme-elevation-500: #525267; /* helper text */
-  --theme-elevation-550: #4c4c60;
-  --theme-elevation-600: #0093cc; /* primary (Save) button hover */
-  --theme-elevation-650: #008ac0;
-  --theme-elevation-700: #0080b3;
-  --theme-elevation-750: #0077a6;
-  --theme-elevation-800: #00aeef; /* primary (Save) button fill */
-  --theme-elevation-850: #2e2e3d;
-  --theme-elevation-900: #1a1a24;
-  --theme-elevation-950: #0d0d12;
-  --theme-elevation-1000: #000000; /* primary text */
+  /* Payload's elevation scale remapped to Sunlit Mauve & Sand. Low steps are
+     warm sand & mauve surfaces, high steps are deep aubergine ink on light. */
+  --theme-elevation-0: #e3dacb; /* Tier 3: page canvas */
+  --theme-elevation-50: #efe8dc; /* Tier 2: cards & raised layers */
+  --theme-elevation-100: #d7cad9; /* Tier 4: dusty mauve dropdowns, secondary fills */
+  --theme-elevation-150: #beb0be; /* subtle borders, form frames */
+  --theme-elevation-200: #ab9bad; /* input & secondary borders */
+  --theme-elevation-250: #958298; /* stronger borders */
+  --theme-elevation-300: #c6b4ca; /* Tier 4 mauve hover fills */
+  --theme-elevation-350: #837087;
+  --theme-elevation-400: #6f5e75; /* muted labels */
+  --theme-elevation-450: #615268; /* placeholders & subtle icons */
+  --theme-elevation-500: #57495e; /* helper text */
+  --theme-elevation-550: #4c4054;
+  --theme-elevation-600: #42364a;
+  --theme-elevation-650: #392e41;
+  --theme-elevation-700: #312739;
+  --theme-elevation-750: #2b2233;
+  --theme-elevation-800: #271f2f; /* high-emphasis text & icons */
+  --theme-elevation-850: #251d2d;
+  --theme-elevation-900: #241c2c; /* primary text */
+  --theme-elevation-950: #1d1624;
+  --theme-elevation-1000: #16101c; /* primary headings */
+
+  /* Harmonized Payload semantic feedback tokens */
+  --theme-success-500: #2b7a52;
+  --theme-warning-500: #a86c16;
+  --theme-error-500: #b83b2e;
+
+  /* Shared Grace House admin semantic tokens (4-tier Sunlit Mauve & Sand) */
+  --gh-text-primary: #241c2c;
+  --gh-text-muted: #57495e;
+  --gh-accent: #c99c47;
+  --gh-accent-hover: #b38530;
+  --gh-accent-text: #875a11;
+  --gh-accent-ink: #1a131f;
+  --gh-accent-soft: rgba(201, 156, 71, 0.18);
+  --gh-accent-border: rgba(154, 111, 30, 0.52);
+  --gh-aubergine: #c6b4ca;
+  --gh-aubergine-soft: #d7cad9;
+  --gh-surface-sidebar: #e3dacb;
+  --gh-surface-card: #efe8dc;
+  --gh-surface-card-hover: #f8f5ee;
+  --gh-surface-input: #f8f5ee;
+  --gh-border-subtle: #beb0be;
+  --gh-border-strong: #958298;
+  --gh-banner-bg:
+    radial-gradient(circle at top right, rgba(201, 156, 71, 0.16), transparent 48%),
+    linear-gradient(135deg, #d7cad9 0%, #e7ded8 60%, #efe8dc 100%);
+  --gh-banner-border: rgba(154, 111, 30, 0.42);
+  --gh-emblem-bg: #f8f5ee;
+  --gh-emblem-inset: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --gh-stat-bg: #f8f5ee;
+  --gh-stat-hover-bg: #d7cad9;
+  --gh-badge-bg: #e3dacb;
+  --gh-divider-soft: rgba(36, 28, 44, 0.12);
+  --gh-table-row-hover: rgba(135, 90, 17, 0.07);
+  --gh-backdrop: rgba(36, 28, 44, 0.55);
+  --gh-placeholder-gradient: linear-gradient(126deg, #d7cad9, #efe8dc);
+  --gh-preview-stage: #d7cec0;
+  --gh-danger: #b83b2e;
+  --gh-danger-hover: #9e2f24;
+  --gh-danger-bg: #f4d9d5;
+  --gh-danger-border: #c97d75;
+  --gh-danger-text: #7a1f16;
+  --gh-success: #2b7a52;
+  --gh-success-soft: rgba(43, 122, 82, 0.14);
+  --gh-success-bg: #d6ebdd;
+  --gh-success-border: #6eae89;
+  --gh-success-text: #1b593a;
+  --gh-warning: #a86c16;
+  --gh-warning-soft: rgba(168, 108, 22, 0.15);
+  --gh-warning-bg: #f5e6c8;
+  --gh-warning-border: #c79d4b;
+  --gh-warning-text: #6e460a;
+  --gh-shadow-card: 0 3px 12px rgba(42, 30, 56, 0.08);
+  --gh-shadow-card-hover: 0 8px 22px rgba(42, 30, 56, 0.14);
+  --gh-shadow-frame: 0 6px 24px rgba(42, 30, 56, 0.1);
+  --gh-shadow-dropdown: 0 12px 32px rgba(42, 30, 56, 0.18);
+  --gh-shadow-modal: 0 20px 60px rgba(36, 28, 44, 0.28);
 }
 
 html {
@@ -275,7 +364,7 @@ html {
 .gh-block-type-field__button:hover:not(:disabled) {
   background: var(--gh-aubergine, #32243f) !important;
   border-color: var(--gh-accent-border, rgba(201, 164, 92, 0.45)) !important;
-  color: #ffffff !important;
+  color: var(--theme-elevation-1000, #ffffff) !important;
 }
 
 .gh-block-type-field__button.is-selected {
@@ -383,7 +472,7 @@ html {
 .gh-block-photo-input .upload__wrap,
 .gh-block-photo-input .upload__dropzone {
   background: transparent;
-  color: #f5f5f5;
+  color: var(--gh-text-primary, #f5f5f5);
 }
 
 .gh-block-photo-input button {
@@ -415,7 +504,7 @@ html {
   border: 1px solid var(--gh-border-subtle, #312a3d) !important;
   border-radius: 12px !important;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(6, 4, 10, 0.25);
+  box-shadow: var(--gh-shadow-card, 0 4px 16px rgba(6, 4, 10, 0.25));
   margin-bottom: 1.25rem !important;
 }
 
@@ -441,7 +530,7 @@ html {
 }
 
 .collapsible__toggle-wrap svg {
-  color: var(--gh-accent, #c9a45c) !important;
+  color: var(--gh-accent-text, var(--gh-accent, #c9a45c)) !important;
 }
 
 /* Helper/description text inside Heading / Paragraph / Photo cards */
@@ -545,7 +634,7 @@ html {
   background: var(--theme-elevation-100) !important;
   border: 1px solid var(--theme-elevation-300) !important;
   border-radius: 5px !important;
-  color: #ffffff !important;
+  color: var(--theme-elevation-900) !important;
   font-size: 0.9rem !important;
   font-weight: 600 !important;
   text-decoration: none !important;
@@ -555,7 +644,7 @@ html {
 .list-header__actions .gh-create-media-list-button:hover {
   background: var(--theme-elevation-200) !important;
   border-color: var(--theme-elevation-500) !important;
-  color: #ffffff !important;
+  color: var(--theme-elevation-1000) !important;
 }
 
 /* Dashboard collection/global cards: remove the separate quick-create
@@ -626,7 +715,7 @@ html {
 .gh-media-picker__back:hover {
   background: var(--gh-aubergine, #32243f);
   border-color: var(--gh-accent, #c9a45c);
-  color: #ffffff;
+  color: var(--theme-elevation-1000, #ffffff);
 }
 
 .gh-media-picker__choose {
@@ -657,7 +746,7 @@ html {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(10, 8, 14, 0.85);
+  background: var(--gh-backdrop, rgba(10, 8, 14, 0.85));
   backdrop-filter: blur(4px);
   color: var(--gh-text-primary, #f6f3eb);
 }
@@ -672,7 +761,7 @@ html {
   border: 1px solid var(--gh-border-strong, #4a405c);
   border-radius: 14px;
   background: var(--theme-elevation-50, #1c1823);
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.65);
+  box-shadow: var(--gh-shadow-modal, 0 20px 70px rgba(0, 0, 0, 0.65));
 }
 
 .gh-media-picker__header {
@@ -720,7 +809,7 @@ html {
 .gh-media-picker__close:hover {
   background: var(--gh-aubergine, #32243f);
   border-color: var(--gh-accent, #c9a45c);
-  color: #ffffff;
+  color: var(--theme-elevation-1000, #ffffff);
 }
 
 .gh-media-picker__search {
@@ -805,7 +894,7 @@ html {
   justify-content: center;
   overflow: hidden;
   border-radius: 6px;
-  background: #101014;
+  background: var(--gh-surface-input, #101014);
 }
 
 .gh-media-picker__thumb img {
@@ -817,7 +906,7 @@ html {
 
 .gh-media-picker__no-image {
   padding: 12px;
-  color: #a9a9b3;
+  color: var(--gh-text-muted, #a9a9b3);
   font-size: 0.85rem;
   text-align: center;
 }
@@ -826,7 +915,7 @@ html {
   display: -webkit-box;
   flex-shrink: 0;
   overflow: hidden;
-  color: #f3f3f5;
+  color: var(--gh-text-primary, #f3f3f5);
   font-size: 0.92rem;
   font-weight: 650;
   line-height: 1.35;
@@ -837,7 +926,7 @@ html {
 .gh-media-picker__filename {
   flex-shrink: 0;
   overflow: hidden;
-  color: #aaaab4;
+  color: var(--gh-text-muted, #aaaab4);
   font-size: 0.78rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -848,12 +937,12 @@ html {
   align-self: center;
   margin: 0;
   padding: 32px 12px;
-  color: #c3c3cc;
+  color: var(--theme-elevation-700, #c3c3cc);
   text-align: center;
 }
 
 .gh-media-picker__error {
-  color: #ffaaaa;
+  color: var(--gh-danger, #ffaaaa);
 }
 
 .gh-media-picker__footer {
@@ -868,7 +957,7 @@ html {
 }
 
 .gh-media-picker__page {
-  color: #b5b5bf;
+  color: var(--gh-text-muted, #b5b5bf);
   font-size: 0.85rem;
 }
 
@@ -903,7 +992,7 @@ html {
   min-height: 160px;
   object-fit: contain;
   border-radius: 8px;
-  background: #0c0c0f;
+  background: var(--gh-surface-input, #0c0c0f);
 }
 
 .gh-media-picker__preview-unavailable {
@@ -913,8 +1002,8 @@ html {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: #101014;
-  color: #b5b5bf;
+  background: var(--gh-surface-input, #101014);
+  color: var(--gh-text-muted, #b5b5bf);
 }
 
 .gh-media-picker__preview-details {
@@ -922,12 +1011,12 @@ html {
   width: 100%;
   flex-direction: column;
   gap: 4px;
-  color: #f0f0f3;
+  color: var(--gh-text-primary, #f0f0f3);
   text-align: center;
 }
 
 .gh-media-picker__preview-details span {
-  color: #aaaab4;
+  color: var(--gh-text-muted, #aaaab4);
   font-size: 0.85rem;
 }
 
@@ -1018,7 +1107,7 @@ html {
     position: sticky;
     bottom: 0;
     padding: 10px 0 0;
-    background: #1c1c21;
+    background: var(--theme-elevation-50, #1c1c21);
   }
 }
 
@@ -1036,7 +1125,7 @@ html {
 
 /* Compact Lives Changed portrait preview: replace Payload's large upload card. */
 .gh-media-picker-field--profile-photo .upload__dropzoneAndUpload { display: none !important; }
-.gh-profile-photo-preview { position: relative; display: inline-flex; width: 112px; height: 140px; overflow: hidden; border: 1px solid #55555f; border-radius: 8px; background: #101014; }
+.gh-profile-photo-preview { position: relative; display: inline-flex; width: 112px; height: 140px; overflow: hidden; border: 1px solid var(--gh-border-strong, #55555f); border-radius: 8px; background: var(--gh-surface-input, #101014); }
 .gh-profile-photo-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gh-profile-photo-preview__remove { position: absolute; top: 5px; right: 5px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background: rgba(0,0,0,.78); color: #fff; font-size: 0; line-height: 0; cursor: pointer; }
 .gh-profile-photo-preview__remove::before { content: "×"; display: block; font-family: Arial, sans-serif; font-size: 22px; line-height: 1; transform: translateY(1px); }
@@ -1065,7 +1154,7 @@ html {
 /* Hide Payload's selected-file thumbnail strip as well; the custom large preview
    above it is the only selected-image preview for Photo blocks. */
 .gh-media-picker-field--photo-block .upload__wrap { display: none !important; }
-.gh-photo-block-preview { position: relative; display: block; width: min(100%, 560px); margin: 4px 0 8px; overflow: hidden; border: 1px solid #55555f; border-radius: 8px; background: #101014; }
+.gh-photo-block-preview { position: relative; display: block; width: min(100%, 560px); margin: 4px 0 8px; overflow: hidden; border: 1px solid var(--gh-border-strong, #55555f); border-radius: 8px; background: var(--gh-surface-input, #101014); }
 .gh-photo-block-preview img { display: block; width: 100%; max-height: 420px; object-fit: contain; }
 .gh-photo-block-preview__remove { position: absolute; top: 9px; right: 9px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: rgba(0,0,0,.8); color: #fff; font-size: 0; line-height: 0; cursor: pointer; }
 .gh-photo-block-preview__remove::before { content: "×"; display: block; font-family: Arial, sans-serif; font-size: 24px; line-height: 1; transform: translateY(1px); }
@@ -1175,25 +1264,25 @@ html {
   }
 }
 
-/* Board member explanatory text: improve readability. */
+/* Board member explanatory text: improve readability across themes. */
 [class*="field-description-members__"] {
-  color: #d7d7e0 !important;
+  color: var(--gh-text-muted, #b8afc4) !important;
 }
 /* Board member explanatory text: improve contrast in the edit form. */
 .collection-edit--board .field-description {
-  color: #d7d7e0 !important;
+  color: var(--gh-text-muted, #b8afc4) !important;
 }
 /* Board image-positioning explanation: improve readability. */
 .gh-image-position-description {
-  color: #b8b8c0 !important;
+  color: var(--gh-text-muted, #b8afc4) !important;
 }
 
-/* Intro Paragraph Lexical editor: use the same black input surface as Heading. */
+/* Intro Paragraph Lexical editor: match the theme input surface as Heading. */
 .gh-intro-paragraph-input .editor-container,
 .gh-intro-paragraph-input .lexical-editor,
 .gh-intro-paragraph-input [contenteditable="true"] {
-  background-color: #080808 !important;
-  color: #f5f5f5 !important;
+  background-color: var(--gh-surface-input, #100d14) !important;
+  color: var(--theme-text, #f5f1ea) !important;
 }
 
 .gh-intro-paragraph-input [contenteditable="true"] {
@@ -1204,62 +1293,57 @@ html {
 
 .gh-intro-paragraph-input [contenteditable="true"] p,
 .gh-intro-paragraph-input [contenteditable="true"] li {
-  color: #f5f5f5 !important;
+  color: var(--theme-text, #f5f1ea) !important;
 }
 
-/* Keep every Payload long-form text editor on a true black input surface,
-   regardless of the selected admin theme. This covers standard textareas
-   and Lexical rich-text editors across collections and globals. */
+/* Long-form text editors (standard textareas and Lexical rich-text editors)
+   follow the active theme's input surface and primary text tokens. */
 .payload .field-type.textarea textarea,
 .payload .field-type.textarea .textarea,
 .payload .rich-text-lexical .editor-container,
 .payload .rich-text-lexical .lexical-editor,
 .payload .rich-text-lexical [contenteditable="true"],
 .payload [class*="rich-text"] [contenteditable="true"] {
-  background-color: #080808 !important;
-  color: #f5f5f5 !important;
+  background-color: var(--gh-surface-input, #100d14) !important;
+  color: var(--theme-text, #f5f1ea) !important;
 }
 .payload .field-type.textarea textarea,
 .payload .rich-text-lexical [contenteditable="true"],
 .payload [class*="rich-text"] [contenteditable="true"] {
-  caret-color: #f5f5f5;
+  caret-color: var(--theme-text, #f5f1ea);
 }
 .payload .rich-text-lexical [contenteditable="true"] p,
 .payload .rich-text-lexical [contenteditable="true"] li,
 .payload [class*="rich-text"] [contenteditable="true"] p,
 .payload [class*="rich-text"] [contenteditable="true"] li {
-  color: #f5f5f5 !important;
+  color: var(--theme-text, #f5f1ea) !important;
 }
 
 
-/* Standard Payload text-entry controls: keep every editable input dark in
-   both the Light and Dark admin themes. Exclude controls whose native
-   appearance communicates a non-text action or selection. */
+/* Standard Payload text-entry controls follow the active theme input tokens. */
 .payload input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="range"]):not([type="color"]),
 .payload select,
 .payload textarea {
-  background-color: #080808 !important;
-  color: #f5f5f5 !important;
-  color-scheme: dark;
+  background-color: var(--gh-surface-input, #100d14) !important;
+  color: var(--theme-text, #f5f1ea) !important;
 }
 
 .payload input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="range"]):not([type="color"])::placeholder,
 .payload textarea::placeholder {
-  color: #888888 !important;
+  color: var(--theme-elevation-450, #9b92ac) !important;
   opacity: 1;
 }
 
 .payload input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="range"]):not([type="color"]):focus,
 .payload select:focus,
 .payload textarea:focus {
-  background-color: #080808 !important;
-  color: #f5f5f5 !important;
+  background-color: var(--gh-surface-input, #100d14) !important;
+  color: var(--theme-text, #f5f1ea) !important;
 }
 
 
-/* Paragraph Lexical editors inside array blocks. The array row intentionally
-   uses #7c7a8b for its card surface; override the editor surfaces themselves
-   so Paragraph inputs remain near-black without changing the card. */
+/* Paragraph Lexical editors inside array blocks: use the active theme's
+   input surface so editors clearly separate from the card surface. */
 .payload .array-field__row .gh-intro-paragraph-input,
 .payload .array-field__row .gh-intro-paragraph-input .field-type,
 .payload .array-field__row .gh-intro-paragraph-input .rich-text-lexical,
@@ -1269,16 +1353,16 @@ html {
 .payload .array-field__row .rich-text-lexical .editor-container,
 .payload .array-field__row .rich-text-lexical .lexical-editor,
 .payload .array-field__row .rich-text-lexical [contenteditable="true"] {
-  background: #080808 !important;
-  background-color: #080808 !important;
-  color: #f5f5f5 !important;
+  background: var(--gh-surface-input, #100d14) !important;
+  background-color: var(--gh-surface-input, #100d14) !important;
+  color: var(--theme-text, #f5f1ea) !important;
 }
 
 .payload .array-field__row .gh-intro-paragraph-input [contenteditable="true"] p,
 .payload .array-field__row .gh-intro-paragraph-input [contenteditable="true"] li,
 .payload .array-field__row .rich-text-lexical [contenteditable="true"] p,
 .payload .array-field__row .rich-text-lexical [contenteditable="true"] li {
-  color: #f5f5f5 !important;
+  color: var(--theme-text, #f5f1ea) !important;
 }
 
 /* Shared Lexical Paragraph editor surface inside array blocks.
@@ -1293,20 +1377,20 @@ html[data-theme] .array-field__row .field-type:has([contenteditable="true"]) > d
 html[data-theme] .array-field__row .field-type:has([contenteditable="true"]) > div > div,
 html[data-theme] .array-field__row [contenteditable="true"],
 html[data-theme] .array-field__row [data-lexical-editor="true"] {
-  background: #080808 !important;
-  background-color: #080808 !important;
-  color: #f5f5f5 !important;
+  background: var(--gh-surface-input, #100d14) !important;
+  background-color: var(--gh-surface-input, #100d14) !important;
+  color: var(--theme-text, #f5f1ea) !important;
 }
 
 html[data-theme] .array-field__row [contenteditable="true"] p,
 html[data-theme] .array-field__row [contenteditable="true"] li,
 html[data-theme] .array-field__row [data-lexical-editor="true"] p,
 html[data-theme] .array-field__row [data-lexical-editor="true"] li {
-  color: #f5f5f5 !important;
+  color: var(--theme-text, #f5f1ea) !important;
 }
 
 html[data-theme] .array-field__row [contenteditable="true"] {
-  caret-color: #f5f5f5 !important;
+  caret-color: var(--theme-text, #f5f1ea) !important;
 }
 
 .table tbody tr td {
@@ -1322,49 +1406,55 @@ html[data-theme] .array-field__row [contenteditable="true"] {
 }
 
 /* ============================================================================
-   Phase 1 — Grace House Dark Theme Surfaces (Midnight Aubergine & Gold)
-   Scoped strictly under html[data-theme='dark'] so light mode remains
-   disabled and unaltered.
+   Phase 1 — Grace House Theme Surfaces (Dark: Midnight Aubergine & Gold,
+   Light: Sunlit Mauve & Sand 4-Tier). Scoped under html[data-theme] so both
+   themes share identical structure and polish via --gh-* semantic tokens.
    ============================================================================ */
 
-/* Warm deep-ink input surfaces and focus ring across standard text inputs
-   and Lexical editors in dark mode. */
-html[data-theme='dark'] .payload input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="range"]):not([type="color"]),
-html[data-theme='dark'] .payload select,
-html[data-theme='dark'] .payload textarea,
-html[data-theme='dark'] .payload .field-type.textarea textarea,
-html[data-theme='dark'] .payload .field-type.textarea .textarea,
-html[data-theme='dark'] .payload .rich-text-lexical .editor-container,
-html[data-theme='dark'] .payload .rich-text-lexical .lexical-editor,
-html[data-theme='dark'] .payload .rich-text-lexical [contenteditable="true"],
-html[data-theme='dark'] .payload [class*="rich-text"] [contenteditable="true"],
-html[data-theme='dark'] .array-field__row .rich-text-lexical,
-html[data-theme='dark'] .array-field__row .rich-text-lexical .editor-container,
-html[data-theme='dark'] .array-field__row .rich-text-lexical .lexical-editor,
-html[data-theme='dark'] .array-field__row [contenteditable="true"],
-html[data-theme='dark'] .array-field__row [data-lexical-editor="true"] {
+/* Header theme toggle button hover state */
+html[data-theme] .gh-theme-toggle:hover {
+  background: var(--gh-aubergine-soft) !important;
+  border-color: var(--gh-accent-border) !important;
+}
+
+/* Input surfaces and focus ring across standard text inputs and Lexical
+   editors in both Light and Dark modes. */
+html[data-theme] .payload input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="range"]):not([type="color"]),
+html[data-theme] .payload select,
+html[data-theme] .payload textarea,
+html[data-theme] .payload .field-type.textarea textarea,
+html[data-theme] .payload .field-type.textarea .textarea,
+html[data-theme] .payload .rich-text-lexical .editor-container,
+html[data-theme] .payload .rich-text-lexical .lexical-editor,
+html[data-theme] .payload .rich-text-lexical [contenteditable="true"],
+html[data-theme] .payload [class*="rich-text"] [contenteditable="true"],
+html[data-theme] .array-field__row .rich-text-lexical,
+html[data-theme] .array-field__row .rich-text-lexical .editor-container,
+html[data-theme] .array-field__row .rich-text-lexical .lexical-editor,
+html[data-theme] .array-field__row [contenteditable="true"],
+html[data-theme] .array-field__row [data-lexical-editor="true"] {
   background-color: var(--gh-surface-input) !important;
   color: var(--theme-text) !important;
 }
 
-html[data-theme='dark'] .payload input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="range"]):not([type="color"]):focus,
-html[data-theme='dark'] .payload select:focus,
-html[data-theme='dark'] .payload textarea:focus {
+html[data-theme] .payload input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="range"]):not([type="color"]):focus,
+html[data-theme] .payload select:focus,
+html[data-theme] .payload textarea:focus {
   border-color: var(--gh-accent) !important;
   box-shadow: 0 0 0 2px var(--gh-accent-soft) !important;
   outline: none;
 }
 
 /* Accessible gold keyboard focus rings */
-html[data-theme='dark'] a:focus-visible,
-html[data-theme='dark'] button:focus-visible,
-html[data-theme='dark'] [tabindex]:focus-visible {
+html[data-theme] a:focus-visible,
+html[data-theme] button:focus-visible,
+html[data-theme] [tabindex]:focus-visible {
   outline: 2px solid var(--gh-accent);
   outline-offset: 2px;
 }
 
 /* Primary action buttons (Save, Publish, Login submit, modal confirmations) */
-html[data-theme='dark'] .btn--style-primary {
+html[data-theme] .btn--style-primary {
   background-color: var(--gh-accent);
   border: 1px solid var(--gh-accent);
   color: var(--gh-accent-ink);
@@ -1373,29 +1463,29 @@ html[data-theme='dark'] .btn--style-primary {
   transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
-html[data-theme='dark'] .btn--style-primary:hover:not(:disabled),
-html[data-theme='dark'] .btn--style-primary:focus-visible:not(:disabled) {
+html[data-theme] .btn--style-primary:hover:not(:disabled),
+html[data-theme] .btn--style-primary:focus-visible:not(:disabled) {
   background-color: var(--gh-accent-hover);
   border-color: var(--gh-accent-hover);
   color: var(--gh-accent-ink);
   box-shadow: 0 4px 14px rgba(201, 164, 92, 0.28);
 }
 
-html[data-theme='dark'] .btn--style-secondary {
+html[data-theme] .btn--style-secondary {
   border-radius: 7px;
   border-color: var(--gh-border-strong);
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
-html[data-theme='dark'] .btn--style-secondary:hover:not(:disabled) {
+html[data-theme] .btn--style-secondary:hover:not(:disabled) {
   border-color: var(--gh-accent-border);
   background-color: var(--gh-aubergine-soft);
 }
 
-/* List header Create New button: warm aubergine + gold accent border so
+/* List header Create New button: aubergine soft fill + gold accent border so
    primary creation stands out cleanly (and keeps Media Library's ::after
-   "Add Images" ivory label high-contrast). */
-html[data-theme='dark'] .list-header__title-actions .list-create-new-doc__create-new-button {
+   "Add Images" label high-contrast in both themes). */
+html[data-theme] .list-header__title-actions .list-create-new-doc__create-new-button {
   background: var(--gh-aubergine-soft) !important;
   border-color: var(--gh-accent-border) !important;
   border-radius: 7px !important;
@@ -1403,58 +1493,58 @@ html[data-theme='dark'] .list-header__title-actions .list-create-new-doc__create
   transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
-html[data-theme='dark'] .list-header__title-actions .list-create-new-doc__create-new-button:hover {
+html[data-theme] .list-header__title-actions .list-create-new-doc__create-new-button:hover {
   background: var(--gh-aubergine) !important;
   border-color: var(--gh-accent) !important;
   box-shadow: 0 4px 12px rgba(201, 164, 92, 0.18);
 }
 
-html[data-theme='dark'] .list-header__title-actions button[aria-label="Bulk Upload"],
-html[data-theme='dark'] .list-header__title-actions .gh-dashboard-list-button,
-html[data-theme='dark'] .list-header__actions .gh-dashboard-list-button {
+html[data-theme] .list-header__title-actions button[aria-label="Bulk Upload"],
+html[data-theme] .list-header__title-actions .gh-dashboard-list-button,
+html[data-theme] .list-header__actions .gh-dashboard-list-button {
   border-color: var(--gh-accent-border) !important;
   border-radius: 7px !important;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 /* Sidebar navigation polish */
-html[data-theme='dark'] .nav {
-  background-color: var(--theme-elevation-50);
+html[data-theme] .nav {
+  background-color: var(--gh-surface-sidebar);
   border-right: 1px solid var(--gh-border-subtle);
 }
 
-html[data-theme='dark'] .nav-group__toggle {
-  color: var(--gh-accent);
+html[data-theme] .nav-group__toggle {
+  color: var(--gh-accent-text);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-html[data-theme='dark'] .nav__link {
+html[data-theme] .nav__link {
   border-radius: 6px;
   color: var(--theme-elevation-800);
   transition: background-color 120ms ease, color 120ms ease;
 }
 
-html[data-theme='dark'] .nav__link:hover {
+html[data-theme] .nav__link:hover {
   background-color: var(--theme-elevation-100);
   color: var(--theme-elevation-1000);
 }
 
-html[data-theme='dark'] .nav__link--active,
-html[data-theme='dark'] .nav__link[aria-current="page"] {
+html[data-theme] .nav__link--active,
+html[data-theme] .nav__link[aria-current="page"] {
   background-color: var(--gh-accent-soft);
   color: var(--theme-elevation-1000);
   font-weight: 600;
 }
 
-html[data-theme='dark'] .nav__link-indicator {
+html[data-theme] .nav__link-indicator {
   background-color: var(--gh-accent);
 }
 
 /* Top bar divider: 2px app theme gold with extra breathing room below the account icon label */
-html[data-theme='dark'] .app-header {
+html[data-theme] .app-header {
   height: auto;
   min-height: var(--app-header-height, 4.5rem);
   padding-bottom: 1.25rem;
@@ -1463,19 +1553,19 @@ html[data-theme='dark'] .app-header {
 }
 
 /* Dashboard section groups and cards */
-html[data-theme='dark'] .dashboard {
+html[data-theme] .dashboard {
   padding-top: 0.75rem;
 }
 
-html[data-theme='dark'] .dashboard__group {
+html[data-theme] .dashboard__group {
   margin-bottom: 2.25rem;
 }
 
-html[data-theme='dark'] .dashboard__label {
+html[data-theme] .dashboard__label {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  color: var(--gh-accent);
+  color: var(--gh-accent-text);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -1483,7 +1573,7 @@ html[data-theme='dark'] .dashboard__label {
   margin-bottom: 1rem;
 }
 
-html[data-theme='dark'] .dashboard__label::before {
+html[data-theme] .dashboard__label::before {
   content: "";
   display: inline-block;
   width: 3px;
@@ -1492,7 +1582,7 @@ html[data-theme='dark'] .dashboard__label::before {
   background-color: var(--gh-accent);
 }
 
-html[data-theme='dark'] .dashboard .card {
+html[data-theme] .dashboard .card {
   background-color: var(--gh-surface-card);
   border: 1px solid var(--gh-border-subtle);
   border-radius: 10px;
@@ -1504,59 +1594,59 @@ html[data-theme='dark'] .dashboard .card {
     transform 150ms ease;
 }
 
-html[data-theme='dark'] .dashboard .card:hover,
-html[data-theme='dark'] .dashboard .card:focus-within {
+html[data-theme] .dashboard .card:hover,
+html[data-theme] .dashboard .card:focus-within {
   background-color: var(--gh-surface-card-hover);
   border-color: var(--gh-accent-border);
   box-shadow: var(--gh-shadow-card-hover);
   transform: translateY(-2px);
 }
 
-html[data-theme='dark'] .dashboard .card__title {
+html[data-theme] .dashboard .card__title {
   color: var(--theme-elevation-950);
   font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme='dark'] .dashboard .card,
-  html[data-theme='dark'] .btn--style-primary,
-  html[data-theme='dark'] .btn--style-secondary {
+  html[data-theme] .dashboard .card,
+  html[data-theme] .btn--style-primary,
+  html[data-theme] .btn--style-secondary {
     transition: none;
     transform: none;
   }
 }
 
 /* Collection list table subtle row hover */
-html[data-theme='dark'] .table tbody tr:hover {
-  background-color: rgba(201, 164, 92, 0.05);
+html[data-theme] .table tbody tr:hover {
+  background-color: var(--gh-table-row-hover);
 }
 
 /* Bulk selection toolbar warm accent border */
-html[data-theme='dark'] .list-selection {
+html[data-theme] .list-selection {
   background: var(--gh-aubergine-soft) !important;
   border-color: var(--gh-accent-border) !important;
 }
 
 /* Document Edit Views: form frame styling across collections & globals */
-html[data-theme='dark'] .collection-edit__main-wrapper,
-html[data-theme='dark'] .global-edit__main-wrapper {
+html[data-theme] .collection-edit__main-wrapper,
+html[data-theme] .global-edit__main-wrapper {
   background: var(--gh-surface-card, #1d1825) !important;
   border: 1px solid var(--gh-border-subtle, #312a3d) !important;
   border-radius: 16px !important;
-  box-shadow: 0 8px 30px rgba(6, 4, 10, 0.4) !important;
+  box-shadow: var(--gh-shadow-frame, 0 8px 30px rgba(6, 4, 10, 0.4)) !important;
   margin-top: 12px !important;
   padding: 28px !important;
 }
 
-html[data-theme='dark'] .collection-edit__main-wrapper .field-label,
-html[data-theme='dark'] .global-edit__main-wrapper .field-label {
+html[data-theme] .collection-edit__main-wrapper .field-label,
+html[data-theme] .global-edit__main-wrapper .field-label {
   color: var(--gh-text-primary, #f6f3eb);
 }
 
-html[data-theme='dark'] .collection-edit__main-wrapper input:not([type="checkbox"]):not([type="radio"]),
-html[data-theme='dark'] .global-edit__main-wrapper input:not([type="checkbox"]):not([type="radio"]),
-html[data-theme='dark'] .collection-edit__main-wrapper textarea,
-html[data-theme='dark'] .global-edit__main-wrapper textarea {
+html[data-theme] .collection-edit__main-wrapper input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme] .global-edit__main-wrapper input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme] .collection-edit__main-wrapper textarea,
+html[data-theme] .global-edit__main-wrapper textarea {
   background: var(--gh-surface-input, #100d14) !important;
   border: 1px solid var(--gh-border-subtle, #312a3d) !important;
   border-radius: 8px !important;
@@ -1564,17 +1654,17 @@ html[data-theme='dark'] .global-edit__main-wrapper textarea {
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
-html[data-theme='dark'] .collection-edit__main-wrapper input:not([type="checkbox"]):not([type="radio"]):focus,
-html[data-theme='dark'] .global-edit__main-wrapper input:not([type="checkbox"]):not([type="radio"]):focus,
-html[data-theme='dark'] .collection-edit__main-wrapper textarea:focus,
-html[data-theme='dark'] .global-edit__main-wrapper textarea:focus {
+html[data-theme] .collection-edit__main-wrapper input:not([type="checkbox"]):not([type="radio"]):focus,
+html[data-theme] .global-edit__main-wrapper input:not([type="checkbox"]):not([type="radio"]):focus,
+html[data-theme] .collection-edit__main-wrapper textarea:focus,
+html[data-theme] .global-edit__main-wrapper textarea:focus {
   border-color: var(--gh-accent, #c9a45c) !important;
   box-shadow: 0 0 0 2px var(--gh-accent-soft, rgba(201, 164, 92, 0.2)) !important;
   outline: none !important;
 }
 
-html[data-theme='dark'] .collection-edit__main-wrapper .field-description,
-html[data-theme='dark'] .global-edit__main-wrapper .field-description {
+html[data-theme] .collection-edit__main-wrapper .field-description,
+html[data-theme] .global-edit__main-wrapper .field-description {
   color: var(--gh-text-muted, #b8afc4) !important;
 }
 
@@ -1582,7 +1672,7 @@ html[data-theme='dark'] .global-edit__main-wrapper .field-description {
    Phase 2 — Dashboard Welcome Banner, Rich Cards, and Sidebar Live Site Link
    ============================================================================ */
 
-html[data-theme='dark'] .gh-welcome-banner {
+html[data-theme] .gh-welcome-banner {
   position: relative;
   overflow: visible;
   display: flex;
@@ -1590,15 +1680,13 @@ html[data-theme='dark'] .gh-welcome-banner {
   gap: 1.25rem;
   margin: 0 0 2.25rem;
   padding: 1.5rem 1.75rem;
-  border: 1px solid rgba(201, 164, 92, 0.28);
+  border: 1px solid var(--gh-banner-border);
   border-radius: 14px;
-  background:
-    radial-gradient(circle at top right, rgba(201, 164, 92, 0.14), transparent 45%),
-    linear-gradient(135deg, #261d34 0%, #1b1625 60%, #1d1827 100%);
-  box-shadow: 0 10px 30px rgba(6, 4, 10, 0.42);
+  background: var(--gh-banner-bg);
+  box-shadow: var(--gh-shadow-card-hover);
 }
 
-html[data-theme='dark'] .gh-welcome-banner__top {
+html[data-theme] .gh-welcome-banner__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1606,14 +1694,14 @@ html[data-theme='dark'] .gh-welcome-banner__top {
   gap: 1rem 1.5rem;
 }
 
-html[data-theme='dark'] .gh-welcome-banner__identity {
+html[data-theme] .gh-welcome-banner__identity {
   display: flex;
   align-items: center;
   gap: 1rem;
   min-width: 0;
 }
 
-html[data-theme='dark'] .gh-welcome-banner__emblem {
+html[data-theme] .gh-welcome-banner__emblem {
   display: flex;
   flex: 0 0 52px;
   align-items: center;
@@ -1621,13 +1709,13 @@ html[data-theme='dark'] .gh-welcome-banner__emblem {
   width: 52px;
   height: 52px;
   padding: 8px;
-  border: 1px solid rgba(201, 164, 92, 0.38);
+  border: 1px solid var(--gh-accent-border);
   border-radius: 12px;
-  background: rgba(20, 17, 24, 0.65);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: var(--gh-emblem-bg);
+  box-shadow: var(--gh-emblem-inset);
 }
 
-html[data-theme='dark'] .gh-welcome-banner__emblem img {
+html[data-theme] .gh-welcome-banner__emblem img {
   display: block;
   width: 100%;
   height: auto;
@@ -1635,23 +1723,23 @@ html[data-theme='dark'] .gh-welcome-banner__emblem img {
   object-fit: contain;
 }
 
-html[data-theme='dark'] .gh-welcome-banner__copy {
+html[data-theme] .gh-welcome-banner__copy {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
   min-width: 0;
 }
 
-html[data-theme='dark'] .gh-welcome-banner__eyebrow {
+html[data-theme] .gh-welcome-banner__eyebrow {
   margin: 0;
-  color: var(--gh-accent);
+  color: var(--gh-accent-text);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-html[data-theme='dark'] .gh-welcome-banner__title {
+html[data-theme] .gh-welcome-banner__title {
   margin: 0;
   color: var(--theme-elevation-1000);
   font-family: Georgia, "Times New Roman", serif;
@@ -1660,14 +1748,14 @@ html[data-theme='dark'] .gh-welcome-banner__title {
   line-height: 1.2;
 }
 
-html[data-theme='dark'] .gh-welcome-banner__subtitle {
+html[data-theme] .gh-welcome-banner__subtitle {
   margin: 0.15rem 0 0;
   color: var(--theme-elevation-500);
   font-size: 0.9rem;
   line-height: 1.45;
 }
 
-html[data-theme='dark'] .gh-welcome-banner__site-link {
+html[data-theme] .gh-welcome-banner__site-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1676,7 +1764,7 @@ html[data-theme='dark'] .gh-welcome-banner__site-link {
   padding: 0.55rem 1.05rem;
   border: 1px solid var(--gh-accent-border);
   border-radius: 8px;
-  background: rgba(20, 17, 24, 0.65);
+  background: var(--gh-emblem-bg);
   color: var(--theme-elevation-950);
   font-size: 0.88rem;
   font-weight: 600;
@@ -1685,61 +1773,61 @@ html[data-theme='dark'] .gh-welcome-banner__site-link {
   transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
 }
 
-html[data-theme='dark'] .gh-welcome-banner__site-link:hover {
+html[data-theme] .gh-welcome-banner__site-link:hover {
   background: var(--gh-aubergine);
   border-color: var(--gh-accent);
   color: var(--theme-elevation-1000);
   transform: translateY(-1px);
 }
 
-html[data-theme='dark'] .gh-welcome-banner__stats {
+html[data-theme] .gh-welcome-banner__stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
-html[data-theme='dark'] .gh-welcome-stat {
+html[data-theme] .gh-welcome-stat {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
   padding: 0.8rem 1rem;
   border: 1px solid var(--gh-border-subtle);
   border-radius: 10px;
-  background: rgba(20, 17, 24, 0.55);
+  background: var(--gh-stat-bg);
   text-decoration: none;
   transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
 }
 
-html[data-theme='dark'] .gh-welcome-stat:hover {
-  background: rgba(50, 36, 63, 0.55);
+html[data-theme] .gh-welcome-stat:hover {
+  background: var(--gh-stat-hover-bg);
   border-color: var(--gh-accent-border);
   transform: translateY(-1px);
 }
 
-html[data-theme='dark'] .gh-welcome-stat__value {
-  color: var(--gh-accent);
+html[data-theme] .gh-welcome-stat__value {
+  color: var(--gh-accent-text);
   font-size: 1.45rem;
   font-weight: 700;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
 
-html[data-theme='dark'] .gh-welcome-stat__label {
+html[data-theme] .gh-welcome-stat__label {
   color: var(--theme-elevation-700);
   font-size: 0.8rem;
   font-weight: 500;
 }
 
-html[data-theme='dark'] .gh-welcome-banner__actions {
+html[data-theme] .gh-welcome-banner__actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.65rem 1rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--gh-divider-soft);
 }
 
-html[data-theme='dark'] .gh-welcome-banner__actions-label {
+html[data-theme] .gh-welcome-banner__actions-label {
   color: var(--theme-elevation-450);
   font-size: 0.75rem;
   font-weight: 700;
@@ -1747,14 +1835,14 @@ html[data-theme='dark'] .gh-welcome-banner__actions-label {
   text-transform: uppercase;
 }
 
-html[data-theme='dark'] .gh-welcome-banner__actions-list {
+html[data-theme] .gh-welcome-banner__actions-list {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.55rem;
 }
 
-html[data-theme='dark'] .gh-quick-action {
+html[data-theme] .gh-quick-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1771,25 +1859,25 @@ html[data-theme='dark'] .gh-quick-action {
   transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
-html[data-theme='dark'] .gh-quick-action:hover {
+html[data-theme] .gh-quick-action:hover {
   background: var(--gh-aubergine);
   border-color: var(--gh-accent-border);
   color: var(--theme-elevation-1000);
 }
 
-html[data-theme='dark'] .gh-quick-action__plus {
-  color: var(--gh-accent);
+html[data-theme] .gh-quick-action__plus {
+  color: var(--gh-accent-text);
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1;
 }
 
 /* Enhanced Dashboard Cards (icons, live count badges, inline descriptions) */
-html[data-theme='dark'] .dashboard .card {
+html[data-theme] .dashboard .card {
   height: 100% !important;
 }
 
-html[data-theme='dark'] .dashboard .card.gh-card-enhanced {
+html[data-theme] .dashboard .card.gh-card-enhanced {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
@@ -1801,7 +1889,7 @@ html[data-theme='dark'] .dashboard .card.gh-card-enhanced {
   box-sizing: border-box !important;
 }
 
-html[data-theme='dark'] .gh-card-enhanced__top {
+html[data-theme] .gh-card-enhanced__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1811,50 +1899,50 @@ html[data-theme='dark'] .gh-card-enhanced__top {
   pointer-events: none;
 }
 
-html[data-theme='dark'] .gh-card-enhanced__icon {
+html[data-theme] .gh-card-enhanced__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 28px;
   height: 28px;
-  border: 1px solid rgba(201, 164, 92, 0.26);
+  border: 1px solid var(--gh-banner-border);
   border-radius: 6px;
   background: var(--gh-accent-soft);
-  color: var(--gh-accent);
+  color: var(--gh-accent-text);
   flex: 0 0 auto;
 }
 
-html[data-theme='dark'] .gh-card-enhanced__icon svg {
+html[data-theme] .gh-card-enhanced__icon svg {
   width: 15px;
   height: 15px;
   display: block;
 }
 
-html[data-theme='dark'] .gh-card-enhanced__badge {
+html[data-theme] .gh-card-enhanced__badge {
   display: inline-flex;
   align-items: center;
   padding: 0.15rem 0.5rem;
   border: 1px solid var(--gh-border-strong);
   border-radius: 999px;
-  background: rgba(20, 17, 24, 0.6);
+  background: var(--gh-badge-bg);
   color: var(--theme-elevation-700);
   font-size: 0.7rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
-html[data-theme='dark'] .gh-card-enhanced__arrow {
+html[data-theme] .gh-card-enhanced__arrow {
   color: var(--theme-elevation-450);
   font-size: 0.95rem;
   transition: transform 150ms ease, color 150ms ease;
 }
 
-html[data-theme='dark'] .dashboard .card.gh-card-enhanced:hover .gh-card-enhanced__arrow {
-  color: var(--gh-accent);
+html[data-theme] .dashboard .card.gh-card-enhanced:hover .gh-card-enhanced__arrow {
+  color: var(--gh-accent-text);
   transform: translateX(3px);
 }
 
-html[data-theme='dark'] .dashboard .card.gh-card-enhanced .card__title {
+html[data-theme] .dashboard .card.gh-card-enhanced .card__title {
   margin: 0 !important;
   font-size: 0.95rem !important;
   font-weight: 600 !important;
@@ -1866,7 +1954,7 @@ html[data-theme='dark'] .dashboard .card.gh-card-enhanced .card__title {
   text-overflow: ellipsis !important;
 }
 
-html[data-theme='dark'] .gh-card-enhanced__subtitle {
+html[data-theme] .gh-card-enhanced__subtitle {
   margin: 0 !important;
   margin-top: auto !important;
   color: var(--theme-elevation-500) !important;
@@ -1880,7 +1968,7 @@ html[data-theme='dark'] .gh-card-enhanced__subtitle {
 }
 
 /* Persistent "View Live Site" shortcut in the sidebar navigation */
-html[data-theme='dark'] .gh-nav-live-site {
+html[data-theme] .gh-nav-live-site {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -1897,48 +1985,48 @@ html[data-theme='dark'] .gh-nav-live-site {
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-html[data-theme='dark'] .gh-nav-live-site:hover {
+html[data-theme] .gh-nav-live-site:hover {
   background: var(--gh-aubergine);
   border-color: var(--gh-accent);
   color: var(--theme-elevation-1000);
 }
 
-html[data-theme='dark'] .gh-nav-live-site svg {
+html[data-theme] .gh-nav-live-site svg {
   flex: 0 0 auto;
-  color: var(--gh-accent);
+  color: var(--gh-accent-text);
 }
 
 @media (max-width: 900px) {
-  html[data-theme='dark'] .gh-welcome-banner__stats {
+  html[data-theme] .gh-welcome-banner__stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 767px) {
-  html[data-theme='dark'] .gh-welcome-banner {
+  html[data-theme] .gh-welcome-banner {
     padding: 1.15rem;
     gap: 1rem;
   }
 
-  html[data-theme='dark'] .gh-welcome-banner__site-link {
+  html[data-theme] .gh-welcome-banner__site-link {
     width: 100%;
   }
 
-  html[data-theme='dark'] .gh-quick-action {
+  html[data-theme] .gh-quick-action {
     min-height: 42px;
   }
 
   /* Leave breathing room for the mobile info tooltip button */
-  html[data-theme='dark'] .dashboard .card.gh-card-enhanced {
+  html[data-theme] .dashboard .card.gh-card-enhanced {
     padding-right: 2.6rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme='dark'] .gh-welcome-banner__site-link,
-  html[data-theme='dark'] .gh-welcome-stat,
-  html[data-theme='dark'] .gh-quick-action,
-  html[data-theme='dark'] .gh-card-enhanced__arrow {
+  html[data-theme] .gh-welcome-banner__site-link,
+  html[data-theme] .gh-welcome-stat,
+  html[data-theme] .gh-quick-action,
+  html[data-theme] .gh-card-enhanced__arrow {
     transition: none;
     transform: none;
   }

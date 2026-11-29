@@ -32,33 +32,21 @@ import React from "react";
  * admin panel.
  */
 const css = `
-/* The Home Page Layout palette. The values on .gh-home-layout-edit are the
-   DARK scheme (the original mockup); the html[data-theme='light'] block below
-   repaints the same variables for the Light theme. */
+/* The Home Page Layout palette — derives both Dark and Light themes from
+   the shared semantic tokens in src/app/(payload)/custom.css. */
 .gh-home-layout-edit {
-  --gh-hl-bg: #141118; /* page background */
-  --gh-hl-card: #1d1825; /* each section row card */
-  --gh-hl-card-header: #261e32; /* the card's header strip */
-  --gh-hl-field: #100d14; /* the Section dropdown box */
-  --gh-hl-field-text: #f6f3eb; /* text inside the dropdown */
-  --gh-hl-text: #f6f3eb; /* row labels, menu options */
-  --gh-hl-menu: #241f2d; /* dropdown options menu */
-  --gh-hl-hover: #32243f; /* dropdown hover / current option */
-  --gh-hl-help: #b8afc4; /* field helper text */
+  --gh-hl-bg: var(--theme-bg, #141118);
+  --gh-hl-card: var(--gh-surface-card, #1d1825);
+  --gh-hl-card-header: var(--gh-aubergine-soft, #261e32);
+  --gh-hl-field: var(--gh-surface-input, #100d14);
+  --gh-hl-field-text: var(--gh-text-primary, #f6f3eb);
+  --gh-hl-text: var(--gh-text-primary, #f6f3eb);
+  --gh-hl-menu: var(--theme-elevation-100, #241f2d);
+  --gh-hl-hover: var(--gh-aubergine, #32243f);
+  --gh-hl-help: var(--gh-text-muted, #b8afc4);
   background: var(--gh-hl-bg);
   min-height: 100%;
   padding-bottom: 40px;
-}
-html[data-theme='light'] .gh-home-layout-edit {
-  --gh-hl-bg: #bab3d2;
-  --gh-hl-card: #bbc0ff;
-  --gh-hl-card-header: #8787a9;
-  --gh-hl-field: #8787a9;
-  --gh-hl-field-text: #525267;
-  --gh-hl-text: #000000;
-  --gh-hl-menu: #bbc0ff;
-  --gh-hl-hover: #8787a9;
-  --gh-hl-help: #525267;
 }
 /* The mockup shows no "Sections" heading above the list — only the
    Collapse All / Show All controls on the right of the header. */
@@ -73,7 +61,7 @@ html[data-theme='light'] .gh-home-layout-edit {
 .gh-home-layout-edit .array-field__row.collapsible {
   background: var(--gh-hl-card);
   border: 1px solid var(--gh-border-subtle, #312a3d);
-  box-shadow: 0 4px 16px rgba(6, 4, 10, 0.25);
+  box-shadow: var(--gh-shadow-card, 0 4px 16px rgba(6, 4, 10, 0.25));
   border-radius: 14px;
   /* Deliberately NO overflow: hidden here — the "Section" select renders its
      options menu inline (react-select, no portal), so clipping the card cuts
@@ -132,7 +120,7 @@ html[data-theme='light'] .gh-home-layout-edit {
   background: var(--gh-hl-menu);
   border: 1px solid var(--gh-border-subtle, #312a3d);
   border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(6, 4, 10, 0.4);
+  box-shadow: var(--gh-shadow-dropdown, 0 8px 24px rgba(6, 4, 10, 0.4));
 }
 .gh-home-layout-edit .rs__option {
   color: var(--gh-hl-text);
@@ -140,11 +128,11 @@ html[data-theme='light'] .gh-home-layout-edit {
 .gh-home-layout-edit .rs__option--is-focused,
 .gh-home-layout-edit .rs__option--is-selected {
   background: var(--gh-hl-hover);
-  color: #c9a45c;
+  color: var(--gh-accent-text, #c9a45c);
 }
 /* "Add Section" button below the cards. */
 .gh-home-layout-edit .array-field__add-row.btn {
-  --btn-color: var(--gh-accent, #c9a45c);
+  --btn-color: var(--gh-accent-text, var(--gh-accent, #c9a45c));
   border-color: var(--gh-border-subtle, #312a3d);
 }
 .gh-home-layout-edit .array-field__add-row.btn:hover {
