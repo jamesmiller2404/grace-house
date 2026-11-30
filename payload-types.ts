@@ -621,6 +621,10 @@ export interface NewsAndSupport {
   type: 'news' | 'letter';
   date: string;
   source: string;
+  /**
+   * Author's title or role displayed next to their name on the Letters of Support list.
+   */
+  authorTitle?: string | null;
   summary?: string | null;
   /**
    * Full URL to the external news article (must start with https:// or http://).
@@ -631,7 +635,7 @@ export interface NewsAndSupport {
    */
   file?: (number | null) | Media;
   /**
-   * Optional image thumbnail shown on the card.
+   * Optional image thumbnail shown on the news card.
    */
   thumbnail?: (number | null) | Media;
   /**
@@ -1571,6 +1575,7 @@ export interface NewsAndSupportSelect<T extends boolean = true> {
   type?: T;
   date?: T;
   source?: T;
+  authorTitle?: T;
   summary?: T;
   externalUrl?: T;
   file?: T;

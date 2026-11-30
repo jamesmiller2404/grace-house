@@ -150,7 +150,18 @@ export const NewsAndSupport: CollectionConfig = {
       label: "Source / Author",
       required: true,
       admin: {
-        placeholder: "News outlet name (for news) or author name (for letters)...",
+        placeholder: "News outlet name (for news) or full author name (for letters)...",
+      },
+    },
+    {
+      name: "authorTitle",
+      type: "text",
+      label: "Author Title",
+      admin: {
+        placeholder: "e.g. Sacramento County Supervisor, Executive Director, Pastor...",
+        description:
+          "Author's title or role displayed next to their name on the Letters of Support list.",
+        condition: (data) => data?.type === "letter",
       },
     },
     {
@@ -217,7 +228,8 @@ export const NewsAndSupport: CollectionConfig = {
         mimeType: { contains: "image/" },
       },
       admin: {
-        description: "Optional image thumbnail shown on the card.",
+        description: "Optional image thumbnail shown on the news card.",
+        condition: (data) => data?.type === "news",
       },
     },
     {

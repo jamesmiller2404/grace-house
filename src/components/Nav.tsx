@@ -25,8 +25,8 @@ function hasLexicalText(value: unknown): boolean {
 
 function TopBarIconSvg({ name }: { name: HeaderIconName }) {
   const props = {
-    width: 17,
-    height: 17,
+    width: 15,
+    height: 15,
     viewBox: "0 0 24 24",
     fill: "currentColor",
     "aria-hidden": true as const,
@@ -238,9 +238,9 @@ export default function Nav({
         >
           <div
             ref={topBarContainerRef}
-            className={`mx-auto max-w-7xl px-4 py-2 sm:px-6 ${
+            className={`mx-auto max-w-7xl px-4 py-1 sm:px-6 ${
               topBarWrapped
-                ? "flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
+                ? "flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5"
                 : hasPhone
                   ? "grid grid-cols-[1fr_auto_1fr] items-center gap-x-4"
                   : "flex items-center justify-between gap-x-4"
@@ -253,12 +253,12 @@ export default function Nav({
                 className="flex w-fit flex-wrap items-center gap-x-4 gap-y-1"
               >
                 {hasRichText && (
-                  <div className="gh-topbar-text text-[clamp(1rem,1.75vw,1.625rem)] leading-none tracking-[-0.01em] [&_a]:underline [&_a]:underline-offset-4 [&_p]:m-0">
+                  <div className="gh-topbar-text text-[clamp(0.875rem,1.5vw,1.375rem)] leading-none tracking-[-0.01em] [&_a]:underline [&_a]:underline-offset-4 [&_p]:m-0">
                     <RichText data={topBar.content as never} />
                   </div>
                 )}
                 {hasIcons && (
-                  <div className="flex shrink-0 items-center gap-2.5">
+                  <div className="flex shrink-0 items-center gap-2">
                     {topBar.icons.map((item, idx) => (
                       <a
                         key={`${item.icon}-${idx}`}
@@ -289,7 +289,7 @@ export default function Nav({
                         ? `tel:+1${digits}`
                         : `tel:${digits}`;
                     })()}
-                    className="gh-topbar-text whitespace-nowrap text-[clamp(1rem,1.75vw,1.625rem)] leading-none tracking-[-0.01em] hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="gh-topbar-text block whitespace-nowrap text-[clamp(0.875rem,1.5vw,1.375rem)] leading-none tracking-[-0.01em] hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {topBar.phone}
                   </a>
@@ -306,7 +306,7 @@ export default function Nav({
               >
                 <div
                   ref={rightMeasureRef}
-                  className={`flex w-fit flex-wrap items-center gap-2 sm:gap-3 ${
+                  className={`flex w-fit flex-wrap items-center gap-2 sm:gap-2.5 ${
                     topBarWrapped ? "justify-center" : "flex-nowrap"
                   }`}
                 >
@@ -314,7 +314,7 @@ export default function Nav({
                     const isExternal =
                       btn.openInNewTab || /^https?:\/\//i.test(btn.href);
                     const classes =
-                      "inline-flex shrink-0 items-center justify-center rounded-lg px-3.5 py-1 text-center font-sans text-[11px] font-semibold tracking-wider uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:py-1.5 sm:text-xs";
+                      "inline-flex shrink-0 items-center justify-center rounded-md px-3 py-1 text-center font-sans text-[11px] leading-none font-semibold tracking-wider uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4 sm:py-1.5";
                     const style = {
                       backgroundColor: btn.bgColor || "#9e5640",
                       color: btn.textColor || "#ffffff",

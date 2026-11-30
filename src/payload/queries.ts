@@ -1355,6 +1355,7 @@ export type NewsAndSupportItem = {
   title: string;
   type: "news" | "letter";
   source: string;
+  authorTitle?: string;
   /** ISO date string (YYYY-MM-DD). */
   date: string;
   year: number;
@@ -1423,6 +1424,10 @@ export const getNewsAndSupport = cache(
         title,
         type,
         source,
+        authorTitle:
+          typeof raw.authorTitle === "string" && raw.authorTitle.trim()
+            ? raw.authorTitle.trim()
+            : undefined,
         date: isoDate,
         year,
         summary:

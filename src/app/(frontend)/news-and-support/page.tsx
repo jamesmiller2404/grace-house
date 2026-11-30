@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PressCard from "@/components/PressCard";
+import SupportLettersList from "@/components/SupportLettersList";
 import {
   getNewsAndSupport,
   getNewsAndSupportVisibility,
@@ -153,11 +154,7 @@ export default async function NewsAndSupportPage({
                 >
                   Letters of Support
                 </h2>
-                <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {letterItems.map((item) => (
-                    <PressCard key={item.id} item={item} />
-                  ))}
-                </div>
+                <SupportLettersList items={letterItems} />
               </section>
             )}
           </div>
