@@ -144,13 +144,23 @@ export default async function SupportPage() {
               if (!block.image) return null;
               return (
                 <figure key={i} className="my-8">
-                  <Image
-                    src={block.image}
-                    alt={block.caption || ""}
-                    width={1200}
-                    height={800}
-                    className="h-auto max-h-[80vh] w-auto max-w-full rounded-lg"
-                  />
+                  <div className="inline-block max-w-full overflow-hidden rounded-lg">
+                    <Image
+                      src={block.image}
+                      alt={block.caption || ""}
+                      width={1200}
+                      height={800}
+                      className="block h-auto max-h-[80vh] w-auto max-w-full"
+                      style={
+                        block.imageZoom && block.imageZoom > 100
+                          ? {
+                              transform: `scale(${block.imageZoom / 100})`,
+                              transformOrigin: `${block.imagePositionX ?? 50}% ${block.imagePositionY ?? 50}%`,
+                            }
+                          : undefined
+                      }
+                    />
+                  </div>
                   {block.caption && (
                     <figcaption className="text-ink/70 mt-2 text-sm italic">
                       {block.caption}

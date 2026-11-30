@@ -32,6 +32,7 @@ export type EventItem = {
   /** Composition of the thumbnail, same as the event page's image frame. */
   imagePositionX?: number;
   imagePositionY?: number;
+  imageZoom?: number;
 };
 
 /**
@@ -67,6 +68,7 @@ export type EventDetail = {
   /** Where the image sits in the frame — CSS object-position percentages. */
   imagePositionX?: number;
   imagePositionY?: number;
+  imageZoom?: number;
   /**
    * Flexible content sections - each block is either a Heading or a
    * Paragraph, stacked in the order they appear (matching the Stories/Lives
@@ -75,7 +77,14 @@ export type EventDetail = {
   blocks: (
     | { type: "Heading"; text: string }
     | { type: "Paragraph"; text: string; content?: unknown }
-    | { type: "Photo"; image: string; caption?: string }
+    | {
+        type: "Photo";
+        image: string;
+        caption?: string;
+        imagePositionX?: number;
+        imagePositionY?: number;
+        imageZoom?: number;
+      }
     | { type: "Video"; videoUrl: string; caption?: string }
     | { type: "Divider"; image: string; alt?: string; align?: "left" | "center" | "right" }
   )[];

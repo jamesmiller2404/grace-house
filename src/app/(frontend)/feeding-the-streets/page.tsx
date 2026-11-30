@@ -49,6 +49,11 @@ export default async function FeedingTheStreetsPage() {
       } as { type: "video"; videoUrl: string; caption?: string };
     }
     if (block.type === "Photo") {
+      const b = block as {
+        imagePositionX?: number | null;
+        imagePositionY?: number | null;
+        imageZoom?: number | null;
+      };
       return {
         type: "photo",
         image:
@@ -60,7 +65,18 @@ export default async function FeedingTheStreetsPage() {
             ? ((block.image as { alt?: string }).alt ?? "")
             : "",
         caption: block.caption ?? undefined,
-      } as { type: "photo"; image: string; alt: string; caption?: string };
+        imagePositionX: typeof b.imagePositionX === "number" ? b.imagePositionX : 50,
+        imagePositionY: typeof b.imagePositionY === "number" ? b.imagePositionY : 50,
+        imageZoom: typeof b.imageZoom === "number" ? b.imageZoom : 100,
+      } as {
+        type: "photo";
+        image: string;
+        alt: string;
+        caption?: string;
+        imagePositionX?: number;
+        imagePositionY?: number;
+        imageZoom?: number;
+      };
     }
     return {
       type: block.type === "Heading" ? "heading" : "paragraph",

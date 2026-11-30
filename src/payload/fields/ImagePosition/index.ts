@@ -1,4 +1,4 @@
-import type { NumberField } from "payload";
+import type { Field, NumberField } from "payload";
 
 /**
  * Per-collection configuration for the reusable image-position field pair.
@@ -10,8 +10,8 @@ export type ImagePositionOptions = {
   /**
    * CSS aspect-ratio of the frame the preview mimics. It must match the
    * aspect-ratio the frontend renders the image in, or the saved composition
-   * won't match the site. Defaults to "16 / 10" (the event page frame);
-   * e.g. the Stories profile frame is "4 / 5".
+   * won't match the site. Pass "auto" to match the photo's natural aspect
+   * ratio (for uncropped block photos). Defaults to "16 / 10".
    */
   aspectRatio?: string;
   /**
@@ -29,6 +29,11 @@ export type ImagePositionOptions = {
    * (100-250). When provided, a zoom slider is shown below the preview.
    */
   zoomField?: string;
+  /**
+   * When true, hide the preview box until an image is selected (keeps empty
+   * inline Photo blocks compact).
+   */
+  hideWhenEmpty?: boolean;
 };
 
 /**
@@ -71,6 +76,7 @@ export function ImagePositionField(
           imageField: options.imageField,
           xField: options.xField,
           zoomField: options.zoomField,
+          hideWhenEmpty: options.hideWhenEmpty,
         },
       },
     },
@@ -88,4 +94,62 @@ export function ImagePositionField(
       },
     },
   } as NumberField;
+}
+
+/**
+ * Reusable zoom + X/Y framing fields for inline "Photo" blocks inside any
+ * collection's `blocks` / `body` array. Preserves the photo's natural aspect
+ * ratio (`aspectRatio: "auto"`) and only displays the preview window once an
+ * image has been chosen.
+ */
+export function PhotoBlockFramingFields(): Field[] {
+  const isPhoto = (
+    _data: Record<string, unknown>,
+    siblingData: Record<string, unknown>,
+  ) => (siblingData as { type?: string } | null)?.type === "Photo";
+
+  return [
+    {
+      name: "imagePositionX",
+      type: "number",
+      label: "Image Position X (%)",
+      defaultValue: 50,
+      min: 0,
+      max: 100,
+      admin: {
+        hidden: true,
+        condition: isPhoto,
+      },
+    },
+    {
+      name: "imageZoom",
+      type: "number",
+      label: "Image Zoom (%)",
+      defaultValue: 100,
+      min: 100,
+      max: 250,
+      admin: {
+        hidden: true,
+        condition: isPhoto,
+      },
+    },
+    ImagePositionField(
+      {
+        name: "imagePositionY",
+        label: false,
+        defaultValue: 50,
+        min: 0,
+        max: 100,
+        admin: {
+          condition: isPhoto,
+        },
+      },
+      {
+        aspectRatio: "auto",
+        imageField: "image",
+        zoomField: "imageZoom",
+        hideWhenEmpty: true,
+      },
+    ),
+  ];
 }

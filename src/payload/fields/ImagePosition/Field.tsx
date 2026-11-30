@@ -108,7 +108,10 @@ type MediaInfo = { url: string; width?: number | null; height?: number | null };
  * the Events collection.
  */
 type ImagePositionClientProps = {
-  /** CSS aspect-ratio of the preview frame. Defaults to "16 / 10". */
+  /**
+   * CSS aspect-ratio of the preview frame. Pass "auto" to match the selected
+   * photo's natural aspect ratio (for uncropped block photos). Defaults to "16 / 10".
+   */
   aspectRatio?: string;
   /** Name of the sibling upload field holding the image. Defaults to "image". */
   imageField?: string;
@@ -116,6 +119,8 @@ type ImagePositionClientProps = {
   xField?: string;
   /** Optional path of a sibling number field holding zoom percentage (100-250). */
   zoomField?: string;
+  /** When true, hide the preview box until an image is selected (useful inside block arrays). */
+  hideWhenEmpty?: boolean;
 };
 
 const ImagePositionField: React.FC<
@@ -127,6 +132,7 @@ const ImagePositionField: React.FC<
   imageField: imageFieldName = "image",
   xField: xFieldName = "imagePositionX",
   zoomField: zoomFieldName,
+  hideWhenEmpty = false,
 }) => {
   // Resolve sibling fields relative to this field's location.
   // This supports both root-level fields and fields inside arrays.
@@ -137,8 +143,9 @@ const ImagePositionField: React.FC<
   const imageFieldPath = `${parentPath}${imageFieldName}`;
   const xFieldPath = `${parentPath}${xFieldName}`;
   const zoomFieldPath = zoomFieldName ? `${parentPath}${zoomFieldName}` : "";
+  const isAutoAspect = aspectRatioProp === "auto";
   // The frame the preview mimics — must match the frontend's image container.
-  const aspectRatio = aspectRatioProp ?? "16 / 10";
+  const fallbackAspectRatio = isAutoAspect ? "16 / 10" : (aspectRatioProp ?? "16 / 10");
   // The two saved percentages. This component is attached to imagePositionY
   // and also drives the hidden imagePositionX sibling field.
   const yField = useField<number>({ path });
@@ -238,6 +245,18 @@ const ImagePositionField: React.FC<
     };
   })();
 
+  const zoomScale = zoomPercent / 100;
+  // Effective draggable overflow in pixels at the current zoom level.
+  // Because CSS applies object-position: x% y% and then transform: scale(z)
+  // around transform-origin: x% y%, the scaled image's total pan range is
+  // exactly (width * z - frameWidth) on X and (height * z - frameHeight) on Y.
+  const effectiveOverflowX = layout
+    ? Math.max(0, layout.width * zoomScale - windowSize.width)
+    : 0;
+  const effectiveOverflowY = layout
+    ? Math.max(0, layout.height * zoomScale - windowSize.height)
+    : 0;
+
   const onPointerDown = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
       if (!layout) return;
@@ -261,19 +280,19 @@ const ImagePositionField: React.FC<
       // object-position percentages move opposite to the pointer.
       const dx = event.clientX - dragStart.current.pointerX;
       const dy = event.clientY - dragStart.current.pointerY;
-      // An axis without overflow has no room to move — keep it centered.
+      // An axis without overflow (even after zoom) has no room to move.
       const nextX =
-        layout.overflowX > 0
+        effectiveOverflowX > 0.5
           ? clamp(
-              dragStart.current.xPercent - (dx / layout.overflowX) * 100,
+              dragStart.current.xPercent - (dx / effectiveOverflowX) * 100,
               0,
               100,
             )
           : 50;
       const nextY =
-        layout.overflowY > 0
+        effectiveOverflowY > 0.5
           ? clamp(
-              dragStart.current.yPercent - (dy / layout.overflowY) * 100,
+              dragStart.current.yPercent - (dy / effectiveOverflowY) * 100,
               0,
               100,
             )
@@ -281,7 +300,7 @@ const ImagePositionField: React.FC<
       xField.setValue(Math.round(nextX * 10) / 10);
       yField.setValue(Math.round(nextY * 10) / 10);
     },
-    [dragging, layout, xField, yField],
+    [dragging, layout, effectiveOverflowX, effectiveOverflowY, xField, yField],
   );
 
   const onPointerEnd = useCallback(() => setDragging(false), []);
@@ -290,6 +309,22 @@ const ImagePositionField: React.FC<
     typeof field?.admin?.description === "string"
       ? field.admin.description
       : undefined;
+
+  if (hideWhenEmpty && (imageId === undefined || Number.isNaN(imageId))) {
+    return null;
+  }
+
+  const aspectRatio =
+    isAutoAspect && media?.width && media?.height
+      ? `${media.width} / ${media.height}`
+      : fallbackAspectRatio;
+
+  // Keep tall portrait auto-aspect previews comfortable inside block arrays
+  // (capped at 480px tall) while preserving the exact natural aspect ratio.
+  const previewMaxWidth =
+    isAutoAspect && media?.width && media?.height
+      ? Math.min(560, Math.max(220, Math.round((480 * media.width) / media.height)))
+      : 560;
 
   return (
     <div className="field-type number">
@@ -301,6 +336,7 @@ const ImagePositionField: React.FC<
         onPointerUp={onPointerEnd}
         style={{
           ...styles.window,
+          maxWidth: previewMaxWidth,
           aspectRatio,
           ...(dragging ? styles.windowDragging : undefined),
         }}
@@ -332,7 +368,7 @@ const ImagePositionField: React.FC<
             alignItems: "center",
             gap: 10,
             marginTop: 8,
-            maxWidth: 560,
+            maxWidth: previewMaxWidth,
           }}
         >
           <label
@@ -374,10 +410,12 @@ const ImagePositionField: React.FC<
         <div className="gh-image-position-description" style={{ marginTop: 4, fontSize: 12 }}>
           Drag the image with your mouse or finger to set its position in the
           image frame on the page
-          {layout.overflowY > 0 ? " (up/down)" : ""}
-          {layout.overflowX > 0 ? " (left/right)" : ""}
-          {layout.overflowX === 0 && layout.overflowY === 0
-            ? ". This image fills the frame exactly — no adjustment needed"
+          {effectiveOverflowY > 0.5 ? " (up/down)" : ""}
+          {effectiveOverflowX > 0.5 ? " (left/right)" : ""}
+          {effectiveOverflowX <= 0.5 && effectiveOverflowY <= 0.5
+            ? zoomFieldName
+              ? ". This image fills the frame exactly — zoom in to reposition"
+              : ". This image fills the frame exactly — no adjustment needed"
             : ""}
           .
         </div>

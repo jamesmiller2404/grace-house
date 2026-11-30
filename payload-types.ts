@@ -337,6 +337,7 @@ export interface Event {
    */
   image?: (number | null) | Media;
   imagePositionX?: number | null;
+  imageZoom?: number | null;
   imagePositionY?: number | null;
   /**
    * Add headers, paragraphs and photos in the order you would like them to appear.
@@ -366,6 +367,9 @@ export interface Event {
          * Choose the photo shown inline on the event page.
          */
         image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
         /**
          * Paste a YouTube or Vimeo video link to embed on the event page.
          */
@@ -443,6 +447,9 @@ export interface Story {
          * Choose the photo shown inline in the story.
          */
         image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
         /**
          * Paste a YouTube or Vimeo video link to embed in the story.
          */
@@ -595,6 +602,9 @@ export interface FeedingTheStreet {
          * The photo shown by this block.
          */
         image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
         /**
          * Paste a YouTube or Vimeo video link shown by this block.
          */
@@ -638,6 +648,9 @@ export interface NewsAndSupport {
    * Optional image thumbnail shown on the news card.
    */
   thumbnail?: (number | null) | Media;
+  imagePositionX?: number | null;
+  imageZoom?: number | null;
+  imagePositionY?: number | null;
   /**
    * Confirm the author consents to public display and that personal contact details and private participant info are redacted.
    */
@@ -692,6 +705,9 @@ export interface Intro {
          * The photo shown by this block.
          */
         image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
         /**
          * Paste a YouTube or Vimeo video link shown by this block.
          */
@@ -896,6 +912,9 @@ export interface MissionPage {
          * The photo shown by this block.
          */
         image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
         /**
          * Paste a YouTube or Vimeo video link.
          */
@@ -1051,6 +1070,9 @@ export interface Donate {
          * Choose the photo shown inline on the Donate page.
          */
         image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
         /**
          * Paste a YouTube or Vimeo video link shown inline on the Donate page.
          */
@@ -1175,6 +1197,9 @@ export interface CustomPage {
          * The photo shown by this block.
          */
         image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
         /**
          * Paste a YouTube or Vimeo video link shown by this block.
          */
@@ -1436,6 +1461,7 @@ export interface EventsSelect<T extends boolean = true> {
   cost?: T;
   image?: T;
   imagePositionX?: T;
+  imageZoom?: T;
   imagePositionY?: T;
   blocks?:
     | T
@@ -1446,6 +1472,9 @@ export interface EventsSelect<T extends boolean = true> {
         text?: T;
         content?: T;
         image?: T;
+        imagePositionX?: T;
+        imageZoom?: T;
+        imagePositionY?: T;
         videoUrl?: T;
         caption?: T;
         id?: T;
@@ -1484,6 +1513,9 @@ export interface StoriesSelect<T extends boolean = true> {
         text?: T;
         content?: T;
         image?: T;
+        imagePositionX?: T;
+        imageZoom?: T;
+        imagePositionY?: T;
         videoUrl?: T;
         caption?: T;
         id?: T;
@@ -1559,6 +1591,9 @@ export interface FeedingTheStreetsSelect<T extends boolean = true> {
         linkLabel?: T;
         linkHref?: T;
         image?: T;
+        imagePositionX?: T;
+        imageZoom?: T;
+        imagePositionY?: T;
         videoUrl?: T;
         caption?: T;
         id?: T;
@@ -1580,6 +1615,9 @@ export interface NewsAndSupportSelect<T extends boolean = true> {
   externalUrl?: T;
   file?: T;
   thumbnail?: T;
+  imagePositionX?: T;
+  imageZoom?: T;
+  imagePositionY?: T;
   permissionConfirmed?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1627,6 +1665,9 @@ export interface IntroSelect<T extends boolean = true> {
         text?: T;
         content?: T;
         image?: T;
+        imagePositionX?: T;
+        imageZoom?: T;
+        imagePositionY?: T;
         videoUrl?: T;
         caption?: T;
         id?: T;
@@ -1689,6 +1730,9 @@ export interface MissionPageSelect<T extends boolean = true> {
         text?: T;
         content?: T;
         image?: T;
+        imagePositionX?: T;
+        imageZoom?: T;
+        imagePositionY?: T;
         videoUrl?: T;
         caption?: T;
         id?: T;
@@ -1742,6 +1786,9 @@ export interface DonateSelect<T extends boolean = true> {
         text?: T;
         content?: T;
         image?: T;
+        imagePositionX?: T;
+        imageZoom?: T;
+        imagePositionY?: T;
         videoUrl?: T;
         caption?: T;
         linkLabel?: T;
@@ -1790,6 +1837,9 @@ export interface CustomPagesSelect<T extends boolean = true> {
         text?: T;
         content?: T;
         image?: T;
+        imagePositionX?: T;
+        imageZoom?: T;
+        imagePositionY?: T;
         videoUrl?: T;
         caption?: T;
         id?: T;

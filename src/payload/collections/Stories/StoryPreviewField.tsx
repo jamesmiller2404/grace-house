@@ -71,7 +71,14 @@ function buildPreviewProfile(
   const tag = role === "Other" ? asText(data.roleLabel, "Other") : role;
 
   type StoryBodyBlock =
-  | { type: "photo"; image: string; caption?: string }
+  | {
+      type: "photo";
+      image: string;
+      caption?: string;
+      imagePositionX?: number;
+      imagePositionY?: number;
+      imageZoom?: number;
+    }
   | { type: "video"; videoUrl: string; caption?: string }
   | { type: "h2"; text: string }
   | { type: "p"; text: string };
@@ -99,6 +106,9 @@ function buildPreviewProfile(
           type: "photo",
           image: resolveMedia(imageValue, resolvedMedia, "/images/noPhotoAvailable_horizontall.png"),
           caption: asText(block.caption) || undefined,
+          imagePositionX: typeof block.imagePositionX === "number" ? block.imagePositionX : 50,
+          imagePositionY: typeof block.imagePositionY === "number" ? block.imagePositionY : 50,
+          imageZoom: typeof block.imageZoom === "number" ? block.imageZoom : 100,
         }];
       }
 

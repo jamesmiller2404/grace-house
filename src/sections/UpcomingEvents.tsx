@@ -271,6 +271,11 @@ export default function UpcomingEvents({
                             className="object-cover"
                             style={{
                               objectPosition: `${event.imagePositionX ?? 50}% ${event.imagePositionY ?? 50}%`,
+                              transform:
+                                event.imageZoom && event.imageZoom > 100
+                                  ? `scale(${event.imageZoom / 100})`
+                                  : undefined,
+                              transformOrigin: `${event.imagePositionX ?? 50}% ${event.imagePositionY ?? 50}%`,
                             }}
                           />
                         </div>

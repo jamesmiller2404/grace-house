@@ -108,10 +108,12 @@ function toEventItem(doc: PayloadEvent): EventItem {
     href: `/events/${eventSlug(doc.title)}`,
     image:
       typeof doc.image === "object" && doc.image
-        ? (doc.image.thumbnailURL ?? doc.image.url ?? "")
+        ? (doc.image.url ?? doc.image.thumbnailURL ?? "")
         : "",
     imagePositionX: doc.imagePositionX ?? 50,
     imagePositionY: doc.imagePositionY ?? 50,
+    imageZoom:
+      (doc as PayloadEvent & { imageZoom?: number | null }).imageZoom ?? 100,
   };
 }
 
@@ -131,6 +133,24 @@ function dividerFromBlock(block: unknown): {
       : "center";
   const image = typeof b.dividerImagePath === "string" ? b.dividerImagePath.trim() : "";
   return { image, alt: "", align };
+}
+
+/** Extract optional zoom & X/Y framing fields from an inline Photo block. */
+function photoFramingFromBlock(block: unknown): {
+  imagePositionX: number;
+  imagePositionY: number;
+  imageZoom: number;
+} {
+  const b = (block ?? {}) as {
+    imagePositionX?: number | null;
+    imagePositionY?: number | null;
+    imageZoom?: number | null;
+  };
+  return {
+    imagePositionX: typeof b.imagePositionX === "number" ? b.imagePositionX : 50,
+    imagePositionY: typeof b.imagePositionY === "number" ? b.imagePositionY : 50,
+    imageZoom: typeof b.imageZoom === "number" ? b.imageZoom : 100,
+  };
 }
 
 /**
@@ -164,6 +184,8 @@ function toEventDetail(
         : "",
     imagePositionX: doc.imagePositionX ?? 50,
     imagePositionY: doc.imagePositionY ?? 50,
+    imageZoom:
+      (doc as PayloadEvent & { imageZoom?: number | null }).imageZoom ?? 100,
     blocks: (doc.blocks ?? []).map((block) =>
       (block as { type?: string }).type === "Divider"
         ? {
@@ -181,6 +203,7 @@ function toEventDetail(
               type: "Photo" as const,
               image: mediaUrl(block.image),
               caption: block.caption ?? undefined,
+              ...photoFramingFromBlock(block),
             }
           : block.type === "Heading"
             ? { type: "Heading" as const, text: block.text ?? "" }
@@ -330,6 +353,7 @@ export const getMissionPage = cache(
                 image: url,
                 alt,
                 caption: block.caption ?? undefined,
+                ...photoFramingFromBlock(block),
               },
             ];
           }
@@ -425,6 +449,7 @@ export const getDonate = cache(async (): Promise<DonatePage> => {
                 type: "Photo" as const,
                 image: mediaUrl(block.image),
                 caption: block.caption ?? undefined,
+                ...photoFramingFromBlock(block),
               }
             : {
                 type: block.type,
@@ -654,6 +679,7 @@ export const getIntro = cache(async (): Promise<IntroContent> => {
                   ? block.image.alt ?? ""
                   : "",
               caption: block.caption ?? undefined,
+              ...photoFramingFromBlock(block),
             }
           : null;
       }
@@ -982,6 +1008,7 @@ function toStoryBody(doc: PayloadStory): StoryProfile["body"] {
         type: "photo" as const,
         image: mediaUrl(block.image),
         caption: block.caption ?? undefined,
+        ...photoFramingFromBlock(block),
       };
     }
     return block.type === "Heading"
@@ -1180,6 +1207,7 @@ function toCustomPageContent(doc: PayloadCustomPage): CustomPageContent {
                 ? (block.image.alt ?? "")
                 : "",
             caption: block.caption ?? undefined,
+            ...photoFramingFromBlock(block),
           },
         ];
       }
@@ -1365,6 +1393,9 @@ export type NewsAndSupportItem = {
   fileSize?: number;
   thumbnailUrl?: string;
   thumbnailAlt?: string;
+  imagePositionX?: number;
+  imagePositionY?: number;
+  imageZoom?: number;
 };
 
 /**
@@ -1438,8 +1469,13 @@ export const getNewsAndSupport = cache(
         fileUrl,
         fileSize:
           typeof fileObj?.filesize === "number" ? fileObj.filesize : undefined,
-        thumbnailUrl: thumbObj?.thumbnailURL || thumbObj?.url || undefined,
+        thumbnailUrl: thumbObj?.url || thumbObj?.thumbnailURL || undefined,
         thumbnailAlt: thumbObj?.alt || title,
+        imagePositionX:
+          typeof raw.imagePositionX === "number" ? raw.imagePositionX : 50,
+        imagePositionY:
+          typeof raw.imagePositionY === "number" ? raw.imagePositionY : 50,
+        imageZoom: typeof raw.imageZoom === "number" ? raw.imageZoom : 100,
       });
     }
 

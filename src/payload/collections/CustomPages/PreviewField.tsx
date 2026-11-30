@@ -90,6 +90,9 @@ export default function CustomPagesPreviewField() {
           image,
           alt: text(media.alt),
           caption: text(block.caption) || undefined,
+          imagePositionX: typeof block.imagePositionX === "number" ? block.imagePositionX : 50,
+          imagePositionY: typeof block.imagePositionY === "number" ? block.imagePositionY : 50,
+          imageZoom: typeof block.imageZoom === "number" ? block.imageZoom : 100,
         }];
       }
       const body = text(block.text);

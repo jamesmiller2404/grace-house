@@ -142,10 +142,14 @@ export default function EventPage({ event }: EventPageProps) {
                   sizes="(min-width:1024px) 55vw, 100vw"
                   className="object-cover"
                   // Composition chosen by the editor in the admin panel's
-                  // draggable image-position preview (object-position
-                  // percentages). Defaults to centered.
+                  // draggable image-position & zoom preview.
                   style={{
                     objectPosition: `${event.imagePositionX ?? 50}% ${event.imagePositionY ?? 50}%`,
+                    transform:
+                      event.imageZoom && event.imageZoom > 100
+                        ? `scale(${event.imageZoom / 100})`
+                        : undefined,
+                    transformOrigin: `${event.imagePositionX ?? 50}% ${event.imagePositionY ?? 50}%`,
                   }}
                 />
               </div>
@@ -175,13 +179,23 @@ export default function EventPage({ event }: EventPageProps) {
                 if (block.type === "Photo") {
                   return (
                     <figure key={index} className="my-8">
-                      <Image
-                        src={block.image}
-                        alt={block.caption || ""}
-                        width={1200}
-                        height={800}
-                        className="h-auto max-h-[80vh] w-auto max-w-full rounded-lg"
-                      />
+                      <div className="inline-block max-w-full overflow-hidden rounded-lg">
+                        <Image
+                          src={block.image}
+                          alt={block.caption || ""}
+                          width={1200}
+                          height={800}
+                          className="block h-auto max-h-[80vh] w-auto max-w-full"
+                          style={
+                            block.imageZoom && block.imageZoom > 100
+                              ? {
+                                  transform: `scale(${block.imageZoom / 100})`,
+                                  transformOrigin: `${block.imagePositionX ?? 50}% ${block.imagePositionY ?? 50}%`,
+                                }
+                              : undefined
+                          }
+                        />
+                      </div>
                       {block.caption && (
                         <figcaption className="text-ink/70 mt-2 text-sm italic">
                           {block.caption}

@@ -1148,16 +1148,16 @@ html {
   display: none !important;
 }
 
-/* Story Photo blocks use a roomy inline image preview instead of Payload's
-   black upload card, with a clear remove control on the image itself. */
+/* Photo blocks use the same compact thumbnail preview as Lives Changed profile
+   photos (the interactive zoom/pan framing window sits directly beneath it). */
 .gh-media-picker-field--photo-block .upload__dropzoneAndUpload { display: none !important; }
-/* Hide Payload's selected-file thumbnail strip as well; the custom large preview
-   above it is the only selected-image preview for Photo blocks. */
+/* Hide Payload's selected-file thumbnail strip as well; the compact preview
+   above it is the only selected-image thumbnail for Photo blocks. */
 .gh-media-picker-field--photo-block .upload__wrap { display: none !important; }
-.gh-photo-block-preview { position: relative; display: block; width: min(100%, 560px); margin: 4px 0 8px; overflow: hidden; border: 1px solid var(--gh-border-strong, #55555f); border-radius: 8px; background: var(--gh-surface-input, #101014); }
-.gh-photo-block-preview img { display: block; width: 100%; max-height: 420px; object-fit: contain; }
-.gh-photo-block-preview__remove { position: absolute; top: 9px; right: 9px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: rgba(0,0,0,.8); color: #fff; font-size: 0; line-height: 0; cursor: pointer; }
-.gh-photo-block-preview__remove::before { content: "×"; display: block; font-family: Arial, sans-serif; font-size: 24px; line-height: 1; transform: translateY(1px); }
+.gh-photo-block-preview { position: relative; display: inline-flex; width: 112px; height: 140px; overflow: hidden; border: 1px solid var(--gh-border-strong, #55555f); border-radius: 8px; background: var(--gh-surface-input, #101014); }
+.gh-photo-block-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gh-photo-block-preview__remove { position: absolute; top: 5px; right: 5px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background: rgba(0,0,0,.78); color: #fff; font-size: 0; line-height: 0; cursor: pointer; }
+.gh-photo-block-preview__remove::before { content: "×"; display: block; font-family: Arial, sans-serif; font-size: 22px; line-height: 1; transform: translateY(1px); }
 .gh-photo-block-preview__remove:hover { background: #b42318; }
 
 

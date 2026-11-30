@@ -75,6 +75,14 @@ export default function CustomPageBlocks({
                   ? "block h-auto w-full object-cover"
                   : "block h-auto max-h-[80vh] w-auto max-w-full"
               }
+              style={
+                block.imageZoom && block.imageZoom > 100
+                  ? {
+                      transform: `scale(${block.imageZoom / 100})`,
+                      transformOrigin: `${block.imagePositionX ?? 50}% ${block.imagePositionY ?? 50}%`,
+                    }
+                  : undefined
+              }
             />
           </div>
           {block.caption && (

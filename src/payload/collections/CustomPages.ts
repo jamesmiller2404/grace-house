@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload";
 import { BlockTypeButtonsField } from "@/payload/fields/BlockTypeButtons";
 import { DividerBlockFields } from "@/payload/fields/DividerImage";
+import { PhotoBlockFramingFields } from "@/payload/fields/ImagePosition";
 import { isValidVideoUrl } from "@/lib/videoEmbed";
 
 /**
@@ -283,6 +284,7 @@ access: {
               (siblingData as { type?: string } | null)?.type === "Photo",
           },
         },
+        ...PhotoBlockFramingFields(),
         {
           name: "videoUrl",
           type: "text",

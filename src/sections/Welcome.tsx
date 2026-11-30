@@ -53,6 +53,14 @@ export default function Welcome({ title, blocks }: WelcomeProps) {
                     height={800}
                     sizes="(min-width:1024px) 50vw, 100vw"
                     className="block h-auto max-h-[80vh] w-auto max-w-full"
+                    style={
+                      block.imageZoom && block.imageZoom > 100
+                        ? {
+                            transform: `scale(${block.imageZoom / 100})`,
+                            transformOrigin: `${block.imagePositionX ?? 50}% ${block.imagePositionY ?? 50}%`,
+                          }
+                        : undefined
+                    }
                   />
                 </div>
                 {block.caption && (

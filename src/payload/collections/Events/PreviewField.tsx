@@ -75,6 +75,7 @@ export default function EventsPreviewField() {
       cost: text(data.cost, "Free"), image: imageFor(data.image),
       imagePositionX: typeof data.imagePositionX === "number" ? data.imagePositionX : 50,
       imagePositionY: typeof data.imagePositionY === "number" ? data.imagePositionY : 50,
+      imageZoom: typeof data.imageZoom === "number" ? data.imageZoom : 100,
       blocks: rows(data.blocks).flatMap<EventDetail["blocks"][number]>((block): EventDetail["blocks"][number][] => {
         if (block.type === "Video") {
           const videoUrl = text(block.videoUrl);
@@ -82,7 +83,18 @@ export default function EventsPreviewField() {
         }
         if (block.type === "Photo") {
           const image = imageFor(block.image);
-          return image ? [{ type: "Photo" as const, image, caption: text(block.caption) }] : [];
+          return image
+            ? [
+                {
+                  type: "Photo" as const,
+                  image,
+                  caption: text(block.caption),
+                  imagePositionX: typeof block.imagePositionX === "number" ? block.imagePositionX : 50,
+                  imagePositionY: typeof block.imagePositionY === "number" ? block.imagePositionY : 50,
+                  imageZoom: typeof block.imageZoom === "number" ? block.imageZoom : 100,
+                },
+              ]
+            : [];
         }
         if (block.type === "Heading" || block.type === "Paragraph") return [{ type: block.type, text: text(block.text) }];
         return [];

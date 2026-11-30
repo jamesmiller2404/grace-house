@@ -122,7 +122,7 @@ const MediaPickerUploadField: React.FC<UploadFieldClientProps> = (props) => {
   const previousMediaID = useRef<number | string | null>(currentID);
   //const isProfilePhoto = path === "image";
   const isProfilePhoto =
-    path === "image" || /^members\.\d+\.image$/.test(path);
+    path === "image" || path === "thumbnail" || /^members\.\d+\.image$/.test(path);
   const isPhotoBlock = /^(?:body|blocks)\.\d+\.image$/.test(path);
   const [profilePhoto, setProfilePhoto] = useState<MediaDocument | null>(getMediaDocument(value));
 

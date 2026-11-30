@@ -29,7 +29,14 @@ export type StoryProfile = {
   body: Array<
     | { type: "p"; text: string; content?: unknown }
     | { type: "h2"; text: string }
-    | { type: "photo"; image: string; caption?: string }
+    | {
+        type: "photo";
+        image: string;
+        caption?: string;
+        imagePositionX?: number;
+        imagePositionY?: number;
+        imageZoom?: number;
+      }
     | { type: "video"; videoUrl: string; caption?: string }
     | { type: "divider"; image: string; alt?: string; align?: "left" | "center" | "right" }
   >;

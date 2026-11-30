@@ -20,7 +20,15 @@ export type CustomPageBlock =
       linkHref?: string;
     }
   | { type: "heading"; text: string; linkLabel?: string; linkHref?: string }
-  | { type: "photo"; image: string; alt: string; caption?: string }
+  | {
+      type: "photo";
+      image: string;
+      alt: string;
+      caption?: string;
+      imagePositionX?: number;
+      imagePositionY?: number;
+      imageZoom?: number;
+    }
   | { type: "video"; videoUrl: string; caption?: string }
   | { type: "divider"; image: string; alt?: string; align?: "left" | "center" | "right" };
 

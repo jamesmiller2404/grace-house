@@ -44,6 +44,14 @@ export default function PressCard({ item }: { item: NewsAndSupportItem }) {
             fill
             sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
             className="object-cover"
+            style={{
+              objectPosition: `${item.imagePositionX ?? 50}% ${item.imagePositionY ?? 50}%`,
+              transform:
+                item.imageZoom && item.imageZoom > 100
+                  ? `scale(${item.imageZoom / 100})`
+                  : undefined,
+              transformOrigin: `${item.imagePositionX ?? 50}% ${item.imagePositionY ?? 50}%`,
+            }}
           />
         ) : (
           <div

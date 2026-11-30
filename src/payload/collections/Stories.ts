@@ -1,6 +1,9 @@
 import type { CollectionConfig, PayloadRequest } from "payload";
 import { storySlug } from "@/lib/storySlug";
-import { ImagePositionField } from "@/payload/fields/ImagePosition";
+import {
+  ImagePositionField,
+  PhotoBlockFramingFields,
+} from "@/payload/fields/ImagePosition";
 import { BlockTypeButtonsField } from "@/payload/fields/BlockTypeButtons";
 import { DividerBlockFields } from "@/payload/fields/DividerImage";
 import { StatusSelectField } from "@/payload/fields/StatusSelect";
@@ -394,6 +397,7 @@ export const Stories: CollectionConfig = {
               ? true
               : "Choose a photo for this Photo block.",
         },
+        ...PhotoBlockFramingFields(),
         {
           name: "videoUrl",
           type: "text",

@@ -1,6 +1,9 @@
 import type { CollectionConfig } from "payload";
 import { ContactSelectField } from "@/payload/fields/ContactSelect";
-import { ImagePositionField } from "@/payload/fields/ImagePosition";
+import {
+  ImagePositionField,
+  PhotoBlockFramingFields,
+} from "@/payload/fields/ImagePosition";
 import { BlockTypeButtonsField } from "@/payload/fields/BlockTypeButtons";
 import { DividerBlockFields } from "@/payload/fields/DividerImage";
 import { StatusSelectField } from "@/payload/fields/StatusSelect";
@@ -286,13 +289,28 @@ export const Events: CollectionConfig = {
       },
     },
     {
-      ...ImagePositionField({
-        name: "imagePositionY",
-        label: false,
-        defaultValue: 50,
-        min: 0,
-        max: 100,
-      }),
+      // Zoom percentage (100–250%) driven by the zoom slider on imagePositionY.
+      name: "imageZoom",
+      type: "number",
+      label: "Image Zoom (%)",
+      defaultValue: 100,
+      min: 100,
+      max: 250,
+      admin: {
+        hidden: true,
+      },
+    },
+    {
+      ...ImagePositionField(
+        {
+          name: "imagePositionY",
+          label: false,
+          defaultValue: 50,
+          min: 0,
+          max: 100,
+        },
+        { aspectRatio: "16 / 10", zoomField: "imageZoom" },
+      ),
     },
     {
       name: "blocks",
@@ -375,6 +393,7 @@ condition: (_data, siblingData) => (siblingData as { type?: string } | undefined
               ? true
               : "Choose a photo for this Photo block.",
         },
+        ...PhotoBlockFramingFields(),
         {
           name: "videoUrl",
           type: "text",

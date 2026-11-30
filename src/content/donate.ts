@@ -71,6 +71,10 @@ export type DonateBlock = {
   content?: unknown;
   /** Uploaded photo URL for Photo or Divider blocks. */
   image?: string;
+  /** Optional zoom & X/Y framing for Photo blocks. */
+  imagePositionX?: number;
+  imagePositionY?: number;
+  imageZoom?: number;
   /** Alignment for Divider blocks ("left" | "center" | "right"). */
   align?: "left" | "center" | "right";
   /** YouTube video URL for Video blocks. */

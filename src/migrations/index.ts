@@ -66,6 +66,9 @@ import * as migration_20261127_234500_header_top_bar_phone from './20261127_2345
 import * as migration_20261128_004500_custom_pages_menu_location from './20261128_004500_custom_pages_menu_location';
 import * as migration_20261128_131000_news_and_support_settings from './20261128_131000_news_and_support_settings';
 import * as migration_20261129_161500_news_and_support_author_title from './20261129_161500_news_and_support_author_title';
+import * as migration_20261129_163500_news_and_support_image_framing from './20261129_163500_news_and_support_image_framing';
+import * as migration_20261129_164800_events_image_zoom from './20261129_164800_events_image_zoom';
+import * as migration_20261129_170500_block_photo_framing from './20261129_170500_block_photo_framing';
 
 export const migrations = [
   {
@@ -407,5 +410,20 @@ export const migrations = [
     up: migration_20261129_161500_news_and_support_author_title.up,
     down: migration_20261129_161500_news_and_support_author_title.down,
     name: '20261129_161500_news_and_support_author_title',
+  },
+  {
+    up: migration_20261129_163500_news_and_support_image_framing.up,
+    down: migration_20261129_163500_news_and_support_image_framing.down,
+    name: '20261129_163500_news_and_support_image_framing',
+  },
+  {
+    up: migration_20261129_164800_events_image_zoom.up,
+    down: migration_20261129_164800_events_image_zoom.down,
+    name: '20261129_164800_events_image_zoom',
+  },
+  {
+    up: migration_20261129_170500_block_photo_framing.up,
+    down: migration_20261129_170500_block_photo_framing.down,
+    name: '20261129_170500_block_photo_framing',
   },
 ];

@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import type { CollectionConfig } from "payload";
+import { ImagePositionField } from "@/payload/fields/ImagePosition";
 import {
   createAdminNotification,
   formatActorName,
@@ -230,7 +231,56 @@ export const NewsAndSupport: CollectionConfig = {
       admin: {
         description: "Optional image thumbnail shown on the news card.",
         condition: (data) => data?.type === "news",
+        components: {
+          Field: {
+            path: "./src/payload/fields/MediaPickerUploadField.tsx",
+          },
+        },
       },
+    },
+    {
+      // Horizontal position driven by the draggable preview on imagePositionY.
+      name: "imagePositionX",
+      type: "number",
+      label: "Image Position X (%)",
+      defaultValue: 50,
+      min: 0,
+      max: 100,
+      admin: {
+        hidden: true,
+      },
+    },
+    {
+      // Zoom percentage (100–250%) driven by the zoom slider on imagePositionY.
+      name: "imageZoom",
+      type: "number",
+      label: "Image Zoom (%)",
+      defaultValue: 100,
+      min: 100,
+      max: 250,
+      admin: {
+        hidden: true,
+      },
+    },
+    {
+      // PressCard renders news thumbnails in a 16/9 frame (src/components/PressCard.tsx).
+      ...ImagePositionField(
+        {
+          name: "imagePositionY",
+          label: false,
+          defaultValue: 50,
+          min: 0,
+          max: 100,
+          admin: {
+            condition: (data) => data?.type === "news",
+          },
+        },
+        {
+          aspectRatio: "16 / 9",
+          imageField: "thumbnail",
+          zoomField: "imageZoom",
+        },
+      ),
     },
     {
       name: "permissionConfirmed",
