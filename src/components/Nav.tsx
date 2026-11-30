@@ -289,7 +289,7 @@ export default function Nav({
                         ? `tel:+1${digits}`
                         : `tel:${digits}`;
                     })()}
-                    className="gh-topbar-text block whitespace-nowrap text-[clamp(0.875rem,1.5vw,1.375rem)] leading-none tracking-[-0.01em] hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="gh-topbar-text block whitespace-nowrap text-[clamp(0.7rem,1.2vw,1.1rem)] leading-none tracking-[-0.01em] hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {topBar.phone}
                   </a>
