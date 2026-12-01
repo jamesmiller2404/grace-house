@@ -288,24 +288,17 @@ const css = `
     margin-bottom: 0;
   }
 }
-/* Remove the faint outline around each story-body block card. */
-.gh-stories-edit .blocks-field__row,
-.gh-stories-edit .blocks-field__block,
-.gh-stories-edit .array-field__row {
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-/* Make Payload's section separators easy to see between editor groups. */
+/* Make Payload's section separators easy to see between editor groups,
+   without stripping the standardized card styling on .array-field__row. */
 .gh-stories-edit hr,
-.gh-stories-edit .collapsible {
+.gh-stories-edit .collapsible:not(.array-field__row) {
   border-color: #8f8f9d !important;
 }
 .gh-stories-edit hr {
   border-top: 2px solid #8f8f9d !important;
   opacity: 1;
 }
-.gh-stories-edit .collapsible {
+.gh-stories-edit .collapsible:not(.array-field__row) {
   border-top: 2px solid #8f8f9d;
   padding-top: 18px;
 }

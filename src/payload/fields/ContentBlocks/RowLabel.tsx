@@ -27,8 +27,8 @@ const TYPE_DISPLAY: Record<string, string> = {
 
 /**
  * Shared row label for every collection's standardized content-blocks array.
- * Shows the block number, block type, and a short snippet of its heading,
- * paragraph, button, callout, or caption text so collapsed rows read clearly.
+ * Displays a numbered pill, block-type badge, text snippet, and an "Active"
+ * pill that lights up via CSS when the block is currently focused.
  */
 const ContentBlockRowLabel: React.FC = () => {
   const { data, rowNumber } = useRowLabel<RowData>();
@@ -55,8 +55,15 @@ const ContentBlockRowLabel: React.FC = () => {
     singleLine.length > 42
       ? `${singleLine.slice(0, 42).trimEnd()}…`
       : singleLine;
-  const label = snippet ? `${displayType}: ${snippet}` : displayType;
-  return <span>{`${(rowNumber ?? 0) + 1}. ${label}`}</span>;
+
+  return (
+    <span className="gh-block-row-label">
+      <span className="gh-block-row-num">{(rowNumber ?? 0) + 1}</span>
+      <span className="gh-block-row-type">{displayType}</span>
+      {snippet && <span className="gh-block-row-snippet">{snippet}</span>}
+      <span className="gh-block-row-active-tag">Editing</span>
+    </span>
+  );
 };
 
 export default ContentBlockRowLabel;

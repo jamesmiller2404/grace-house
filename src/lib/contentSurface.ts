@@ -21,6 +21,8 @@ export type ContentSurfaceConfig = {
   border: SurfaceBorder;
   padding: SurfacePadding;
   width: SurfaceWidth;
+  marginY: number;
+  marginX: number;
 };
 
 export const DEFAULT_CONTENT_SURFACE: ContentSurfaceConfig = {
@@ -39,6 +41,8 @@ export const DEFAULT_CONTENT_SURFACE: ContentSurfaceConfig = {
   border: "subtle",
   padding: "normal",
   width: "full",
+  marginY: 0,
+  marginX: 0,
 };
 
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
@@ -169,6 +173,18 @@ export function mapContentSurface(raw: unknown): ContentSurfaceConfig {
       : "normal";
   const width: SurfaceWidth =
     obj.width === "narrow" || obj.width === "standard" ? obj.width : "full";
+  const marginY = clampNumber(
+    obj.marginY,
+    0,
+    120,
+    DEFAULT_CONTENT_SURFACE.marginY,
+  );
+  const marginX = clampNumber(
+    obj.marginX,
+    0,
+    160,
+    DEFAULT_CONTENT_SURFACE.marginX,
+  );
 
   return {
     enabled,
@@ -186,5 +202,7 @@ export function mapContentSurface(raw: unknown): ContentSurfaceConfig {
     border,
     padding,
     width,
+    marginY,
+    marginX,
   };
 }

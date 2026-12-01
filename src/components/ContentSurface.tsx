@@ -63,19 +63,47 @@ export default function ContentSurface({
   const widthClass = WIDTH_CLASSES[surface.width];
   const boxShadow = buildSurfaceBoxShadow(surface);
 
-  const inlineStyle: React.CSSProperties = {
+  const cardStyle: React.CSSProperties = {
     ...(surface.background === "custom"
       ? { backgroundColor: surface.customColor || "#ffffff" }
       : {}),
     ...(boxShadow ? { boxShadow } : {}),
   };
 
-  return (
+  const hasOuterMargin = surface.marginY > 0 || surface.marginX > 0;
+  const card = (
     <div
-      className={`${bgClass} ${radiusClass} ${borderClass} ${paddingClass} ${widthClass} ${className}`.trim()}
-      style={Object.keys(inlineStyle).length > 0 ? inlineStyle : undefined}
+      className={`${bgClass} ${radiusClass} ${borderClass} ${paddingClass} ${widthClass} ${hasOuterMargin ? "" : className}`.trim()}
+      style={Object.keys(cardStyle).length > 0 ? cardStyle : undefined}
     >
       {children}
+    </div>
+  );
+
+  if (!hasOuterMargin) {
+    return card;
+  }
+
+  // Apply outer margin via a non-overflowing wrapper so full-width cards shrink
+  // smoothly inside their container and cap horizontal inset on narrow phones.
+  const outerStyle: React.CSSProperties = {
+    ...(surface.marginY > 0
+      ? {
+          paddingTop: `${surface.marginY}px`,
+          paddingBottom: `${surface.marginY}px`,
+        }
+      : {}),
+    ...(surface.marginX > 0
+      ? {
+          paddingLeft: `min(${surface.marginX}px, 15vw)`,
+          paddingRight: `min(${surface.marginX}px, 15vw)`,
+        }
+      : {}),
+  };
+
+  return (
+    <div className={className || undefined} style={outerStyle}>
+      {card}
     </div>
   );
 }

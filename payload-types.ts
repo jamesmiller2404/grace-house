@@ -515,6 +515,14 @@ export interface Story {
     border?: ('none' | 'subtle' | 'gold') | null;
     padding?: ('compact' | 'normal' | 'spacious') | null;
     width?: ('narrow' | 'standard' | 'full') | null;
+    /**
+     * Extra space above and below the background card (0–120px).
+     */
+    marginY?: number | null;
+    /**
+     * Extra space to the left and right of the background card (0–160px).
+     */
+    marginX?: number | null;
   };
   /**
    * Add headings, paragraphs, photos, videos, and divider graphics in the order you would like them to appear.
@@ -760,6 +768,14 @@ export interface FeedingTheStreet {
     border?: ('none' | 'subtle' | 'gold') | null;
     padding?: ('compact' | 'normal' | 'spacious') | null;
     width?: ('narrow' | 'standard' | 'full') | null;
+    /**
+     * Extra space above and below the background card (0–120px).
+     */
+    marginY?: number | null;
+    /**
+     * Extra space to the left and right of the background card (0–160px).
+     */
+    marginX?: number | null;
   };
   /**
    * Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on the page.
@@ -960,6 +976,14 @@ export interface Intro {
     border?: ('none' | 'subtle' | 'gold') | null;
     padding?: ('compact' | 'normal' | 'spacious') | null;
     width?: ('narrow' | 'standard' | 'full') | null;
+    /**
+     * Extra space above and below the background card (0–120px).
+     */
+    marginY?: number | null;
+    /**
+     * Extra space to the left and right of the background card (0–160px).
+     */
+    marginX?: number | null;
   };
   /**
    * Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear.
@@ -1266,6 +1290,14 @@ export interface MissionPage {
     border?: ('none' | 'subtle' | 'gold') | null;
     padding?: ('compact' | 'normal' | 'spacious') | null;
     width?: ('narrow' | 'standard' | 'full') | null;
+    /**
+     * Extra space above and below the background card (0–120px).
+     */
+    marginY?: number | null;
+    /**
+     * Extra space to the left and right of the background card (0–160px).
+     */
+    marginX?: number | null;
   };
   /**
    * Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on the Mission page.
@@ -1524,6 +1556,14 @@ export interface Donate {
     border?: ('none' | 'subtle' | 'gold') | null;
     padding?: ('compact' | 'normal' | 'spacious') | null;
     width?: ('narrow' | 'standard' | 'full') | null;
+    /**
+     * Extra space above and below the background card (0–120px).
+     */
+    marginY?: number | null;
+    /**
+     * Extra space to the left and right of the background card (0–160px).
+     */
+    marginX?: number | null;
   };
   /**
    * Add headings, paragraphs, photos, videos, and divider graphics in the order you would like them to appear.
@@ -1743,6 +1783,14 @@ export interface CustomPage {
     border?: ('none' | 'subtle' | 'gold') | null;
     padding?: ('compact' | 'normal' | 'spacious') | null;
     width?: ('narrow' | 'standard' | 'full') | null;
+    /**
+     * Extra space above and below the background card (0–120px).
+     */
+    marginY?: number | null;
+    /**
+     * Extra space to the left and right of the background card (0–160px).
+     */
+    marginX?: number | null;
   };
   /**
    * Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on this page.
@@ -2162,6 +2210,8 @@ export interface StoriesSelect<T extends boolean = true> {
         border?: T;
         padding?: T;
         width?: T;
+        marginY?: T;
+        marginX?: T;
       };
   body?:
     | T
@@ -2272,6 +2322,8 @@ export interface FeedingTheStreetsSelect<T extends boolean = true> {
         border?: T;
         padding?: T;
         width?: T;
+        marginY?: T;
+        marginX?: T;
       };
   blocks?:
     | T
@@ -2382,6 +2434,8 @@ export interface IntroSelect<T extends boolean = true> {
         border?: T;
         padding?: T;
         width?: T;
+        marginY?: T;
+        marginX?: T;
       };
   blocks?:
     | T
@@ -2482,6 +2536,8 @@ export interface MissionPageSelect<T extends boolean = true> {
         border?: T;
         padding?: T;
         width?: T;
+        marginY?: T;
+        marginX?: T;
       };
   blocks?:
     | T
@@ -2571,6 +2627,8 @@ export interface DonateSelect<T extends boolean = true> {
         border?: T;
         padding?: T;
         width?: T;
+        marginY?: T;
+        marginX?: T;
       };
   blocks?:
     | T
@@ -2656,6 +2714,8 @@ export interface CustomPagesSelect<T extends boolean = true> {
         border?: T;
         padding?: T;
         width?: T;
+        marginY?: T;
+        marginX?: T;
       };
   blocks?:
     | T

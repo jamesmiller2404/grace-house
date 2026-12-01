@@ -118,6 +118,18 @@ html[data-theme='dark'] {
   --gh-shadow-frame: 0 8px 30px rgba(6, 4, 10, 0.4);
   --gh-shadow-dropdown: 0 16px 40px rgba(0, 0, 0, 0.55);
   --gh-shadow-modal: 0 20px 70px rgba(0, 0, 0, 0.65);
+
+  /* Elevated content-block card tokens (distinct from outer #1d1825 form frame) */
+  --gh-block-card-bg: #251f32;
+  --gh-block-header-bg: #302642;
+  --gh-block-header-hover-bg: #3b2e52;
+  --gh-block-header-active-bg: linear-gradient(90deg, rgba(201, 164, 92, 0.24) 0%, #342848 100%);
+  --gh-block-border: #4d4163;
+  --gh-block-rail: #685884;
+  --gh-block-shadow: 0 6px 20px rgba(4, 2, 10, 0.44);
+  --gh-block-shadow-active: 0 0 0 2px rgba(201, 164, 92, 0.48), 0 14px 32px rgba(4, 2, 10, 0.6);
+  --gh-block-badge-bg: rgba(20, 17, 24, 0.6);
+  --gh-block-badge-border: rgba(255, 255, 255, 0.14);
 }
 
 html[data-theme='light'] {
@@ -210,6 +222,18 @@ html[data-theme='light'] {
   --gh-shadow-frame: 0 6px 24px rgba(42, 30, 56, 0.1);
   --gh-shadow-dropdown: 0 12px 32px rgba(42, 30, 56, 0.18);
   --gh-shadow-modal: 0 20px 60px rgba(36, 28, 44, 0.28);
+
+  /* Elevated content-block card tokens (crisp warm ivory above #efe8dc form frame) */
+  --gh-block-card-bg: #fbf8f3;
+  --gh-block-header-bg: #dfd3e1;
+  --gh-block-header-hover-bg: #d1c1d5;
+  --gh-block-header-active-bg: linear-gradient(90deg, rgba(201, 156, 71, 0.28) 0%, #e1d4e3 100%);
+  --gh-block-border: #a492a8;
+  --gh-block-rail: #7e6885;
+  --gh-block-shadow: 0 4px 14px rgba(42, 30, 56, 0.12);
+  --gh-block-shadow-active: 0 0 0 2px rgba(154, 111, 30, 0.48), 0 10px 26px rgba(42, 30, 56, 0.2);
+  --gh-block-badge-bg: rgba(255, 255, 255, 0.72);
+  --gh-block-badge-border: rgba(36, 28, 44, 0.18);
 }
 
 html {
@@ -499,28 +523,70 @@ html {
     font-size: 0.9em;
   }
 }
-/* Grace House array card & collapsible styling */
+/* Grace House array card & collapsible styling — distinct cards + active focus highlight */
 .array-field__row {
-  border: 1px solid var(--gh-border-subtle, #312a3d) !important;
+  position: relative;
+  border: 1.5px solid var(--gh-block-border, var(--gh-border-strong, #4d4163)) !important;
+  border-left: 4px solid var(--gh-block-rail, #685884) !important;
   border-radius: 12px !important;
   overflow: hidden;
-  box-shadow: var(--gh-shadow-card, 0 4px 16px rgba(6, 4, 10, 0.25));
-  margin-bottom: 1.25rem !important;
+  box-shadow: var(--gh-block-shadow, 0 6px 20px rgba(4, 2, 10, 0.44)) !important;
+  margin-bottom: 1.5rem !important;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    opacity 180ms ease;
+}
+
+.array-field__row:hover:not(:focus-within) {
+  border-color: var(--gh-accent-border, rgba(201, 164, 92, 0.55)) !important;
+  border-left-color: var(--gh-accent, #c9a45c) !important;
+}
+
+.array-field__row:focus-within {
+  border-color: var(--gh-accent, #c9a45c) !important;
+  border-left: 4px solid var(--gh-accent, #c9a45c) !important;
+  box-shadow: var(--gh-block-shadow-active, 0 0 0 2px rgba(201, 164, 92, 0.48), 0 14px 32px rgba(4, 2, 10, 0.6)) !important;
+  opacity: 1 !important;
+  z-index: 2;
+}
+
+/* Gently dim inactive sibling blocks while editing one block; brighten back on hover */
+.array-field__draggable-rows:has(.array-field__row:focus-within)
+  .array-field__row:not(:focus-within) {
+  opacity: 0.78;
+}
+
+.array-field__draggable-rows:has(.array-field__row:focus-within)
+  .array-field__row:not(:focus-within):hover {
+  opacity: 0.96;
 }
 
 .array-field__row .collapsible__content {
-  background-color: var(--gh-surface-card, #1d1825) !important;
-  padding: 1.25rem !important;
+  background-color: var(--gh-block-card-bg, var(--gh-surface-card, #251f32)) !important;
+  padding: 1.35rem !important;
+}
+
+/* Keep light-mode inputs crisp inside ivory block cards */
+html[data-theme='light'] .array-field__row input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+html[data-theme='light'] .array-field__row textarea,
+html[data-theme='light'] .array-field__row .rich-text-lexical__wrap {
+  background-color: #ffffff !important;
 }
 
 .collapsible__toggle-wrap {
-  background-color: var(--gh-aubergine-soft, #261e32) !important;
-  border-bottom: 1px solid var(--gh-border-subtle, #312a3d) !important;
-  transition: background-color 140ms ease;
+  background: var(--gh-block-header-bg, var(--gh-aubergine-soft, #302642)) !important;
+  border-bottom: 1px solid var(--gh-block-border, var(--gh-border-subtle, #4d4163)) !important;
+  transition: background 140ms ease, border-color 140ms ease;
 }
 
 .collapsible__toggle-wrap:hover {
-  background-color: var(--gh-aubergine, #32243f) !important;
+  background: var(--gh-block-header-hover-bg, var(--gh-aubergine, #3b2e52)) !important;
+}
+
+.array-field__row:focus-within .collapsible__toggle-wrap {
+  background: var(--gh-block-header-active-bg) !important;
+  border-bottom-color: var(--gh-accent-border, rgba(201, 164, 92, 0.48)) !important;
 }
 
 .collapsible__toggle-wrap .collapsible__title,
@@ -531,6 +597,75 @@ html {
 
 .collapsible__toggle-wrap svg {
   color: var(--gh-accent-text, var(--gh-accent, #c9a45c)) !important;
+}
+
+/* Structured row-label badges inside ContentBlocks headers */
+.gh-block-row-label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gh-block-row-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--gh-block-badge-bg);
+  border: 1px solid var(--gh-block-badge-border);
+  color: var(--gh-text-primary);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.array-field__row:focus-within .gh-block-row-num {
+  background: var(--gh-accent, #c9a45c);
+  border-color: var(--gh-accent, #c9a45c);
+  color: var(--gh-accent-ink, #141118);
+}
+
+.gh-block-row-type {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--gh-block-badge-bg);
+  border: 1px solid var(--gh-block-badge-border);
+  color: var(--gh-accent-text, var(--gh-accent, #c9a45c));
+}
+
+.gh-block-row-snippet {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--gh-text-primary);
+  opacity: 0.9;
+}
+
+.gh-block-row-active-tag {
+  display: none;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--gh-accent, #c9a45c);
+  color: var(--gh-accent-ink, #141118);
+}
+
+.array-field__row:focus-within .gh-block-row-active-tag {
+  display: inline-flex;
 }
 
 /* Helper/description text inside Heading / Paragraph / Photo cards */

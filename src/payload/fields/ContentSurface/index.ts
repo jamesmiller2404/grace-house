@@ -363,6 +363,48 @@ export function contentSurfaceField(
         },
       ],
     },
+    {
+      type: "row",
+      admin: {
+        condition: (_data, siblingData) => isEnabled(siblingData),
+      },
+      fields: [
+        {
+          name: "marginY",
+          type: "number",
+          label: "Vertical Outer Margin",
+          min: 0,
+          max: 120,
+          defaultValue: 0,
+          admin: {
+            description: "Extra space above and below the background card (0–120px).",
+            custom: { min: 0, max: 120, step: 2, defaultValue: 0, unit: "px" },
+            components: {
+              Field: {
+                path: "./src/payload/fields/ContentSurface/SurfaceSliderField.tsx",
+              },
+            },
+          },
+        },
+        {
+          name: "marginX",
+          type: "number",
+          label: "Horizontal Outer Margin",
+          min: 0,
+          max: 160,
+          defaultValue: 0,
+          admin: {
+            description: "Extra space to the left and right of the background card (0–160px).",
+            custom: { min: 0, max: 160, step: 2, defaultValue: 0, unit: "px" },
+            components: {
+              Field: {
+                path: "./src/payload/fields/ContentSurface/SurfaceSliderField.tsx",
+              },
+            },
+          },
+        },
+      ],
+    },
   ];
 
   return {

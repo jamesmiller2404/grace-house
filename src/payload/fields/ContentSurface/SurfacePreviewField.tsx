@@ -55,6 +55,8 @@ const SurfacePreviewField: React.FC = () => {
       border: fields["contentSurface.border"]?.value,
       padding: fields["contentSurface.padding"]?.value,
       width: fields["contentSurface.width"]?.value,
+      marginY: fields["contentSurface.marginY"]?.value,
+      marginX: fields["contentSurface.marginX"]?.value,
     }),
   );
 
@@ -66,6 +68,8 @@ const SurfacePreviewField: React.FC = () => {
       : BG_HEX[surface.background] ?? "#ffffff";
   const stageBg = surface.background === "cream" ? "#e7d8c3" : "#f7f3eb";
   const boxShadow = buildSurfaceBoxShadow(surface);
+  const previewPadY = 24 + Math.round(surface.marginY * 0.45);
+  const previewPadX = 20 + Math.round(surface.marginX * 0.45);
 
   return (
     <div style={{ marginTop: "6px", marginBottom: "14px" }}>
@@ -83,9 +87,10 @@ const SurfacePreviewField: React.FC = () => {
         style={{
           background: stageBg,
           borderRadius: "10px",
-          padding: "28px 24px",
+          padding: `${previewPadY}px ${previewPadX}px`,
           border: "1px solid var(--gh-border-subtle, #312a3d)",
           overflow: "hidden",
+          transition: "padding 120ms ease",
         }}
       >
         <div
