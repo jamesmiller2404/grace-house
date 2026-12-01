@@ -1,4 +1,5 @@
 import type { ContentBlock } from "@/lib/contentBlocks";
+import type { ContentSurfaceConfig } from "@/lib/contentSurface";
 
 /**
  * Custom (spare) pages — the types shared by the site's reader for the
@@ -19,6 +20,8 @@ export type CustomPageContent = {
   columns?: "1" | "2" | "3";
   /** Alignment of the page heading ("left", "center", or "right"). */
   titleAlignment?: "left" | "center" | "right";
+  /** Optional elevated background card around the page content. */
+  contentSurface?: ContentSurfaceConfig;
   blocks: ContentBlock[];
 };
 

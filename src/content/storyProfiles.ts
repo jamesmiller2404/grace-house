@@ -1,5 +1,6 @@
 import type { Memory } from "@/components/MemoriesGallery";
 import type { ContentBlock } from "@/lib/contentBlocks";
+import type { ContentSurfaceConfig } from "@/lib/contentSurface";
 
 /**
  * Full content for each graduate's profile page (the mockups in
@@ -28,6 +29,8 @@ export type StoryProfile = {
   heroQuote: string;
   /** Story body: standardized content blocks stacked in display order. */
   body: ContentBlock[];
+  /** Optional elevated background card wrapping the story body. */
+  contentSurface?: ContentSurfaceConfig;
   /** Copy for the full-width dark pull-quote band. */
   quoteBand: { quote: string; attribution: string };
   /** "Where she is today" closing section. */

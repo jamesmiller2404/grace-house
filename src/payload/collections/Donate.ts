@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { contentBlocksField } from "@/payload/fields/ContentBlocks";
+import { contentSurfaceField } from "@/payload/fields/ContentSurface";
 
 /**
  * Donate page copy — the Payload version of `donateDefaults` in
@@ -293,6 +294,11 @@ export const Donate: CollectionConfig = {
         },
       ],
     },
+    contentSurfaceField({
+      showIncludeHeading: false,
+      description:
+        "Optionally wrap the additional content blocks below the donation cards in an elevated background card.",
+    }),
     contentBlocksField({
       pluralLabel: "Text Blocks",
       description:

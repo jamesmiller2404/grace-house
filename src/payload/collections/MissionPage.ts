@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { contentBlocksField } from "@/payload/fields/ContentBlocks";
+import { contentSurfaceField } from "@/payload/fields/ContentSurface";
 
 /**
  * Mission page copy — the Payload version of `missionPage` in
@@ -132,6 +133,7 @@ export const MissionPage: CollectionConfig = {
         hidden: true,
       },
     },
+    contentSurfaceField(),
     contentBlocksField({
       description:
         "Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on the Mission page.",

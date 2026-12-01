@@ -1,5 +1,6 @@
 import { site } from "./site";
 import type { ContentBlock } from "@/lib/contentBlocks";
+import type { ContentSurfaceConfig } from "@/lib/contentSurface";
 
 /**
  * Donate page (/support) content — the Payload version lives in the `donate`
@@ -56,6 +57,8 @@ export type DonatePage = {
    * live page's "Underground Clothing Connection" copy is seeded as these
    * blocks. (The same text-block pattern as the Stories body.)
    */
+  /** Optional elevated background card wrapping the additional blocks section. */
+  contentSurface?: ContentSurfaceConfig;
   blocks: DonateBlock[];
 };
 

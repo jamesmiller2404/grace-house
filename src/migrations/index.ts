@@ -73,6 +73,8 @@ import * as migration_20261130_155600_mission_page_alignment_and_dropcap from '.
 import * as migration_20261130_161200_mission_paragraph_alignment from './20261130_161200_mission_paragraph_alignment';
 import * as migration_20261130_180000_standardized_content_blocks from './20261130_180000_standardized_content_blocks';
 import * as migration_20261130_182500_tier2_content_blocks from './20261130_182500_tier2_content_blocks';
+import * as migration_20261130_190800_content_surface from './20261130_190800_content_surface';
+import * as migration_20261130_192500_content_surface_custom_shadow from './20261130_192500_content_surface_custom_shadow';
 
 export const migrations = [
   {
@@ -449,5 +451,15 @@ export const migrations = [
     up: migration_20261130_182500_tier2_content_blocks.up,
     down: migration_20261130_182500_tier2_content_blocks.down,
     name: '20261130_182500_tier2_content_blocks',
+  },
+  {
+    up: migration_20261130_190800_content_surface.up,
+    down: migration_20261130_190800_content_surface.down,
+    name: '20261130_190800_content_surface',
+  },
+  {
+    up: migration_20261130_192500_content_surface_custom_shadow.up,
+    down: migration_20261130_192500_content_surface_custom_shadow.down,
+    name: '20261130_192500_content_surface_custom_shadow',
   },
 ];

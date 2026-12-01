@@ -4,6 +4,7 @@ import { useForm, useFormFields } from "@payloadcms/ui";
 import type { CustomPageContent } from "@/content/customPages";
 import { customPageSlug } from "@/content/customPages";
 import { mapPayloadBlocks } from "@/lib/contentBlocks";
+import { mapContentSurface } from "@/lib/contentSurface";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 type Data = Record<string, unknown>;
@@ -74,7 +75,8 @@ export default function CustomPagesPreviewField() {
     const rawAlign = text(data.titleAlignment, "left");
     const titleAlignment: "left" | "center" | "right" =
       rawAlign === "center" || rawAlign === "right" ? rawAlign : "left";
-    return { title, slug: customPageSlug(title), columns, titleAlignment, blocks };
+    const contentSurface = mapContentSurface(data.contentSurface);
+    return { title, slug: customPageSlug(title), columns, titleAlignment, contentSurface, blocks };
   }, [data, resolvedMedia]);
 
   useEffect(() => {

@@ -4,6 +4,7 @@ import { useForm, useFormFields } from "@payloadcms/ui";
 import type { StoryProfile } from "@/content/storyProfiles";
 import { pillars } from "@/content/pillars";
 import { mapPayloadBlocks } from "@/lib/contentBlocks";
+import { mapContentSurface } from "@/lib/contentSurface";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 type UnknownRecord = Record<string, unknown>;
@@ -113,6 +114,7 @@ function buildPreviewProfile(
     imagePositionY: typeof data.imagePositionY === "number" ? data.imagePositionY : 50,
     heroQuote: data.showPullQuote !== false ? asText(data.pullQuote) : "",
     body,
+    contentSurface: mapContentSurface(data.contentSurface),
     quoteBand: {
       quote: data.showBannerQuote !== false ? asText(bannerQuote.quote) : "",
       attribution: data.showBannerQuote !== false ? asText(bannerQuote.attribution) : "",

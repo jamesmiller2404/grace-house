@@ -8,6 +8,11 @@ import type { MissionPage as PayloadMissionPage } from "../../payload-types";
 import { missionPage as defaultMissionPage } from "@/content/mission";
 import { mapPayloadBlocks, type ContentBlock } from "@/lib/contentBlocks";
 import {
+  DEFAULT_CONTENT_SURFACE,
+  mapContentSurface,
+  type ContentSurfaceConfig,
+} from "@/lib/contentSurface";
+import {
   donateDefaults,
   type DonatePage,
 } from "@/content/donate";
@@ -227,6 +232,7 @@ export const getMissionPage = cache(
   async (): Promise<{
     title: string;
     titleAlignment: "left" | "center" | "right";
+    contentSurface: ContentSurfaceConfig;
     blocks: ContentBlock[];
   }> => {
     await connection();
@@ -236,7 +242,9 @@ export const getMissionPage = cache(
       limit: 1,
       depth: 2,
     });
-    const doc = docs[0] as PayloadMissionPage | undefined;
+    const doc = docs[0] as
+      | (PayloadMissionPage & { contentSurface?: unknown })
+      | undefined;
     if (doc) {
       const titleAlignment: "left" | "center" | "right" =
         doc.titleAlignment === "left" || doc.titleAlignment === "right"
@@ -245,12 +253,14 @@ export const getMissionPage = cache(
       return {
         title: doc.title,
         titleAlignment,
+        contentSurface: mapContentSurface(doc.contentSurface),
         blocks: mapPayloadBlocks(doc.blocks),
       };
     }
     return {
       title: defaultMissionPage.missionHeading,
       titleAlignment: "center",
+      contentSurface: DEFAULT_CONTENT_SURFACE,
       blocks: [],
     };
   },
@@ -301,6 +311,9 @@ export const getDonate = cache(async (): Promise<DonatePage> => {
       phone: doc.note?.phone ?? d.note.phone,
       phoneHref: doc.note?.phoneHref ?? d.note.phoneHref,
     },
+    contentSurface: mapContentSurface(
+      (doc as typeof doc & { contentSurface?: unknown }).contentSurface,
+    ),
     blocks: doc.blocks ? mapPayloadBlocks(doc.blocks) : d.blocks,
   };
 });
@@ -488,6 +501,9 @@ export const getIntro = cache(async (): Promise<IntroContent> => {
 
   return {
     title: doc.title || introDefaults.title,
+    contentSurface: mapContentSurface(
+      (doc as PayloadIntro & { contentSurface?: unknown }).contentSurface,
+    ),
     blocks: mapPayloadBlocks(doc.blocks),
   };
 });
@@ -830,6 +846,9 @@ function toStoryProfile(doc: PayloadStory): StoryProfile {
     imageZoom: (doc as PayloadStory & { imageZoom?: number | null }).imageZoom ?? 100,
     heroQuote: doc.showPullQuote !== false ? doc.pullQuote ?? "" : "",
     body: toStoryBody(doc),
+    contentSurface: mapContentSurface(
+      (doc as PayloadStory & { contentSurface?: unknown }).contentSurface,
+    ),
     quoteBand: {
       quote: doc.showBannerQuote !== false ? doc.bannerQuote?.quote ?? "" : "",
       attribution: doc.showBannerQuote !== false ? doc.bannerQuote?.attribution ?? "" : "",
@@ -935,6 +954,9 @@ function toCustomPageContent(doc: PayloadCustomPage): CustomPageContent {
     slug: customPageSlug(doc.title),
     columns,
     titleAlignment,
+    contentSurface: mapContentSurface(
+      (doc as PayloadCustomPage & { contentSurface?: unknown }).contentSurface,
+    ),
     blocks: mapPayloadBlocks(doc.blocks),
   };
 }

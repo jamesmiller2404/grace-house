@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getDonate } from "@/payload/queries";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import ContentBlocks from "@/components/ContentBlocks";
+import ContentSurface from "@/components/ContentSurface";
 
 export const metadata: Metadata = {
   title: "Donate — Grace House",
@@ -117,7 +118,11 @@ export default async function SupportPage() {
         <hr className="border-anchor/20 my-12" />
 
         {/* Additional content blocks (e.g. Underground Clothing Connection) */}
-        <ContentBlocks blocks={d.blocks} />
+        {d.blocks.length > 0 && (
+          <ContentSurface surface={d.contentSurface}>
+            <ContentBlocks blocks={d.blocks} />
+          </ContentSurface>
+        )}
       </div>
     </main>
   );

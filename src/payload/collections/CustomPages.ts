@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { contentBlocksField } from "@/payload/fields/ContentBlocks";
+import { contentSurfaceField } from "@/payload/fields/ContentSurface";
 
 /**
  * Custom pages an editor can create and manage without a fixed page limit.
@@ -197,6 +198,7 @@ access: {
         },
       },
     },
+    contentSurfaceField(),
     contentBlocksField({
       description:
         "Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on this page.",

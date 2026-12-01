@@ -46,6 +46,10 @@ import { default as default_ba23fe87f40460cfacd78b7ad3ca2ada } from '../../../..
 import { default as default_efa9dffc52114b53adee79502de11280 } from '../../../../src/payload/collections/Events/DoneToListButton.tsx'
 import { default as default_a96ef3bf66508d75aa2839ab2d277713 } from '../../../../src/payload/collections/Events/EditView.tsx'
 import { default as default_660143d5cb63932c9c1a40c4d5011928 } from '../../../../src/payload/collections/Stories/StoryPreviewField.tsx'
+import { default as default_e29078ebe0f312f189f63b5c5abbd143 } from '../../../../src/payload/fields/ContentSurface/SurfacePreviewField.tsx'
+import { default as default_479a30021f33285bb0dfb6e8fbf44ca8 } from '../../../../src/payload/fields/ContentSurface/SurfaceOptionField.tsx'
+import { default as default_33348b1d465780d98cd21e90f6fa9e3a } from '../../../../src/payload/fields/ContentSurface/SurfaceColorField.tsx'
+import { default as default_50a810481d8a5b65ed375d654a6a75fb } from '../../../../src/payload/fields/ContentSurface/SurfaceSliderField.tsx'
 import { default as default_47954ccfb5dbe947504533b622505f64 } from '../../../../src/payload/collections/Stories/StatusBadge.tsx'
 import { default as default_36bcfac68caf385e35e8afbdf797e0e1 } from '../../../../src/payload/collections/Stories/CancelToDashboardButton.tsx'
 import { default as default_26ae039daab2c0974bf13f4adc662368 } from '../../../../src/payload/collections/Stories/DoneToListButton.tsx'
@@ -170,6 +174,10 @@ export const importMap = {
   "./src/payload/collections/Events/DoneToListButton.tsx#default": default_efa9dffc52114b53adee79502de11280,
   "./src/payload/collections/Events/EditView.tsx#default": default_a96ef3bf66508d75aa2839ab2d277713,
   "./src/payload/collections/Stories/StoryPreviewField.tsx#default": default_660143d5cb63932c9c1a40c4d5011928,
+  "./src/payload/fields/ContentSurface/SurfacePreviewField.tsx#default": default_e29078ebe0f312f189f63b5c5abbd143,
+  "./src/payload/fields/ContentSurface/SurfaceOptionField.tsx#default": default_479a30021f33285bb0dfb6e8fbf44ca8,
+  "./src/payload/fields/ContentSurface/SurfaceColorField.tsx#default": default_33348b1d465780d98cd21e90f6fa9e3a,
+  "./src/payload/fields/ContentSurface/SurfaceSliderField.tsx#default": default_50a810481d8a5b65ed375d654a6a75fb,
   "./src/payload/collections/Stories/StatusBadge.tsx#default": default_47954ccfb5dbe947504533b622505f64,
   "./src/payload/collections/Stories/CancelToDashboardButton.tsx#default": default_36bcfac68caf385e35e8afbdf797e0e1,
   "./src/payload/collections/Stories/DoneToListButton.tsx#default": default_26ae039daab2c0974bf13f4adc662368,

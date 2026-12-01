@@ -1,4 +1,5 @@
 import ContentBlocks from "@/components/ContentBlocks";
+import ContentSurface from "@/components/ContentSurface";
 import type { CustomPageContent } from "@/content/customPages";
 
 export type CustomPageSectionProps = {
@@ -7,42 +8,58 @@ export type CustomPageSectionProps = {
 };
 
 /**
- * A custom page rendered as a home page section — the row in the "Home Page
- * Layout" panel whose Section is "Custom Page" (see
- * src/app/(frontend)/page.tsx, which resolves the picked page and skips the
- * row when it is missing or no longer visible). Shows the page's name and its
- * blocks, styled like the standalone /pages/<slug> page (the same gold rule,
- * heading font and body width) but as a section of the front page rather than
- * a page of its own. The body markup is shared with that page through
- * src/components/CustomPageBlocks.tsx.
+ * A custom page rendered as a home page section — shares its standardized
+ * blocks and optional ContentSurface card with `/pages/<slug>`.
  */
 export default function CustomPageSection({ page }: CustomPageSectionProps) {
+  const heading = (
+    <div
+      className={
+        page.titleAlignment === "center"
+          ? "text-center"
+          : page.titleAlignment === "right"
+            ? "text-right"
+            : "text-left"
+      }
+    >
+      <div
+        className={`bg-gold mb-4 h-[4px] w-28 rounded-full ${
+          page.titleAlignment === "center"
+            ? "mx-auto"
+            : page.titleAlignment === "right"
+              ? "ml-auto"
+              : ""
+        }`}
+      />
+      <h2 className="font-heading text-ink text-4xl sm:text-5xl">
+        {page.title}
+      </h2>
+    </div>
+  );
+
+  const body =
+    page.blocks.length > 0 ? (
+      <ContentBlocks blocks={page.blocks} columns={page.columns} />
+    ) : null;
+
   return (
     <section className="bg-cream text-ink px-6 py-14">
       <div className="mx-auto max-w-6xl">
-        <div
-          className={
-            page.titleAlignment === "center"
-              ? "text-center"
-              : page.titleAlignment === "right"
-                ? "text-right"
-                : "text-left"
-          }
-        >
-          <div
-            className={`bg-gold mb-4 h-[4px] w-28 rounded-full ${
-              page.titleAlignment === "center"
-                ? "mx-auto"
-                : page.titleAlignment === "right"
-                  ? "ml-auto"
-                  : ""
-            }`}
-          />
-          <h2 className="font-heading text-ink text-4xl sm:text-5xl">
-            {page.title}
-          </h2>
-        </div>
-        <ContentBlocks blocks={page.blocks} columns={page.columns} />
+        {page.contentSurface?.enabled && page.contentSurface.includeHeading ? (
+          <ContentSurface surface={page.contentSurface}>
+            {heading}
+            {body}
+          </ContentSurface>
+        ) : (
+          <>
+            {heading}
+            {body && (
+              <ContentSurface surface={page.contentSurface} className="mt-8">
+                {body}
+              </ContentSurface>
+            )}
+          </>
+        )}
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import type { CollectionConfig, PayloadRequest } from "payload";
 import { storySlug } from "@/lib/storySlug";
 import { ImagePositionField } from "@/payload/fields/ImagePosition";
 import { contentBlocksField } from "@/payload/fields/ContentBlocks";
+import { contentSurfaceField } from "@/payload/fields/ContentSurface";
 import { StatusSelectField } from "@/payload/fields/StatusSelect";
 import { pillars } from "@/content/pillars";
 import {
@@ -303,6 +304,11 @@ export const Stories: CollectionConfig = {
         { aspectRatio: "4 / 5", zoomField: "imageZoom" },
       ),
     },
+    contentSurfaceField({
+      showIncludeHeading: false,
+      description:
+        "Optionally wrap the story narrative body in an elevated background card.",
+    }),
     contentBlocksField({
       name: "body",
       label: "Their Story",

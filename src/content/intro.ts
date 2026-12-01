@@ -1,4 +1,5 @@
 import type { ContentBlock } from "@/lib/contentBlocks";
+import type { ContentSurfaceConfig } from "@/lib/contentSurface";
 
 /**
  * "What is Grace House" — homepage section content and fallback values.
@@ -9,6 +10,7 @@ export type IntroBlock = ContentBlock;
 
 export type IntroContent = {
   title: string;
+  contentSurface?: ContentSurfaceConfig;
   blocks: ContentBlock[];
 };
 

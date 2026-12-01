@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { contentBlocksField } from "@/payload/fields/ContentBlocks";
+import { contentSurfaceField } from "@/payload/fields/ContentSurface";
 
 /**
  * Feeding the Streets page content — Title plus an ordered stack of
@@ -69,6 +70,7 @@ export const FeedingTheStreets: CollectionConfig = {
           "The page heading (e.g. \"Feeding the Streets\") and breadcrumb label.",
       },
     },
+    contentSurfaceField(),
     contentBlocksField({
       pluralLabel: "Content Blocks",
       description:

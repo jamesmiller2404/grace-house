@@ -5,6 +5,7 @@ import type { StoryProfile as StoryProfileData } from "@/content/storyProfiles";
 import { pillars } from "@/content/pillars";
 import MemoriesGallery from "@/components/MemoriesGallery";
 import ContentBlocks from "@/components/ContentBlocks";
+import ContentSurface from "@/components/ContentSurface";
 
 export type StoryProfileProps = {
   profile: StoryProfileData;
@@ -91,11 +92,13 @@ export default function StoryProfile({
 
       {/* Story body: standardized blocks inside the full page container (default centered) */}
       <article className="mx-auto max-w-6xl px-6 py-14 text-lg leading-relaxed">
-        <ContentBlocks
-          blocks={profile.body}
-          headingTone="anchor"
-          defaultBlockAlign="center"
-        />
+        <ContentSurface surface={profile.contentSurface}>
+          <ContentBlocks
+            blocks={profile.body}
+            headingTone="anchor"
+            defaultBlockAlign="center"
+          />
+        </ContentSurface>
       </article>
 
       {/* Optional full-width pull-quote band */}

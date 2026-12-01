@@ -471,6 +471,52 @@ export interface Story {
   imageZoom?: number | null;
   imagePositionY?: number | null;
   /**
+   * Optionally wrap the story narrative body in an elevated background card.
+   */
+  contentSurface?: {
+    /**
+     * Adds a rounded background panel with a drop shadow behind the page contents.
+     */
+    enabled?: boolean | null;
+    /**
+     * Choose a brand-matched surface or pick a custom tint.
+     */
+    background?: ('white' | 'cream' | 'sand' | 'custom') | null;
+    /**
+     * Use a light background color so body text remains crisp and readable.
+     */
+    customColor?: string | null;
+    borderRadius?: ('none' | 'sm' | 'md' | 'lg') | null;
+    /**
+     * Pick a preset or choose "Custom" for full opacity, distance, angle, blur, and spread controls.
+     */
+    shadow?: ('none' | 'sm' | 'md' | 'lg' | 'custom') | null;
+    shadowColor?: string | null;
+    /**
+     * 0% is invisible, 100% is solid.
+     */
+    shadowOpacity?: number | null;
+    /**
+     * How far the shadow is offset from the card.
+     */
+    shadowDistance?: number | null;
+    /**
+     * Direction of shadow offset (90° = straight down, 135° = down-left, 45° = down-right).
+     */
+    shadowAngle?: number | null;
+    /**
+     * Softness of the shadow edges (0px = crisp, higher = softer).
+     */
+    shadowBlur?: number | null;
+    /**
+     * Positive expands the shadow outward; negative pulls it inward.
+     */
+    shadowSpread?: number | null;
+    border?: ('none' | 'subtle' | 'gold') | null;
+    padding?: ('compact' | 'normal' | 'spacious') | null;
+    width?: ('narrow' | 'standard' | 'full') | null;
+  };
+  /**
    * Add headings, paragraphs, photos, videos, and divider graphics in the order you would like them to appear.
    */
   body?:
@@ -666,6 +712,56 @@ export interface FeedingTheStreet {
    */
   title: string;
   /**
+   * Optionally wrap the page content in an elevated background card with rounded corners and a customizable drop shadow.
+   */
+  contentSurface?: {
+    /**
+     * Adds a rounded background panel with a drop shadow behind the page contents.
+     */
+    enabled?: boolean | null;
+    /**
+     * Place the page title and gold accent bar inside the background card instead of above it.
+     */
+    includeHeading?: boolean | null;
+    /**
+     * Choose a brand-matched surface or pick a custom tint.
+     */
+    background?: ('white' | 'cream' | 'sand' | 'custom') | null;
+    /**
+     * Use a light background color so body text remains crisp and readable.
+     */
+    customColor?: string | null;
+    borderRadius?: ('none' | 'sm' | 'md' | 'lg') | null;
+    /**
+     * Pick a preset or choose "Custom" for full opacity, distance, angle, blur, and spread controls.
+     */
+    shadow?: ('none' | 'sm' | 'md' | 'lg' | 'custom') | null;
+    shadowColor?: string | null;
+    /**
+     * 0% is invisible, 100% is solid.
+     */
+    shadowOpacity?: number | null;
+    /**
+     * How far the shadow is offset from the card.
+     */
+    shadowDistance?: number | null;
+    /**
+     * Direction of shadow offset (90° = straight down, 135° = down-left, 45° = down-right).
+     */
+    shadowAngle?: number | null;
+    /**
+     * Softness of the shadow edges (0px = crisp, higher = softer).
+     */
+    shadowBlur?: number | null;
+    /**
+     * Positive expands the shadow outward; negative pulls it inward.
+     */
+    shadowSpread?: number | null;
+    border?: ('none' | 'subtle' | 'gold') | null;
+    padding?: ('compact' | 'normal' | 'spacious') | null;
+    width?: ('narrow' | 'standard' | 'full') | null;
+  };
+  /**
    * Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on the page.
    */
   blocks?:
@@ -815,6 +911,56 @@ export interface Intro {
    * The title displayed above this section's content.
    */
   title: string;
+  /**
+   * Optionally wrap the page content in an elevated background card with rounded corners and a customizable drop shadow.
+   */
+  contentSurface?: {
+    /**
+     * Adds a rounded background panel with a drop shadow behind the page contents.
+     */
+    enabled?: boolean | null;
+    /**
+     * Place the page title and gold accent bar inside the background card instead of above it.
+     */
+    includeHeading?: boolean | null;
+    /**
+     * Choose a brand-matched surface or pick a custom tint.
+     */
+    background?: ('white' | 'cream' | 'sand' | 'custom') | null;
+    /**
+     * Use a light background color so body text remains crisp and readable.
+     */
+    customColor?: string | null;
+    borderRadius?: ('none' | 'sm' | 'md' | 'lg') | null;
+    /**
+     * Pick a preset or choose "Custom" for full opacity, distance, angle, blur, and spread controls.
+     */
+    shadow?: ('none' | 'sm' | 'md' | 'lg' | 'custom') | null;
+    shadowColor?: string | null;
+    /**
+     * 0% is invisible, 100% is solid.
+     */
+    shadowOpacity?: number | null;
+    /**
+     * How far the shadow is offset from the card.
+     */
+    shadowDistance?: number | null;
+    /**
+     * Direction of shadow offset (90° = straight down, 135° = down-left, 45° = down-right).
+     */
+    shadowAngle?: number | null;
+    /**
+     * Softness of the shadow edges (0px = crisp, higher = softer).
+     */
+    shadowBlur?: number | null;
+    /**
+     * Positive expands the shadow outward; negative pulls it inward.
+     */
+    shadowSpread?: number | null;
+    border?: ('none' | 'subtle' | 'gold') | null;
+    padding?: ('compact' | 'normal' | 'spacious') | null;
+    width?: ('narrow' | 'standard' | 'full') | null;
+  };
   /**
    * Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear.
    */
@@ -1072,6 +1218,56 @@ export interface MissionPage {
     [k: string]: unknown;
   } | null;
   /**
+   * Optionally wrap the page content in an elevated background card with rounded corners and a customizable drop shadow.
+   */
+  contentSurface?: {
+    /**
+     * Adds a rounded background panel with a drop shadow behind the page contents.
+     */
+    enabled?: boolean | null;
+    /**
+     * Place the page title and gold accent bar inside the background card instead of above it.
+     */
+    includeHeading?: boolean | null;
+    /**
+     * Choose a brand-matched surface or pick a custom tint.
+     */
+    background?: ('white' | 'cream' | 'sand' | 'custom') | null;
+    /**
+     * Use a light background color so body text remains crisp and readable.
+     */
+    customColor?: string | null;
+    borderRadius?: ('none' | 'sm' | 'md' | 'lg') | null;
+    /**
+     * Pick a preset or choose "Custom" for full opacity, distance, angle, blur, and spread controls.
+     */
+    shadow?: ('none' | 'sm' | 'md' | 'lg' | 'custom') | null;
+    shadowColor?: string | null;
+    /**
+     * 0% is invisible, 100% is solid.
+     */
+    shadowOpacity?: number | null;
+    /**
+     * How far the shadow is offset from the card.
+     */
+    shadowDistance?: number | null;
+    /**
+     * Direction of shadow offset (90° = straight down, 135° = down-left, 45° = down-right).
+     */
+    shadowAngle?: number | null;
+    /**
+     * Softness of the shadow edges (0px = crisp, higher = softer).
+     */
+    shadowBlur?: number | null;
+    /**
+     * Positive expands the shadow outward; negative pulls it inward.
+     */
+    shadowSpread?: number | null;
+    border?: ('none' | 'subtle' | 'gold') | null;
+    padding?: ('compact' | 'normal' | 'spacious') | null;
+    width?: ('narrow' | 'standard' | 'full') | null;
+  };
+  /**
    * Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on the Mission page.
    */
   blocks?:
@@ -1284,6 +1480,52 @@ export interface Donate {
     phoneHref?: string | null;
   };
   /**
+   * Optionally wrap the additional content blocks below the donation cards in an elevated background card.
+   */
+  contentSurface?: {
+    /**
+     * Adds a rounded background panel with a drop shadow behind the page contents.
+     */
+    enabled?: boolean | null;
+    /**
+     * Choose a brand-matched surface or pick a custom tint.
+     */
+    background?: ('white' | 'cream' | 'sand' | 'custom') | null;
+    /**
+     * Use a light background color so body text remains crisp and readable.
+     */
+    customColor?: string | null;
+    borderRadius?: ('none' | 'sm' | 'md' | 'lg') | null;
+    /**
+     * Pick a preset or choose "Custom" for full opacity, distance, angle, blur, and spread controls.
+     */
+    shadow?: ('none' | 'sm' | 'md' | 'lg' | 'custom') | null;
+    shadowColor?: string | null;
+    /**
+     * 0% is invisible, 100% is solid.
+     */
+    shadowOpacity?: number | null;
+    /**
+     * How far the shadow is offset from the card.
+     */
+    shadowDistance?: number | null;
+    /**
+     * Direction of shadow offset (90° = straight down, 135° = down-left, 45° = down-right).
+     */
+    shadowAngle?: number | null;
+    /**
+     * Softness of the shadow edges (0px = crisp, higher = softer).
+     */
+    shadowBlur?: number | null;
+    /**
+     * Positive expands the shadow outward; negative pulls it inward.
+     */
+    shadowSpread?: number | null;
+    border?: ('none' | 'subtle' | 'gold') | null;
+    padding?: ('compact' | 'normal' | 'spacious') | null;
+    width?: ('narrow' | 'standard' | 'full') | null;
+  };
+  /**
    * Add headings, paragraphs, photos, videos, and divider graphics in the order you would like them to appear.
    */
   blocks?:
@@ -1452,6 +1694,56 @@ export interface CustomPage {
   title: string;
   titleAlignment?: ('left' | 'center' | 'right') | null;
   columns?: ('1' | '2' | '3') | null;
+  /**
+   * Optionally wrap the page content in an elevated background card with rounded corners and a customizable drop shadow.
+   */
+  contentSurface?: {
+    /**
+     * Adds a rounded background panel with a drop shadow behind the page contents.
+     */
+    enabled?: boolean | null;
+    /**
+     * Place the page title and gold accent bar inside the background card instead of above it.
+     */
+    includeHeading?: boolean | null;
+    /**
+     * Choose a brand-matched surface or pick a custom tint.
+     */
+    background?: ('white' | 'cream' | 'sand' | 'custom') | null;
+    /**
+     * Use a light background color so body text remains crisp and readable.
+     */
+    customColor?: string | null;
+    borderRadius?: ('none' | 'sm' | 'md' | 'lg') | null;
+    /**
+     * Pick a preset or choose "Custom" for full opacity, distance, angle, blur, and spread controls.
+     */
+    shadow?: ('none' | 'sm' | 'md' | 'lg' | 'custom') | null;
+    shadowColor?: string | null;
+    /**
+     * 0% is invisible, 100% is solid.
+     */
+    shadowOpacity?: number | null;
+    /**
+     * How far the shadow is offset from the card.
+     */
+    shadowDistance?: number | null;
+    /**
+     * Direction of shadow offset (90° = straight down, 135° = down-left, 45° = down-right).
+     */
+    shadowAngle?: number | null;
+    /**
+     * Softness of the shadow edges (0px = crisp, higher = softer).
+     */
+    shadowBlur?: number | null;
+    /**
+     * Positive expands the shadow outward; negative pulls it inward.
+     */
+    shadowSpread?: number | null;
+    border?: ('none' | 'subtle' | 'gold') | null;
+    padding?: ('compact' | 'normal' | 'spacious') | null;
+    width?: ('narrow' | 'standard' | 'full') | null;
+  };
   /**
    * Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on this page.
    */
@@ -1853,6 +2145,24 @@ export interface StoriesSelect<T extends boolean = true> {
   imagePositionX?: T;
   imageZoom?: T;
   imagePositionY?: T;
+  contentSurface?:
+    | T
+    | {
+        enabled?: T;
+        background?: T;
+        customColor?: T;
+        borderRadius?: T;
+        shadow?: T;
+        shadowColor?: T;
+        shadowOpacity?: T;
+        shadowDistance?: T;
+        shadowAngle?: T;
+        shadowBlur?: T;
+        shadowSpread?: T;
+        border?: T;
+        padding?: T;
+        width?: T;
+      };
   body?:
     | T
     | {
@@ -1944,6 +2254,25 @@ export interface FaqSelect<T extends boolean = true> {
  */
 export interface FeedingTheStreetsSelect<T extends boolean = true> {
   title?: T;
+  contentSurface?:
+    | T
+    | {
+        enabled?: T;
+        includeHeading?: T;
+        background?: T;
+        customColor?: T;
+        borderRadius?: T;
+        shadow?: T;
+        shadowColor?: T;
+        shadowOpacity?: T;
+        shadowDistance?: T;
+        shadowAngle?: T;
+        shadowBlur?: T;
+        shadowSpread?: T;
+        border?: T;
+        padding?: T;
+        width?: T;
+      };
   blocks?:
     | T
     | {
@@ -2035,6 +2364,25 @@ export interface MediaTagsSelect<T extends boolean = true> {
  */
 export interface IntroSelect<T extends boolean = true> {
   title?: T;
+  contentSurface?:
+    | T
+    | {
+        enabled?: T;
+        includeHeading?: T;
+        background?: T;
+        customColor?: T;
+        borderRadius?: T;
+        shadow?: T;
+        shadowColor?: T;
+        shadowOpacity?: T;
+        shadowDistance?: T;
+        shadowAngle?: T;
+        shadowBlur?: T;
+        shadowSpread?: T;
+        border?: T;
+        padding?: T;
+        width?: T;
+      };
   blocks?:
     | T
     | {
@@ -2116,6 +2464,25 @@ export interface MissionPageSelect<T extends boolean = true> {
   titleAlignment?: T;
   body?: T;
   bodyContent?: T;
+  contentSurface?:
+    | T
+    | {
+        enabled?: T;
+        includeHeading?: T;
+        background?: T;
+        customColor?: T;
+        borderRadius?: T;
+        shadow?: T;
+        shadowColor?: T;
+        shadowOpacity?: T;
+        shadowDistance?: T;
+        shadowAngle?: T;
+        shadowBlur?: T;
+        shadowSpread?: T;
+        border?: T;
+        padding?: T;
+        width?: T;
+      };
   blocks?:
     | T
     | {
@@ -2187,6 +2554,24 @@ export interface DonateSelect<T extends boolean = true> {
         phone?: T;
         phoneHref?: T;
       };
+  contentSurface?:
+    | T
+    | {
+        enabled?: T;
+        background?: T;
+        customColor?: T;
+        borderRadius?: T;
+        shadow?: T;
+        shadowColor?: T;
+        shadowOpacity?: T;
+        shadowDistance?: T;
+        shadowAngle?: T;
+        shadowBlur?: T;
+        shadowSpread?: T;
+        border?: T;
+        padding?: T;
+        width?: T;
+      };
   blocks?:
     | T
     | {
@@ -2253,6 +2638,25 @@ export interface CustomPagesSelect<T extends boolean = true> {
   title?: T;
   titleAlignment?: T;
   columns?: T;
+  contentSurface?:
+    | T
+    | {
+        enabled?: T;
+        includeHeading?: T;
+        background?: T;
+        customColor?: T;
+        borderRadius?: T;
+        shadow?: T;
+        shadowColor?: T;
+        shadowOpacity?: T;
+        shadowDistance?: T;
+        shadowAngle?: T;
+        shadowBlur?: T;
+        shadowSpread?: T;
+        border?: T;
+        padding?: T;
+        width?: T;
+      };
   blocks?:
     | T
     | {

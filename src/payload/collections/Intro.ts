@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { contentBlocksField } from "@/payload/fields/ContentBlocks";
+import { contentSurfaceField } from "@/payload/fields/ContentSurface";
 
 /**
  * The "What is Grace House" homepage section. Editors set one rendered title
@@ -55,6 +56,7 @@ export const Intro: CollectionConfig = {
         description: "The title displayed above this section's content.",
       },
     },
+    contentSurfaceField(),
     contentBlocksField({
       description:
         "Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear.",
