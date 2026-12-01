@@ -42,10 +42,19 @@ const OPTIONS: { value: Alignment; label: string; icon: React.ReactNode }[] = [
   },
 ];
 
-const TitleAlignmentField: SelectFieldClientComponent = ({ path }) => {
+const TitleAlignmentField: SelectFieldClientComponent = ({ path, field }) => {
   const { value, setValue } = useField<Alignment>({ path });
+  const customDefault = (
+    field?.admin?.custom as { defaultAlignment?: Alignment } | undefined
+  )?.defaultAlignment;
+  const fallback: Alignment =
+    customDefault === "center" || customDefault === "right"
+      ? customDefault
+      : "left";
   const current: Alignment =
-    value === "center" || value === "right" ? value : "left";
+    value === "left" || value === "center" || value === "right"
+      ? value
+      : fallback;
 
   return (
     <div

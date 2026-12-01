@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import CustomPageBlocks from "@/components/CustomPageBlocks";
+import ContentBlocks from "@/components/ContentBlocks";
 import type { CustomPageContent } from "@/content/customPages";
 
 function isCustomPage(value: unknown): value is CustomPageContent {
@@ -49,11 +49,27 @@ export default function CustomPagePreviewFrame() {
             <li aria-current="page">{page.title}</li>
           </ol>
         </nav>
-        <div className="bg-gold mb-4 h-[4px] w-28 rounded-full" />
-        <h1 className="font-heading text-ink text-5xl">{page.title}</h1>
-        <div className="max-w-[70ch]">
-          <CustomPageBlocks blocks={page.blocks} />
+        <div
+          className={
+            page.titleAlignment === "center"
+              ? "text-center"
+              : page.titleAlignment === "right"
+                ? "text-right"
+                : "text-left"
+          }
+        >
+          <div
+            className={`bg-gold mb-4 h-[4px] w-28 rounded-full ${
+              page.titleAlignment === "center"
+                ? "mx-auto"
+                : page.titleAlignment === "right"
+                  ? "ml-auto"
+                  : ""
+            }`}
+          />
+          <h1 className="font-heading text-ink text-5xl">{page.title}</h1>
         </div>
+        <ContentBlocks blocks={page.blocks} columns={page.columns} />
       </div>
     </main>
   );

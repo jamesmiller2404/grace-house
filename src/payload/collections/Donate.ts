@@ -1,8 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { BlockTypeButtonsField } from "@/payload/fields/BlockTypeButtons";
-import { DividerBlockFields } from "@/payload/fields/DividerImage";
-import { PhotoBlockFramingFields } from "@/payload/fields/ImagePosition";
-import { isValidVideoUrl } from "@/lib/videoEmbed";
+import { contentBlocksField } from "@/payload/fields/ContentBlocks";
 
 /**
  * Donate page copy — the Payload version of `donateDefaults` in
@@ -296,151 +293,14 @@ export const Donate: CollectionConfig = {
         },
       ],
     },
-    {
-      // Additional content at the bottom of the page: an ordered list of text
-      // blocks, each either a Heading or a Paragraph (the same text-block
-      // pattern as the Stories body), so headings and paragraphs can be added
-      // and stacked in any order. A block may carry one optional link after
-      // its text. The live page's "Underground Clothing Connection" copy is
-      // seeded as these blocks.
-      name: "blocks",
-      type: "array",
-      labels: {
-        singular: "Block",
-        plural: "Text Blocks",
-      },
-      admin: {
-        // Keep every block open so the paragraph/heading order is visible at
-        // a glance.
-        initCollapsed: false,
-        description:
-          "Add headers, paragraphs and photos in the order you would like them to appear. Newlines render as line breaks (e.g. \"Hours:\\nWednesdays: 11am to 4pm.\"). To turn words into a link, fill in the two Link fields on the block; leave both empty for plain text.",
-        // Friendly row labels ("1. Heading: Underground Clothing Connection")
-        // instead of Payload's default "Block 01" — see ./Donate/BlockRowLabel.tsx.
-        components: {
-          RowLabel: {
-            path: "./src/payload/collections/Donate/BlockRowLabel.tsx",
-          },
-        },
-      },
-      fields: [
-        {
-          // The same Heading/Paragraph dropdown the Stories body blocks use.
-          ...BlockTypeButtonsField({
-            name: "type",
-            options: [
-              { label: "Heading", value: "Heading" },
-              { label: "Paragraph", value: "Paragraph" },
-              { label: "Photo", value: "Photo" },
-              { label: "Video", value: "Video" },
-              { label: "Divider", value: "Divider" },
-            ],
-            defaultValue: "Paragraph",
-            required: true,
-          }),
-        },
-        ...DividerBlockFields(),
-        {
-          name: "text",
-          type: "textarea",
-          label: false,
-          admin: {
-            condition: (_data, siblingData) => (siblingData as { type?: string } | undefined)?.type === "Heading",
-            components: { Field: { path: "./src/payload/fields/BlockTextInput/Field.tsx" } },
-            placeholder: "Heading...",
-          },
-          validate: (value: unknown, { siblingData }: { siblingData?: unknown }) =>
-            (siblingData as { type?: string } | undefined)?.type !== "Heading" || (typeof value === "string" && value.trim().length > 0)
-              ? true
-              : "Enter text for this Heading block.",
-        },
-        {
-          name: "content",
-          type: "richText",
-          label: false,
-          admin: {
-            className: "gh-donate-paragraph-input",
-            condition: (_data, siblingData) => (siblingData as { type?: string } | undefined)?.type === "Paragraph",
-          },
-        },
-        {
-          name: "image",
-          type: "upload",
-          relationTo: "media",
-          label: false,
-          admin: {
-            components: {
-              Field: {
-                path: "./src/payload/fields/MediaPickerUploadField.tsx",
-              },
-            },
-            className: "gh-block-photo-input",
-            condition: (_data, siblingData) => (siblingData as { type?: string } | undefined)?.type === "Photo",
-            description: "Choose the photo shown inline on the Donate page.",
-          },
-          validate: (value: unknown, { siblingData }: { siblingData?: unknown }) =>
-            (siblingData as { type?: string } | undefined)?.type !== "Photo" || value
-              ? true
-              : "Choose a photo for this Photo block.",
-        },
-        ...PhotoBlockFramingFields(),
-        {
-          name: "videoUrl",
-          type: "text",
-          label: false,
-          admin: {
-            components: {
-              Field: {
-                path: "./src/payload/fields/YouTubeUrlField.tsx",
-              },
-            },
-            condition: (_data, siblingData) =>
-              (siblingData as { type?: string } | undefined)?.type === "Video",
-            placeholder: "https://www.youtube.com/watch?v=... or https://vimeo.com/...",
-            description: "Paste a YouTube or Vimeo video link shown inline on the Donate page.",
-          },
-          validate: (value: unknown, { siblingData }: { siblingData?: unknown }) =>
-            (siblingData as { type?: string } | undefined)?.type !== "Video" ||
-            (typeof value === "string" && isValidVideoUrl(value))
-              ? true
-              : "Enter a valid YouTube or Vimeo link for this Video block.",
-        },
-        {
-          name: "caption",
-          type: "text",
-          label: "Caption (optional)",
-          admin: {
-            condition: (_data, siblingData) => {
-              const type = (siblingData as { type?: string } | undefined)?.type;
-              return type === "Photo" || type === "Video";
-            },
-            placeholder: "Descriptive text shown below the photo or video...",
-            description: "Optional descriptive text displayed on the webpage below the photo or video.",
-          },
-        },
-        {
-          name: "linkLabel",
-          type: "text",
-          label: "Link Text (optional)",
-          admin: {
-            hidden: true,
-            placeholder: "e.g. (916) 470-0408 or Facebook",
-            description:
-              "The clickable words shown after the block's text. Example: for the text \"Call us at\" this would be \"(916) 470-0408\". Leave empty for a plain paragraph with no link.",
-          },
-        },
-        {
-          name: "linkHref",
-          type: "text",
-          label: "Link URL (optional)",
-          admin: {
-            hidden: true,
-            placeholder: "e.g. tel:+19169529797 or https://example.com",
-            description:
-              "Where the link goes. Use https://... for a website (opens in a new tab), tel:+1... for a phone number (opens the phone's dialer) or mailto:... for an email (opens the mail app). Only used when Link Text is filled in.",
-          },
-        },
-      ],
-    },
+    contentBlocksField({
+      pluralLabel: "Text Blocks",
+      description:
+        "Add headings, paragraphs, photos, videos, and divider graphics in the order you would like them to appear.",
+      richTextClassName: "gh-donate-paragraph-input",
+      includeLegacyLinks: true,
+      requireHeadingText: true,
+      requirePhotoImage: true,
+    }),
   ],
 };

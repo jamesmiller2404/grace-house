@@ -1,4 +1,5 @@
 import { site } from "./site";
+import type { ContentBlock } from "@/lib/contentBlocks";
 
 /**
  * Donate page (/support) content — the Payload version lives in the `donate`
@@ -58,34 +59,8 @@ export type DonatePage = {
   blocks: DonateBlock[];
 };
 
-/** One text block: a heading or a paragraph, with an optional link. */
-export type DonateBlock = {
-  /** Whether the block renders as a heading or a paragraph. */
-  type: "Heading" | "Paragraph" | "Photo" | "Video" | "Divider";
-  /**
-   * The block text. Newlines render as line breaks, so a labeled block
-   * (e.g. "Hours:\nWednesdays: 11am to 4pm.") can share one block.
-   */
-  text?: string;
-  /** Lexical paragraph content; preferred over legacy plain text. */
-  content?: unknown;
-  /** Uploaded photo URL for Photo or Divider blocks. */
-  image?: string;
-  /** Optional zoom & X/Y framing for Photo blocks. */
-  imagePositionX?: number;
-  imagePositionY?: number;
-  imageZoom?: number;
-  /** Alignment for Divider blocks ("left" | "center" | "right"). */
-  align?: "left" | "center" | "right";
-  /** YouTube video URL for Video blocks. */
-  videoUrl?: string;
-  /** Optional caption shown under a photo or video. */
-  caption?: string;
-  /** Optional link text shown after the block (punctuation may be included). */
-  linkLabel?: string;
-  /** Where the optional link points (opens in a new tab). */
-  linkHref?: string;
-};
+/** One content block on the Donate page — alias of canonical ContentBlock. */
+export type DonateBlock = ContentBlock;
 
 export const donateDefaults: DonatePage = {
   title: "Donate to Grace House",
@@ -116,43 +91,43 @@ export const donateDefaults: DonatePage = {
     phoneHref: site.phoneHref,
   },
   blocks: [
-    { type: "Heading", text: "Underground Clothing Connection" },
+    { type: "heading", text: "Underground Clothing Connection" },
     {
-      type: "Paragraph",
+      type: "paragraph",
       text: "Grace House thanks you for your donations. We would like to see clothing donations go to those families who need them the most. As a result we would suggest that donations go to the Underground Clothing Connection in Sunrise Mall. It is a clothing school for homeless students and students in the San Juan Unified School District. The kids and their families are able to go shop for free clothing where they might not otherwise get clothes for school. This service is free. We feel this is the best way to donate right now. Thank you.",
     },
     {
-      type: "Paragraph",
+      type: "paragraph",
       text: "A free clothing store located in Sunrise Mall, exclusively for students and their families of San Juan Unified School District (by school referral only).",
     },
     {
-      type: "Paragraph",
+      type: "paragraph",
       text: "Hours:\nWednesdays: 11am to 4pm. Saturdays: 11am to 3pm.",
     },
     {
-      type: "Paragraph",
+      type: "paragraph",
       text: "Location:\n5932 Sunrise Mall, Citrus Heights, CA 95610 (Next to the theater inside Sunrise Mall)",
     },
     {
-      type: "Paragraph",
+      type: "paragraph",
       text: "Contact:",
       linkLabel: "916-952-9797",
       linkHref: "tel:+19169529797",
     },
     {
-      type: "Paragraph",
+      type: "paragraph",
       text: "Email:",
       linkLabel: "TheUnderground411@gmail.com",
       linkHref: "mailto:TheUnderground411@gmail.com",
     },
     {
-      type: "Paragraph",
+      type: "paragraph",
       text: "For Donations and Volunteer inquires please call or email.\nFollow them on",
       linkLabel: "Facebook.",
       linkHref: "https://www.facebook.com/TheUnderground411",
     },
     {
-      type: "Paragraph",
+      type: "paragraph",
       text: "For more information please visit their website:",
       linkLabel: "https://citrusheightshart.org/programs/underground-clothing-connection",
       linkHref: "https://citrusheightshart.org/programs/underground-clothing-connection",

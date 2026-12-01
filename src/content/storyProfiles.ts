@@ -1,4 +1,5 @@
 import type { Memory } from "@/components/MemoriesGallery";
+import type { ContentBlock } from "@/lib/contentBlocks";
 
 /**
  * Full content for each graduate's profile page (the mockups in
@@ -25,21 +26,8 @@ export type StoryProfile = {
   imageZoom?: number;
   /** Pull quote shown in the hero. */
   heroQuote: string;
-  /** Story body: a sequence of plain paragraphs and subheadings. */
-  body: Array<
-    | { type: "p"; text: string; content?: unknown }
-    | { type: "h2"; text: string }
-    | {
-        type: "photo";
-        image: string;
-        caption?: string;
-        imagePositionX?: number;
-        imagePositionY?: number;
-        imageZoom?: number;
-      }
-    | { type: "video"; videoUrl: string; caption?: string }
-    | { type: "divider"; image: string; alt?: string; align?: "left" | "center" | "right" }
-  >;
+  /** Story body: standardized content blocks stacked in display order. */
+  body: ContentBlock[];
   /** Copy for the full-width dark pull-quote band. */
   quoteBand: { quote: string; attribution: string };
   /** "Where she is today" closing section. */
@@ -64,20 +52,20 @@ export const storyProfiles: StoryProfile[] = [
     heroQuote: "Grace House gave me my life back.",
     body: [
       {
-        type: "p",
+        type: "paragraph",
         text: "When Maria arrived at Grace House, she had been sober for three days and had nowhere left to go. What she found was a room of her own, a bed she didn't have to fight for, and housemates who understood what the first week feels like.",
       },
       {
-        type: "p",
+        type: "paragraph",
         text: "The structure helped. Morning meetings, weekly check-ins with her case manager, and the simple rhythm of shared meals and chores gave her days a shape they hadn't had in years. She started working the steps with a sponsor from the house's Thursday meeting.",
       },
-      { type: "h2", text: "Finding her footing" },
+      { type: "heading", text: "Finding her footing" },
       {
-        type: "p",
+        type: "paragraph",
         text: "By her second month, Maria was volunteering in the kitchen and reconnecting with her daughter over Sunday phone calls. \"The house didn't just keep me sober,\" she says. \"It taught me how to live again.\"",
       },
       {
-        type: "p",
+        type: "paragraph",
         text: "She graduated from the program in the spring, moved into her own apartment nearby, and still comes back to cook dinner for the house on the first Friday of every month.",
       },
     ],
@@ -135,16 +123,16 @@ export const storyProfiles: StoryProfile[] = [
     heroQuote: "I've made life-long friends at Grace House.",
     body: [
       {
-        type: "p",
+        type: "paragraph",
         text: "John came to Grace House after his third treatment center. He says he arrived angry, certain nothing would work this time either. What he didn't expect was the quiet welcome — no lectures, just a hot meal and a bed.",
       },
       {
-        type: "p",
+        type: "paragraph",
         text: "The other men in the house became the difference. Older graduates took him to meetings, sat with him through the hard evenings, and showed him what long-term sobriety actually looks like day to day.",
       },
-      { type: "h2", text: "Brothers in the house" },
+      { type: "heading", text: "Brothers in the house" },
       {
-        type: "p",
+        type: "paragraph",
         text: "John started leading the Tuesday night discussion in his fifth month. \"I came here with nothing and nobody,\" he says. \"Now I've got brothers who call me when they're struggling — and I pick up.\"",
       },
     ],
@@ -187,16 +175,16 @@ export const storyProfiles: StoryProfile[] = [
     heroQuote: "Grace House taught me who I am.",
     body: [
       {
-        type: "p",
+        type: "paragraph",
         text: "Brandon was twenty-three when he walked through the door, the youngest man in the house at the time. He says the first honest conversation of his adult life happened at that kitchen table, two days in.",
       },
       {
-        type: "p",
+        type: "paragraph",
         text: "Learning to be a giver came hardest. The house's third pillar — being a giver, not a taker — felt foreign to him at first. Then he started tutoring housemates working on their GEDs and something shifted.",
       },
-      { type: "h2", text: "Learning to give back" },
+      { type: "heading", text: "Learning to give back" },
       {
-        type: "p",
+        type: "paragraph",
         text: "By graduation, Brandon was running the house's Tuesday study nights. \"Helping somebody else was the thing that kept me sober,\" he says. \"I finally like who I am.\"",
       },
     ],
@@ -239,16 +227,16 @@ export const storyProfiles: StoryProfile[] = [
     heroQuote: "Every graduate who walks out that door is family now.",
     body: [
       {
-        type: "p",
+        type: "paragraph",
         text: "Denise has been the house manager at Grace House since March of 2019. She keeps the schedules, stocks the pantry, checks the rooms, and — most evenings — sits at the kitchen table with whoever needs to talk.",
       },
       {
-        type: "p",
+        type: "paragraph",
         text: "\"People think running a house like this is about rules,\" she says. \"It's not. It's about making the house feel like a home, because for most of the men and women who arrive here, nothing has felt like a home in years.\"",
       },
-      { type: "h2", text: "The steady one" },
+      { type: "heading", text: "The steady one" },
       {
-        type: "p",
+        type: "paragraph",
         text: "Graduates returning to visit head straight for Denise. She remembers every name, every graduation date, and which housemates kept in touch. When a new resident has a hard first week, it's usually Denise who notices first.",
       },
     ],
@@ -292,16 +280,16 @@ export const storyProfiles: StoryProfile[] = [
     heroQuote: "I run the house the way someone once ran it for me.",
     body: [
       {
-        type: "p",
+        type: "paragraph",
         text: "Marcus joined the Grace House staff in August of 2021 as program coordinator, the person who pairs new residents with mentors, schedules meetings, and keeps the first ninety days on track.",
       },
       {
-        type: "p",
+        type: "paragraph",
         text: "He knows the program from the inside — years earlier he sat at the same kitchen table as a resident. \"Somebody ran the schedule for me when I couldn't run it myself,\" he says. \"This is me paying that forward with interest.\"",
       },
-      { type: "h2", text: "Showing what long-term looks like" },
+      { type: "heading", text: "Showing what long-term looks like" },
       {
-        type: "p",
+        type: "paragraph",
         text: "Residents say Marcus's strength is that he never promises it will be easy — only that they won't do it alone. He shows up to every anniversary chip night, and his list of graduates who call him on their milestone dates keeps growing.",
       },
     ],
@@ -346,16 +334,16 @@ export const storyProfiles: StoryProfile[] = [
     heroQuote: "I came to serve dinner. I stayed for the people.",
     body: [
       {
-        type: "p",
+        type: "paragraph",
         text: "Elena started volunteering at Grace House in January of 2023, signing up to help serve Tuesday dinners through her church. She figured she'd give it a month. Three years later she's still there every week.",
       },
       {
-        type: "p",
+        type: "paragraph",
         text: "\"The first dinner I worked, I was nervous,\" she admits. \"By the second one, I knew everyone's name. By the third, I was getting recipe requests.\" Her Thursday cooking nights have become a fixture of the house.",
       },
-      { type: "h2", text: "More than a meal" },
+      { type: "heading", text: "More than a meal" },
       {
-        type: "p",
+        type: "paragraph",
         text: "Residents say Elena's dinners do more than fill plates — they give the house one guaranteed evening a week where everyone sits down together. She keeps a notebook of favorite meals and makes sure every birthday gets a cake.",
       },
     ],

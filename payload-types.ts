@@ -340,13 +340,16 @@ export interface Event {
   imageZoom?: number | null;
   imagePositionY?: number | null;
   /**
-   * Add headers, paragraphs and photos in the order you would like them to appear.
+   * Add headings, paragraphs, photos, videos, and divider graphics in the order you would like them to appear.
    */
   blocks?:
     | {
         type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'Divider';
         dividerImagePath?: string | null;
         dividerAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * The heading text.
+         */
         text?: string | null;
         content?: {
           root: {
@@ -364,20 +367,45 @@ export interface Event {
           [k: string]: unknown;
         } | null;
         /**
-         * Choose the photo shown inline on the event page.
+         * Style the first letter of the first word in this paragraph as a drop cap.
+         */
+        dropCap?: boolean | null;
+        /**
+         * Choose the photo shown by this block.
          */
         image?: (number | null) | Media;
         imagePositionX?: number | null;
         imageZoom?: number | null;
         imagePositionY?: number | null;
         /**
-         * Paste a YouTube or Vimeo video link to embed on the event page.
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
+        /**
+         * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
-        /**
-         * Optional descriptive text displayed on the webpage below the photo or video.
-         */
         caption?: string | null;
+        /**
+         * Horizontal placement of this block on the page.
+         */
+        blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Alignment of sentences inside the paragraph.
+         */
+        textAlign?: ('left' | 'justify' | 'right') | null;
+        /**
+         * Width of the text column.
+         */
+        textWidth?: ('narrow' | 'standard' | 'wide') | null;
+        /**
+         * Visual size of this heading.
+         */
+        headingSize?: ('large' | 'medium' | 'small') | null;
+        /**
+         * Display width of the photo or video.
+         */
+        mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
         id?: string | null;
       }[]
     | null;
@@ -420,13 +448,16 @@ export interface Story {
   imageZoom?: number | null;
   imagePositionY?: number | null;
   /**
-   * Add headers, paragraphs and photos in the order you would like them to appear. The first paragraph gets the drop cap on the first letter.
+   * Add headings, paragraphs, photos, videos, and divider graphics in the order you would like them to appear.
    */
   body?:
     | {
         type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'Divider';
         dividerImagePath?: string | null;
         dividerAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * The heading text.
+         */
         text?: string | null;
         content?: {
           root: {
@@ -444,20 +475,45 @@ export interface Story {
           [k: string]: unknown;
         } | null;
         /**
-         * Choose the photo shown inline in the story.
+         * Style the first letter of the first word in this paragraph as a drop cap.
+         */
+        dropCap?: boolean | null;
+        /**
+         * Choose the photo shown by this block.
          */
         image?: (number | null) | Media;
         imagePositionX?: number | null;
         imageZoom?: number | null;
         imagePositionY?: number | null;
         /**
-         * Paste a YouTube or Vimeo video link to embed in the story.
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
+        /**
+         * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
-        /**
-         * Optional descriptive text displayed on the webpage below the photo or video.
-         */
         caption?: string | null;
+        /**
+         * Horizontal placement of this block on the page.
+         */
+        blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Alignment of sentences inside the paragraph.
+         */
+        textAlign?: ('left' | 'justify' | 'right') | null;
+        /**
+         * Width of the text column.
+         */
+        textWidth?: ('narrow' | 'standard' | 'wide') | null;
+        /**
+         * Visual size of this heading.
+         */
+        headingSize?: ('large' | 'medium' | 'small') | null;
+        /**
+         * Display width of the photo or video.
+         */
+        mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
         id?: string | null;
       }[]
     | null;
@@ -564,7 +620,7 @@ export interface FeedingTheStreet {
    */
   title: string;
   /**
-   * Add headings, formatted paragraphs and photos in the order they should appear on the page. Use the paragraph editor toolbar to format text and add links.
+   * Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on the page.
    */
   blocks?:
     | {
@@ -591,28 +647,47 @@ export interface FeedingTheStreet {
           [k: string]: unknown;
         } | null;
         /**
-         * The clickable words shown after the block's text. Example: for the text "Call us at" this would be "(916) 470-0408". Leave empty for a plain paragraph with no link.
+         * Style the first letter of the first word in this paragraph as a drop cap.
          */
+        dropCap?: boolean | null;
         linkLabel?: string | null;
-        /**
-         * Where the link goes. Use https://... for a website (opens in a new tab), tel:+1... for a phone number (opens the phone's dialer) or mailto:... for an email (opens the mail app). Only used when Link Text is filled in.
-         */
         linkHref?: string | null;
         /**
-         * The photo shown by this block.
+         * Choose the photo shown by this block.
          */
         image?: (number | null) | Media;
         imagePositionX?: number | null;
         imageZoom?: number | null;
         imagePositionY?: number | null;
         /**
-         * Paste a YouTube or Vimeo video link shown by this block.
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
+        /**
+         * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
-        /**
-         * Optional descriptive text displayed on the webpage below the photo or video.
-         */
         caption?: string | null;
+        /**
+         * Horizontal placement of this block on the page.
+         */
+        blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Alignment of sentences inside the paragraph.
+         */
+        textAlign?: ('left' | 'justify' | 'right') | null;
+        /**
+         * Width of the text column.
+         */
+        textWidth?: ('narrow' | 'standard' | 'wide') | null;
+        /**
+         * Visual size of this heading.
+         */
+        headingSize?: ('large' | 'medium' | 'small') | null;
+        /**
+         * Display width of the photo or video.
+         */
+        mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
         id?: string | null;
       }[]
     | null;
@@ -672,7 +747,7 @@ export interface Intro {
    */
   title: string;
   /**
-   * Add headings, paragraphs and photos in the order they should appear. A Photo block shows an image from the Media collection.
+   * Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear.
    */
   blocks?:
     | {
@@ -680,12 +755,9 @@ export interface Intro {
         dividerImagePath?: string | null;
         dividerAlign?: ('left' | 'center' | 'right') | null;
         /**
-         * The header or paragraph text.
+         * The heading text.
          */
         text?: string | null;
-        /**
-         * Write the paragraph and use the link tool to add clickable links.
-         */
         content?: {
           root: {
             type: string;
@@ -702,20 +774,45 @@ export interface Intro {
           [k: string]: unknown;
         } | null;
         /**
-         * The photo shown by this block.
+         * Style the first letter of the first word in this paragraph as a drop cap.
+         */
+        dropCap?: boolean | null;
+        /**
+         * Choose the photo shown by this block.
          */
         image?: (number | null) | Media;
         imagePositionX?: number | null;
         imageZoom?: number | null;
         imagePositionY?: number | null;
         /**
-         * Paste a YouTube or Vimeo video link shown by this block.
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
+        /**
+         * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
-        /**
-         * Optional descriptive text displayed on the webpage below the photo or video.
-         */
         caption?: string | null;
+        /**
+         * Horizontal placement of this block on the page.
+         */
+        blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Alignment of sentences inside the paragraph.
+         */
+        textAlign?: ('left' | 'justify' | 'right') | null;
+        /**
+         * Width of the text column.
+         */
+        textWidth?: ('narrow' | 'standard' | 'wide') | null;
+        /**
+         * Visual size of this heading.
+         */
+        headingSize?: ('large' | 'medium' | 'small') | null;
+        /**
+         * Display width of the photo or video.
+         */
+        mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
         id?: string | null;
       }[]
     | null;
@@ -865,6 +962,7 @@ export interface MissionPage {
    * The page heading (e.g. "Mission") and breadcrumb label.
    */
   title: string;
+  titleAlignment?: ('left' | 'center' | 'right') | null;
   body?: string | null;
   bodyContent?: {
     root: {
@@ -909,17 +1007,45 @@ export interface MissionPage {
           [k: string]: unknown;
         } | null;
         /**
-         * The photo shown by this block.
+         * Style the first letter of the first word in this paragraph as a drop cap.
+         */
+        dropCap?: boolean | null;
+        /**
+         * Choose the photo shown by this block.
          */
         image?: (number | null) | Media;
         imagePositionX?: number | null;
         imageZoom?: number | null;
         imagePositionY?: number | null;
         /**
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
+        /**
          * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
         caption?: string | null;
+        /**
+         * Horizontal placement of this block on the page.
+         */
+        blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Alignment of sentences inside the paragraph.
+         */
+        textAlign?: ('left' | 'justify' | 'right') | null;
+        /**
+         * Width of the text column.
+         */
+        textWidth?: ('narrow' | 'standard' | 'wide') | null;
+        /**
+         * Visual size of this heading.
+         */
+        headingSize?: ('large' | 'medium' | 'small') | null;
+        /**
+         * Display width of the photo or video.
+         */
+        mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
         id?: string | null;
       }[]
     | null;
@@ -1043,13 +1169,16 @@ export interface Donate {
     phoneHref?: string | null;
   };
   /**
-   * Add headers, paragraphs and photos in the order you would like them to appear. Newlines render as line breaks (e.g. "Hours:\nWednesdays: 11am to 4pm."). To turn words into a link, fill in the two Link fields on the block; leave both empty for plain text.
+   * Add headings, paragraphs, photos, videos, and divider graphics in the order you would like them to appear.
    */
   blocks?:
     | {
         type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'Divider';
         dividerImagePath?: string | null;
         dividerAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * The heading text.
+         */
         text?: string | null;
         content?: {
           root: {
@@ -1067,28 +1196,47 @@ export interface Donate {
           [k: string]: unknown;
         } | null;
         /**
-         * Choose the photo shown inline on the Donate page.
+         * Style the first letter of the first word in this paragraph as a drop cap.
+         */
+        dropCap?: boolean | null;
+        linkLabel?: string | null;
+        linkHref?: string | null;
+        /**
+         * Choose the photo shown by this block.
          */
         image?: (number | null) | Media;
         imagePositionX?: number | null;
         imageZoom?: number | null;
         imagePositionY?: number | null;
         /**
-         * Paste a YouTube or Vimeo video link shown inline on the Donate page.
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
+        /**
+         * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
-        /**
-         * Optional descriptive text displayed on the webpage below the photo or video.
-         */
         caption?: string | null;
         /**
-         * The clickable words shown after the block's text. Example: for the text "Call us at" this would be "(916) 470-0408". Leave empty for a plain paragraph with no link.
+         * Horizontal placement of this block on the page.
          */
-        linkLabel?: string | null;
+        blockAlign?: ('left' | 'center' | 'right') | null;
         /**
-         * Where the link goes. Use https://... for a website (opens in a new tab), tel:+1... for a phone number (opens the phone's dialer) or mailto:... for an email (opens the mail app). Only used when Link Text is filled in.
+         * Alignment of sentences inside the paragraph.
          */
-        linkHref?: string | null;
+        textAlign?: ('left' | 'justify' | 'right') | null;
+        /**
+         * Width of the text column.
+         */
+        textWidth?: ('narrow' | 'standard' | 'wide') | null;
+        /**
+         * Visual size of this heading.
+         */
+        headingSize?: ('large' | 'medium' | 'small') | null;
+        /**
+         * Display width of the photo or video.
+         */
+        mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
         id?: string | null;
       }[]
     | null;
@@ -1167,7 +1315,7 @@ export interface CustomPage {
   titleAlignment?: ('left' | 'center' | 'right') | null;
   columns?: ('1' | '2' | '3') | null;
   /**
-   * Add headings, paragraphs and photos in the order they should appear. In a paragraph or heading, newlines render as line breaks. A "Photo" block shows an image from the Media collection.
+   * Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on this page.
    */
   blocks?:
     | {
@@ -1194,20 +1342,45 @@ export interface CustomPage {
           [k: string]: unknown;
         } | null;
         /**
-         * The photo shown by this block.
+         * Style the first letter of the first word in this paragraph as a drop cap.
+         */
+        dropCap?: boolean | null;
+        /**
+         * Choose the photo shown by this block.
          */
         image?: (number | null) | Media;
         imagePositionX?: number | null;
         imageZoom?: number | null;
         imagePositionY?: number | null;
         /**
-         * Paste a YouTube or Vimeo video link shown by this block.
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
+        /**
+         * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
-        /**
-         * Optional descriptive text displayed on the webpage below the photo or video.
-         */
         caption?: string | null;
+        /**
+         * Horizontal placement of this block on the page.
+         */
+        blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Alignment of sentences inside the paragraph.
+         */
+        textAlign?: ('left' | 'justify' | 'right') | null;
+        /**
+         * Width of the text column.
+         */
+        textWidth?: ('narrow' | 'standard' | 'wide') | null;
+        /**
+         * Visual size of this heading.
+         */
+        headingSize?: ('large' | 'medium' | 'small') | null;
+        /**
+         * Display width of the photo or video.
+         */
+        mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
         id?: string | null;
       }[]
     | null;
@@ -1471,12 +1644,19 @@ export interface EventsSelect<T extends boolean = true> {
         dividerAlign?: T;
         text?: T;
         content?: T;
+        dropCap?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
+        showBorder?: T;
         videoUrl?: T;
         caption?: T;
+        blockAlign?: T;
+        textAlign?: T;
+        textWidth?: T;
+        headingSize?: T;
+        mediaSize?: T;
         id?: T;
       };
   contact?:
@@ -1512,12 +1692,19 @@ export interface StoriesSelect<T extends boolean = true> {
         dividerAlign?: T;
         text?: T;
         content?: T;
+        dropCap?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
+        showBorder?: T;
         videoUrl?: T;
         caption?: T;
+        blockAlign?: T;
+        textAlign?: T;
+        textWidth?: T;
+        headingSize?: T;
+        mediaSize?: T;
         id?: T;
       };
   showPullQuote?: T;
@@ -1588,14 +1775,21 @@ export interface FeedingTheStreetsSelect<T extends boolean = true> {
         dividerAlign?: T;
         text?: T;
         content?: T;
+        dropCap?: T;
         linkLabel?: T;
         linkHref?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
+        showBorder?: T;
         videoUrl?: T;
         caption?: T;
+        blockAlign?: T;
+        textAlign?: T;
+        textWidth?: T;
+        headingSize?: T;
+        mediaSize?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -1664,12 +1858,19 @@ export interface IntroSelect<T extends boolean = true> {
         dividerAlign?: T;
         text?: T;
         content?: T;
+        dropCap?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
+        showBorder?: T;
         videoUrl?: T;
         caption?: T;
+        blockAlign?: T;
+        textAlign?: T;
+        textWidth?: T;
+        headingSize?: T;
+        mediaSize?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -1719,6 +1920,7 @@ export interface GetHelpNowSelect<T extends boolean = true> {
  */
 export interface MissionPageSelect<T extends boolean = true> {
   title?: T;
+  titleAlignment?: T;
   body?: T;
   bodyContent?: T;
   blocks?:
@@ -1729,12 +1931,19 @@ export interface MissionPageSelect<T extends boolean = true> {
         dividerAlign?: T;
         text?: T;
         content?: T;
+        dropCap?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
+        showBorder?: T;
         videoUrl?: T;
         caption?: T;
+        blockAlign?: T;
+        textAlign?: T;
+        textWidth?: T;
+        headingSize?: T;
+        mediaSize?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -1785,14 +1994,21 @@ export interface DonateSelect<T extends boolean = true> {
         dividerAlign?: T;
         text?: T;
         content?: T;
+        dropCap?: T;
+        linkLabel?: T;
+        linkHref?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
+        showBorder?: T;
         videoUrl?: T;
         caption?: T;
-        linkLabel?: T;
-        linkHref?: T;
+        blockAlign?: T;
+        textAlign?: T;
+        textWidth?: T;
+        headingSize?: T;
+        mediaSize?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -1836,12 +2052,19 @@ export interface CustomPagesSelect<T extends boolean = true> {
         dividerAlign?: T;
         text?: T;
         content?: T;
+        dropCap?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
+        showBorder?: T;
         videoUrl?: T;
         caption?: T;
+        blockAlign?: T;
+        textAlign?: T;
+        textWidth?: T;
+        headingSize?: T;
+        mediaSize?: T;
         id?: T;
       };
   updatedAt?: T;

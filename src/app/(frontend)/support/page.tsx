@@ -1,11 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getDonate } from "@/payload/queries";
-import { splitBlockParagraphs } from "@/lib/splitBlockParagraphs";
 import { RichText } from "@payloadcms/richtext-lexical/react";
-import YouTubeEmbed from "@/components/YouTubeEmbed";
-import DividerImage from "@/components/DividerImage";
+import ContentBlocks from "@/components/ContentBlocks";
 
 export const metadata: Metadata = {
   title: "Donate — Grace House",
@@ -119,104 +116,8 @@ export default async function SupportPage() {
         </div>
         <hr className="border-anchor/20 my-12" />
 
-        {/* Additional text blocks (e.g. Underground Clothing Connection) */}
-        <div className="max-w-[70ch]">
-          {d.blocks.map((block, i) => {
-            if (block.type === "Divider" && block.image) {
-              return (
-                <DividerImage
-                  key={i}
-                  image={block.image}
-                  align={block.align}
-                />
-              );
-            }
-            if (block.type === "Video" && block.videoUrl) {
-              return (
-                <YouTubeEmbed
-                  key={i}
-                  videoUrl={block.videoUrl}
-                  caption={block.caption}
-                />
-              );
-            }
-            if (block.type === "Photo") {
-              if (!block.image) return null;
-              return (
-                <figure key={i} className="my-8">
-                  <div className="inline-block max-w-full overflow-hidden rounded-lg">
-                    <Image
-                      src={block.image}
-                      alt={block.caption || ""}
-                      width={1200}
-                      height={800}
-                      className="block h-auto max-h-[80vh] w-auto max-w-full"
-                      style={
-                        block.imageZoom && block.imageZoom > 100
-                          ? {
-                              transform: `scale(${block.imageZoom / 100})`,
-                              transformOrigin: `${block.imagePositionX ?? 50}% ${block.imagePositionY ?? 50}%`,
-                            }
-                          : undefined
-                      }
-                    />
-                  </div>
-                  {block.caption && (
-                    <figcaption className="text-ink/70 mt-2 text-sm italic">
-                      {block.caption}
-                    </figcaption>
-                  )}
-                </figure>
-              );
-            }
-            if (block.type === "Paragraph" && block.content) {
-              return (
-                <div
-                  key={i}
-                  className="mt-6 leading-relaxed [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4 [&_p]:mt-3"
-                >
-                  <RichText data={block.content as never} />
-                </div>
-              );
-            }
-            return block.type === "Heading" ? (
-              <h2
-                key={i}
-                className="font-heading text-ink mt-10 text-3xl sm:text-4xl"
-              >
-                {block.text}
-              </h2>
-            ) : (
-              splitBlockParagraphs(block.text ?? "").map((paragraph, paragraphIndex, paragraphs) => (
-                <p
-                  key={`${i}-${paragraphIndex}`}
-                  className={`whitespace-pre-line leading-relaxed ${
-                    i === 0 && paragraphIndex === 0 ? "mt-4" : "mt-6"
-                  }`}
-                >
-                  {paragraph}
-                  {paragraphIndex === paragraphs.length - 1 && block.linkLabel && block.linkHref && (
-                    <>
-                      {" "}
-                      <a
-                        href={block.linkHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={
-                          block.linkLabel.length > 30
-                            ? "break-all underline underline-offset-4 hover:underline"
-                            : "underline underline-offset-4 hover:underline"
-                        }
-                      >
-                        {block.linkLabel}
-                      </a>
-                    </>
-                  )}
-                </p>
-              ))
-            );
-          })}
-        </div>
+        {/* Additional content blocks (e.g. Underground Clothing Connection) */}
+        <ContentBlocks blocks={d.blocks} />
       </div>
     </main>
   );

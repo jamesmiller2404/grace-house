@@ -3,6 +3,7 @@
 import { useForm, useFormFields } from "@payloadcms/ui";
 import type { StoryProfile } from "@/content/storyProfiles";
 import { pillars } from "@/content/pillars";
+import { mapPayloadBlocks } from "@/lib/contentBlocks";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 type UnknownRecord = Record<string, unknown>;
@@ -70,59 +71,20 @@ function buildPreviewProfile(
   const role = asText(data.role, "Graduate");
   const tag = role === "Other" ? asText(data.roleLabel, "Other") : role;
 
-  type StoryBodyBlock =
-  | {
-      type: "photo";
-      image: string;
-      caption?: string;
-      imagePositionX?: number;
-      imagePositionY?: number;
-      imageZoom?: number;
-    }
-  | { type: "video"; videoUrl: string; caption?: string }
-  | { type: "h2"; text: string }
-  | { type: "p"; text: string };
-
- const body: StoryBodyBlock[] = asArray(data.body).flatMap(
-    (item): StoryBodyBlock[] => {
-      const block = asRecord(item);
-      const type = block.type;
-
-      if (type === "Video") {
-        const videoUrl = asText(block.videoUrl);
-        if (!videoUrl) return [];
-        return [{
-          type: "video",
-          videoUrl,
-          caption: asText(block.caption) || undefined,
-        }];
-      }
-
-      if (type === "Photo") {
-        const imageValue = block.image;
-        if (!imageValue) return [];
-
-        return [{
-          type: "photo",
-          image: resolveMedia(imageValue, resolvedMedia, "/images/noPhotoAvailable_horizontall.png"),
-          caption: asText(block.caption) || undefined,
-          imagePositionX: typeof block.imagePositionX === "number" ? block.imagePositionX : 50,
-          imagePositionY: typeof block.imagePositionY === "number" ? block.imagePositionY : 50,
-          imageZoom: typeof block.imageZoom === "number" ? block.imageZoom : 100,
-        }];
-      }
-
-      if (type === "Heading") {
-        return [{ type: "h2", text: asText(block.text) }];
-      }
-
-      if (type === "Paragraph") {
-        return [{ type: "p", text: asText(block.text) }];
-      }
-
-      return [];
-    }
-  );
+  const body = mapPayloadBlocks(asArray(data.body), {
+    defaultBlockAlign: "center",
+    resolveImage: (imageValue) => {
+      if (!imageValue) return { url: "", alt: "" };
+      return {
+        url: resolveMedia(
+          imageValue,
+          resolvedMedia,
+          "/images/noPhotoAvailable_horizontall.png",
+        ),
+        alt: asText(asRecord(imageValue).alt),
+      };
+    },
+  });
 
   const bannerQuote = asRecord(data.bannerQuote);
   const closing = asRecord(data.closing);

@@ -46,8 +46,14 @@ h6 {
   font-style: italic !important;
 }
 
-/* Drop cap for the opening paragraph of a story (story-page-section1.png). */
-.drop-cap::first-letter {
+/* Drop cap for the opening paragraph of a story (story-page-section1.png)
+   and paragraph blocks with drop-cap enabled. */
+.drop-cap-block {
+  display: flow-root;
+}
+.drop-cap::first-letter,
+.drop-cap-block > .payload-richtext > p:first-of-type::first-letter,
+.drop-cap-block > p:first-of-type::first-letter {
   font-family: var(--font-heading);
   float: left;
   font-size: 3.4em;

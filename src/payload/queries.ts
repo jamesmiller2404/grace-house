@@ -6,6 +6,7 @@ import type { Event as PayloadEvent } from "../../payload-types";
 import type { EventDetail, EventItem } from "@/content/events";
 import type { MissionPage as PayloadMissionPage } from "../../payload-types";
 import { missionPage as defaultMissionPage } from "@/content/mission";
+import { mapPayloadBlocks, type ContentBlock } from "@/lib/contentBlocks";
 import {
   donateDefaults,
   type DonatePage,
@@ -31,7 +32,6 @@ import {
 import type { CustomPage as PayloadCustomPage } from "../../payload-types";
 import {
   customPageSlug,
-  type CustomPageBlock,
   type CustomPageContent,
   type CustomNavLink,
 } from "@/content/customPages";
@@ -117,42 +117,6 @@ function toEventItem(doc: PayloadEvent): EventItem {
   };
 }
 
-/** Extract image path and alignment from a Divider block. */
-function dividerFromBlock(block: unknown): {
-  image: string;
-  alt: string;
-  align: "left" | "center" | "right";
-} {
-  const b = (block ?? {}) as {
-    dividerImagePath?: string | null;
-    dividerAlign?: string | null;
-  };
-  const align: "left" | "center" | "right" =
-    b.dividerAlign === "left" || b.dividerAlign === "right"
-      ? b.dividerAlign
-      : "center";
-  const image = typeof b.dividerImagePath === "string" ? b.dividerImagePath.trim() : "";
-  return { image, alt: "", align };
-}
-
-/** Extract optional zoom & X/Y framing fields from an inline Photo block. */
-function photoFramingFromBlock(block: unknown): {
-  imagePositionX: number;
-  imagePositionY: number;
-  imageZoom: number;
-} {
-  const b = (block ?? {}) as {
-    imagePositionX?: number | null;
-    imagePositionY?: number | null;
-    imageZoom?: number | null;
-  };
-  return {
-    imagePositionX: typeof b.imagePositionX === "number" ? b.imagePositionX : 50,
-    imagePositionY: typeof b.imagePositionY === "number" ? b.imagePositionY : 50,
-    imageZoom: typeof b.imageZoom === "number" ? b.imageZoom : 100,
-  };
-}
-
 /**
  * Map one database event to the full single-event page content. The contact
  * phone/email come in already resolved (getEventBySlug resolves the event's
@@ -186,37 +150,7 @@ function toEventDetail(
     imagePositionY: doc.imagePositionY ?? 50,
     imageZoom:
       (doc as PayloadEvent & { imageZoom?: number | null }).imageZoom ?? 100,
-    blocks: (doc.blocks ?? []).map((block) =>
-      (block as { type?: string }).type === "Divider"
-        ? {
-            type: "Divider" as const,
-            ...dividerFromBlock(block),
-          }
-        : block.type === "Video"
-        ? {
-            type: "Video" as const,
-            videoUrl: block.videoUrl ?? "",
-            caption: block.caption ?? undefined,
-          }
-        : block.type === "Photo"
-          ? {
-              type: "Photo" as const,
-              image: mediaUrl(block.image),
-              caption: block.caption ?? undefined,
-              ...photoFramingFromBlock(block),
-            }
-          : block.type === "Heading"
-            ? { type: "Heading" as const, text: block.text ?? "" }
-            : {
-                type: "Paragraph" as const,
-                text: block.text ?? "",
-                content: (block as typeof block & { content?: unknown }).content,
-              },
-    ).filter(
-      (block) =>
-        (block.type !== "Photo" || Boolean(block.image)) &&
-        (block.type !== "Video" || Boolean(block.videoUrl)),
-    ),
+    blocks: mapPayloadBlocks(doc.blocks),
     contact: {
       questions: "Questions?",
       phone: `Call ${contact.phone} or`,
@@ -284,17 +218,16 @@ export const getEventBySlug = cache(
 );
 
 /**
- * The Mission page copy (title + body), for the /about/mission page. The
- * first document in the `mission-page` collection is the source of truth;
- * if none exists yet (e.g. before the first seed), the static content in
- * src/content/mission.ts is shown so the page never breaks.
+ * The Mission page copy (title, heading alignment, and blocks), for the
+ * /about/mission page. The first document in the `mission-page` collection is
+ * the source of truth; only content provided in blocks is displayed (no default
+ * body text fallback).
  */
 export const getMissionPage = cache(
   async (): Promise<{
     title: string;
-    body: string;
-    bodyContent?: unknown;
-    blocks: CustomPageBlock[];
+    titleAlignment: "left" | "center" | "right";
+    blocks: ContentBlock[];
   }> => {
     await connection();
     const payload = await getPayload({ config });
@@ -303,84 +236,21 @@ export const getMissionPage = cache(
       limit: 1,
       depth: 2,
     });
-    const doc = docs[0] as
-      | (PayloadMissionPage & {
-          bodyContent?: unknown;
-          blocks?: Array<{
-            type?: string;
-            text?: string | null;
-            content?: unknown;
-            image?: { url?: string | null; alt?: string | null } | number | null;
-            videoUrl?: string | null;
-            caption?: string | null;
-            dividerImage?: unknown;
-            dividerAlign?: string | null;
-          }> | null;
-        })
-      | undefined;
+    const doc = docs[0] as PayloadMissionPage | undefined;
     if (doc) {
-      const blocks: CustomPageBlock[] = (doc.blocks ?? []).flatMap(
-        (block): CustomPageBlock[] => {
-          if (block.type === "Divider") {
-            const d = dividerFromBlock(block);
-            if (!d.image) return [];
-            return [{ type: "divider", ...d }];
-          }
-          if (block.type === "Video") {
-            const videoUrl = block.videoUrl ?? "";
-            if (!videoUrl.trim()) return [];
-            return [
-              {
-                type: "video",
-                videoUrl,
-                caption: block.caption ?? undefined,
-              },
-            ];
-          }
-          if (block.type === "Photo") {
-            const url =
-              block.image && typeof block.image === "object"
-                ? (block.image.url ?? "")
-                : "";
-            if (!url) return [];
-            const alt =
-              block.image && typeof block.image === "object"
-                ? (block.image.alt ?? "")
-                : "";
-            return [
-              {
-                type: "photo",
-                image: url,
-                alt,
-                caption: block.caption ?? undefined,
-                ...photoFramingFromBlock(block),
-              },
-            ];
-          }
-          if (block.type === "Heading") {
-            const text = block.text ?? "";
-            if (!text.trim()) return [];
-            return [{ type: "heading", text }];
-          }
-          return [
-            {
-              type: "paragraph",
-              text: block.text ?? "",
-              content: block.content,
-            },
-          ];
-        },
-      );
+      const titleAlignment: "left" | "center" | "right" =
+        doc.titleAlignment === "left" || doc.titleAlignment === "right"
+          ? doc.titleAlignment
+          : "center";
       return {
         title: doc.title,
-        body: doc.body ?? "",
-        bodyContent: doc.bodyContent,
-        blocks,
+        titleAlignment,
+        blocks: mapPayloadBlocks(doc.blocks),
       };
     }
     return {
       title: defaultMissionPage.missionHeading,
-      body: defaultMissionPage.missionStatement,
+      titleAlignment: "center",
       blocks: [],
     };
   },
@@ -431,38 +301,7 @@ export const getDonate = cache(async (): Promise<DonatePage> => {
       phone: doc.note?.phone ?? d.note.phone,
       phoneHref: doc.note?.phoneHref ?? d.note.phoneHref,
     },
-    blocks:
-      doc.blocks?.map((block) =>
-        (block as { type?: string }).type === "Divider"
-          ? {
-              type: "Divider" as const,
-              ...dividerFromBlock(block),
-            }
-          : block.type === "Video"
-          ? {
-              type: "Video" as const,
-              videoUrl: block.videoUrl ?? "",
-              caption: block.caption ?? undefined,
-            }
-          : block.type === "Photo"
-            ? {
-                type: "Photo" as const,
-                image: mediaUrl(block.image),
-                caption: block.caption ?? undefined,
-                ...photoFramingFromBlock(block),
-              }
-            : {
-                type: block.type,
-                text: block.text ?? "",
-                content: (block as typeof block & { content?: unknown }).content,
-                linkLabel: block.linkLabel ?? undefined,
-                linkHref: block.linkHref ?? undefined,
-              },
-      ).filter(
-        (block) =>
-          (block.type !== "Photo" || Boolean(block.image)) &&
-          (block.type !== "Video" || Boolean(block.videoUrl)),
-      ) ?? d.blocks,
+    blocks: doc.blocks ? mapPayloadBlocks(doc.blocks) : d.blocks,
   };
 });
 
@@ -647,56 +486,9 @@ export const getIntro = cache(async (): Promise<IntroContent> => {
   const doc = docs[0] as PayloadIntro | undefined;
   if (!doc) return introDefaults;
 
-  type IntroRow = NonNullable<PayloadIntro["blocks"]>[number] & {
-    content?: unknown;
-    text?: string | null;
-    videoUrl?: string | null;
-  };
-
-  const blocks = ((doc.blocks ?? []) as IntroRow[])
-    .map((block) => {
-      if ((block as { type?: string }).type === "Divider") {
-        const d = dividerFromBlock(block);
-        return d.image ? { type: "divider" as const, ...d } : null;
-      }
-      if (block.type === "Video") {
-        return block.videoUrl
-          ? {
-              type: "video" as const,
-              videoUrl: block.videoUrl,
-              caption: block.caption ?? undefined,
-            }
-          : null;
-      }
-      if (block.type === "Photo") {
-        const image = mediaUrl(block.image);
-        return image
-          ? {
-              type: "photo" as const,
-              image,
-              alt:
-                typeof block.image === "object" && block.image
-                  ? block.image.alt ?? ""
-                  : "",
-              caption: block.caption ?? undefined,
-              ...photoFramingFromBlock(block),
-            }
-          : null;
-      }
-      if (block.type === "Heading") {
-        return { type: "heading" as const, text: block.text ?? "" };
-      }
-      return {
-        type: "paragraph" as const,
-        content: block.content ?? undefined,
-        text: block.text ?? undefined,
-      };
-    })
-    .filter((block): block is NonNullable<typeof block> => block !== null);
-
   return {
     title: doc.title || introDefaults.title,
-    blocks,
+    blocks: mapPayloadBlocks(doc.blocks),
   };
 });
 
@@ -987,42 +779,9 @@ function mediaUrl(value: unknown): string {
   return "";
 }
 
-/** The story body blocks mapped to the h2/p sequence the page renders. */
+/** The story body blocks mapped via the canonical block mapper (default centered). */
 function toStoryBody(doc: PayloadStory): StoryProfile["body"] {
-  return (doc.body ?? []).map((block) => {
-    if ((block as { type?: string }).type === "Divider") {
-      return {
-        type: "divider" as const,
-        ...dividerFromBlock(block),
-      };
-    }
-    if (block.type === "Video") {
-      return {
-        type: "video" as const,
-        videoUrl: block.videoUrl ?? "",
-        caption: block.caption ?? undefined,
-      };
-    }
-    if (block.type === "Photo") {
-      return {
-        type: "photo" as const,
-        image: mediaUrl(block.image),
-        caption: block.caption ?? undefined,
-        ...photoFramingFromBlock(block),
-      };
-    }
-    return block.type === "Heading"
-      ? { type: "h2" as const, text: block.text ?? "" }
-      : {
-          type: "p" as const,
-          text: block.text ?? "",
-          content: (block as typeof block & { content?: unknown }).content,
-        };
-  }).filter(
-    (block) =>
-      (block.type !== "photo" || Boolean(block.image)) &&
-      (block.type !== "video" || Boolean(block.videoUrl)),
-  );
+  return mapPayloadBlocks(doc.body, { defaultBlockAlign: "center" });
 }
 
 /** Pronouns used by generated copy, derived from the story's Gender field. */
@@ -1176,56 +935,7 @@ function toCustomPageContent(doc: PayloadCustomPage): CustomPageContent {
     slug: customPageSlug(doc.title),
     columns,
     titleAlignment,
-    blocks: (doc.blocks ?? []).flatMap((block): CustomPageBlock[] => {
-      // Photo rows render their Media image (with an optional caption).
-      // A photo row with no image picked yet is skipped.
-      if ((block as { type?: string }).type === "Divider") {
-        const d = dividerFromBlock(block);
-        if (!d.image) return [];
-        return [{ type: "divider", ...d }];
-      }
-      if (block.type === "Video") {
-        const videoUrl = block.videoUrl ?? "";
-        if (!videoUrl.trim()) return [];
-        return [
-          {
-            type: "video",
-            videoUrl,
-            caption: block.caption ?? undefined,
-          },
-        ];
-      }
-      if (block.type === "Photo") {
-        const image = mediaUrl(block.image);
-        if (!image) return [];
-        return [
-          {
-            type: "photo",
-            image,
-            alt:
-              typeof block.image === "object" && block.image
-                ? (block.image.alt ?? "")
-                : "",
-            caption: block.caption ?? undefined,
-            ...photoFramingFromBlock(block),
-          },
-        ];
-      }
-      // Headings remain plain text. Paragraphs prefer Lexical content,
-      // falling back to the legacy textarea until existing copy is migrated.
-      const formatted = (block as typeof block & { content?: unknown }).content;
-      const text = block.text ?? "";
-      if (block.type === "Heading") {
-        if (!text.trim()) return [];
-        return [{ type: "heading" as const, text }];
-      }
-      if (formatted) {
-        return [{ type: "paragraph" as const, text, content: formatted }];
-      }
-      if (!text.trim()) return [];
-      return [{ type: "paragraph" as const, text }];
-
-    }),
+    blocks: mapPayloadBlocks(doc.blocks),
   };
 }
 

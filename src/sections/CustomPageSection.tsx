@@ -1,4 +1,4 @@
-import CustomPageBlocks from "@/components/CustomPageBlocks";
+import ContentBlocks from "@/components/ContentBlocks";
 import type { CustomPageContent } from "@/content/customPages";
 
 export type CustomPageSectionProps = {
@@ -42,9 +42,7 @@ export default function CustomPageSection({ page }: CustomPageSectionProps) {
             {page.title}
           </h2>
         </div>
-        <div className={page.columns === "2" || page.columns === "3" ? "" : "max-w-[70ch]"}>
-          <CustomPageBlocks blocks={page.blocks} columns={page.columns} />
-        </div>
+        <ContentBlocks blocks={page.blocks} columns={page.columns} />
       </div>
     </section>
   );

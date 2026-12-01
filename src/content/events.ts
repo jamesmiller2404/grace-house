@@ -1,3 +1,5 @@
+import type { ContentBlock } from "@/lib/contentBlocks";
+
 /**
  * Event types shared by the section components, plus the initial content
  * used once to seed the Payload `events` collection (src/payload/seed.ts).
@@ -70,24 +72,9 @@ export type EventDetail = {
   imagePositionY?: number;
   imageZoom?: number;
   /**
-   * Flexible content sections - each block is either a Heading or a
-   * Paragraph, stacked in the order they appear (matching the Stories/Lives
-   * Changed block pattern).
+   * Standardized content blocks stacked in display order.
    */
-  blocks: (
-    | { type: "Heading"; text: string }
-    | { type: "Paragraph"; text: string; content?: unknown }
-    | {
-        type: "Photo";
-        image: string;
-        caption?: string;
-        imagePositionX?: number;
-        imagePositionY?: number;
-        imageZoom?: number;
-      }
-    | { type: "Video"; videoUrl: string; caption?: string }
-    | { type: "Divider"; image: string; alt?: string; align?: "left" | "center" | "right" }
-  )[];
+  blocks: ContentBlock[];
   contact: { questions: string; phone: string; email: string };
 };
 
@@ -107,20 +94,20 @@ export const eventDetails: EventDetail[] = [
     image: "/images/halloween1.png",
     blocks: [
       {
-        type: "Heading",
+        type: "heading",
         text: "About the Haunted House",
       },
       {
-        type: "Paragraph",
+        type: "paragraph",
         text:
           "Join us for a spooky (but family-friendly) Halloween Haunted House, hosted at St. Augustine Community Church. Costumes encouraged — come enjoy the fun with the Grace House community.",
       },
       {
-        type: "Heading",
+        type: "heading",
         text: "What to Expect",
       },
       {
-        type: "Paragraph",
+        type: "paragraph",
         text:
           "Tour the haunted hallways room by room, then warm up with hot cider and treats in the fellowship area. A kids-friendly hour runs first, with slightly scarier walkthroughs after 5:00pm.",
       },
@@ -146,20 +133,20 @@ export const eventDetails: EventDetail[] = [
     image: "/images/dinner1.png",
     blocks: [
       {
-        type: "Heading",
+        type: "heading",
         text: "About the Dinner",
       },
       {
-        type: "Paragraph",
+        type: "paragraph",
         text:
           "An evening meal with residents, graduates, families and friends. Come hungry and meet the people behind Grace House.",
       },
       {
-        type: "Heading",
+        type: "heading",
         text: "What to Expect",
       },
       {
-        type: "Paragraph",
+        type: "paragraph",
         text:
           "Dinner is served family style at long tables. You do not need to bring anything. A few residents will share a little of their story, and then it is just a good meal.",
       },
@@ -185,20 +172,20 @@ export const eventDetails: EventDetail[] = [
     image: "/images/christmas1.png",
     blocks: [
       {
-        type: "Heading",
+        type: "heading",
         text: "About the Dinner",
       },
       {
-        type: "Paragraph",
+        type: "paragraph",
         text:
           "Spend Christmas evening with the Grace House community. A warm holiday meal for residents, graduates, families and friends — no one should be alone on Christmas.",
       },
       {
-        type: "Heading",
+        type: "heading",
         text: "What to Expect",
       },
       {
-        type: "Paragraph",
+        type: "paragraph",
         text:
           "A festive family-style dinner with holiday decorations, carols between courses, and a small gift for every guest. Just come as you are; the house provides everything.",
       },
@@ -224,20 +211,20 @@ export const eventDetails: EventDetail[] = [
     image: "/images/spring1.png",
     blocks: [
       {
-        type: "Heading",
+        type: "heading",
         text: "About the Open House",
       },
       {
-        type: "Paragraph",
+        type: "paragraph",
         text:
           "Tour the house, meet current residents and graduates, and see what a season of recovery at Grace House looks like. Refreshments served throughout.",
       },
       {
-        type: "Heading",
+        type: "heading",
         text: "What to Expect",
       },
       {
-        type: "Paragraph",
+        type: "paragraph",
         text:
           "Guided tours of the rooms and common spaces run every half hour, followed by coffee and refreshments with staff, residents and alumni. Ask anything — this is your chance to see the house for yourself.",
       },

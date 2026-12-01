@@ -17,7 +17,7 @@ export const site = {
     {
       label: "About",
       children: [
-        { label: "Mission", href: "/about/mission" },
+        { label: "Our Mission", href: "/about/mission" },
         { label: "The Four Pillars", href: "/about/four-pillars" },
         { label: "Common Questions", href: "/common-questions" },
         { label: "Board Members", href: "/about/board" },

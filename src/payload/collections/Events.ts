@@ -1,18 +1,13 @@
 import type { CollectionConfig } from "payload";
 import { ContactSelectField } from "@/payload/fields/ContactSelect";
-import {
-  ImagePositionField,
-  PhotoBlockFramingFields,
-} from "@/payload/fields/ImagePosition";
-import { BlockTypeButtonsField } from "@/payload/fields/BlockTypeButtons";
-import { DividerBlockFields } from "@/payload/fields/DividerImage";
+import { ImagePositionField } from "@/payload/fields/ImagePosition";
+import { contentBlocksField } from "@/payload/fields/ContentBlocks";
 import { StatusSelectField } from "@/payload/fields/StatusSelect";
 import { TimeField } from "@/payload/fields/TimePicker";
 import {
   createAdminNotification,
   formatActorName,
 } from "@/payload/lib/notifications";
-import { isValidVideoUrl } from "@/lib/videoEmbed";
 
 /**
  * Upcoming events — the Payload version of `EventItem`/`EventDetail` in
@@ -312,124 +307,14 @@ export const Events: CollectionConfig = {
         { aspectRatio: "16 / 10", zoomField: "imageZoom" },
       ),
     },
-    {
-      name: "blocks",
-      type: "array",
-      labels: {
-        singular: "Block",
-        plural: "Content Blocks",
-      },
-      admin: {
-        // Keep every block open so the paragraph/heading order is visible at
-        // a glance.
-        initCollapsed: false,
-        description:
-          "Add headers, paragraphs and photos in the order you would like them to appear.",
-        // Friendly row labels (e.g. "1. Heading: ...") instead of Payload's
-        // default "Block 01" to see ./Events/BlockRowLabel.tsx.
-        components: {
-          RowLabel: {
-            path: "./src/payload/collections/Events/BlockRowLabel.tsx",
-          },
-        },
-      },
-      fields: [
-        {
-          // The same Heading/Paragraph dropdown the Stories body blocks use.
-          ...BlockTypeButtonsField({
-            name: "type",
-            options: [
-              { label: "Heading", value: "Heading" },
-              { label: "Paragraph", value: "Paragraph" },
-              { label: "Photo", value: "Photo" },
-              { label: "Video", value: "Video" },
-              { label: "Divider", value: "Divider" },
-            ],
-            defaultValue: "Paragraph",
-            required: true,
-          }),
-        },
-        ...DividerBlockFields(),
-        {
-          name: "text",
-          type: "textarea",
-          label: false,
-          admin: {
-            condition: (_data, siblingData) => (siblingData as { type?: string } | undefined)?.type === "Heading",
-            components: { Field: { path: "./src/payload/fields/BlockTextInput/Field.tsx" } },
-            placeholder: "Heading...",
-          },
-          validate: (value: unknown, { siblingData }: { siblingData?: unknown }) =>
-            (siblingData as { type?: string } | undefined)?.type !== "Heading" || (typeof value === "string" && value.trim().length > 0)
-              ? true
-              : "Enter text for this Heading block.",
-        },
-        {
-          name: "content",
-          type: "richText",
-          label: false,
-          admin: {
-            className: "gh-event-paragraph-input",
-            condition: (_data, siblingData) => (siblingData as { type?: string } | undefined)?.type === "Paragraph",
-          },
-        },
-        {
-          name: "image",
-          type: "upload",
-          relationTo: "media",
-          label: false,
-          admin: {
-            components: {
-              Field: {
-                path: "./src/payload/fields/MediaPickerUploadField.tsx",
-              },
-            },
-            className: "gh-block-photo-input",
-condition: (_data, siblingData) => (siblingData as { type?: string } | undefined)?.type === "Photo",
-            description: "Choose the photo shown inline on the event page.",
-          },
-          validate: (value: unknown, { siblingData }: { siblingData?: unknown }) =>
-            (siblingData as { type?: string } | undefined)?.type !== "Photo" || value
-              ? true
-              : "Choose a photo for this Photo block.",
-        },
-        ...PhotoBlockFramingFields(),
-        {
-          name: "videoUrl",
-          type: "text",
-          label: false,
-          admin: {
-            components: {
-              Field: {
-                path: "./src/payload/fields/YouTubeUrlField.tsx",
-              },
-            },
-            condition: (_data, siblingData) =>
-              (siblingData as { type?: string } | undefined)?.type === "Video",
-            placeholder: "https://www.youtube.com/watch?v=... or https://vimeo.com/...",
-            description: "Paste a YouTube or Vimeo video link to embed on the event page.",
-          },
-          validate: (value: unknown, { siblingData }: { siblingData?: unknown }) =>
-            (siblingData as { type?: string } | undefined)?.type !== "Video" ||
-            (typeof value === "string" && isValidVideoUrl(value))
-              ? true
-              : "Enter a valid YouTube or Vimeo link for this Video block.",
-        },
-        {
-          name: "caption",
-          type: "text",
-          label: "Caption (optional)",
-          admin: {
-            condition: (_data, siblingData) => {
-              const type = (siblingData as { type?: string } | undefined)?.type;
-              return type === "Photo" || type === "Video";
-            },
-            placeholder: "Descriptive text shown below the photo or video...",
-            description: "Optional descriptive text displayed on the webpage below the photo or video.",
-          },
-        },
-      ],
-    },
+    contentBlocksField({
+      pluralLabel: "Content Blocks",
+      description:
+        "Add headings, paragraphs, photos, videos, and divider graphics in the order you would like them to appear.",
+      richTextClassName: "gh-event-paragraph-input",
+      requireHeadingText: true,
+      requirePhotoImage: true,
+    }),
     // Contact — the phone number and email shown on the event page's
     // "Contact" card. Both are pickers of the entries registered in the
     // Contact Info panel (/admin/globals/contact-info): picking a registered

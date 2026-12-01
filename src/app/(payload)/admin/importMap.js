@@ -38,14 +38,14 @@ import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997e
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { default as default_6f3e05a027a844c5250cf0d325175072 } from '../../../../src/payload/fields/YouTubeUrlField.tsx'
-import { default as default_f1ca57aa7dba24613cc7c7e44d2d5bbd } from '../../../../src/payload/collections/Events/BlockRowLabel.tsx'
+import { default as default_111f1f58fb00d3f96f15698a5642db2e } from '../../../../src/payload/fields/ContentBlocks/BlockOptionField.tsx'
+import { default as default_b2aecd73ce1bffe059cb1b712e6f7072 } from '../../../../src/payload/fields/ContentBlocks/RowLabel.tsx'
 import { default as default_4e49b4194b19d8eb6aa0d3e1c3a2d3d1 } from '../../../../src/payload/fields/ContactSelect/PhoneField.tsx'
 import { default as default_bcf58fb3c735697e29276de8c79cca4d } from '../../../../src/payload/fields/ContactSelect/EmailField.tsx'
 import { default as default_ba23fe87f40460cfacd78b7ad3ca2ada } from '../../../../src/payload/collections/Events/CancelToDashboardButton.tsx'
 import { default as default_efa9dffc52114b53adee79502de11280 } from '../../../../src/payload/collections/Events/DoneToListButton.tsx'
 import { default as default_a96ef3bf66508d75aa2839ab2d277713 } from '../../../../src/payload/collections/Events/EditView.tsx'
 import { default as default_660143d5cb63932c9c1a40c4d5011928 } from '../../../../src/payload/collections/Stories/StoryPreviewField.tsx'
-import { default as default_ccd3294f607e0fcee28fd4ebda9d64c7 } from '../../../../src/payload/collections/Stories/BodyRowLabel.tsx'
 import { default as default_47954ccfb5dbe947504533b622505f64 } from '../../../../src/payload/collections/Stories/StatusBadge.tsx'
 import { default as default_36bcfac68caf385e35e8afbdf797e0e1 } from '../../../../src/payload/collections/Stories/CancelToDashboardButton.tsx'
 import { default as default_26ae039daab2c0974bf13f4adc662368 } from '../../../../src/payload/collections/Stories/DoneToListButton.tsx'
@@ -53,7 +53,6 @@ import { default as default_2cd92de4983d2a89abe8f915ada8e454 } from '../../../..
 import { default as default_282593289973f99a281e676160689059 } from '../../../../src/payload/collections/Faq/CancelToDashboardButton.tsx'
 import { default as default_d8f3cbc3e7520639191eb7740c405938 } from '../../../../src/payload/collections/Faq/DoneToListButton.tsx'
 import { default as default_6277f6300f53a64de60cd0166499c377 } from '../../../../src/payload/collections/Faq/EditView.tsx'
-import { default as default_2cca5cc940b58ed57d9c98c3075e0d7d } from '../../../../src/payload/collections/CustomPages/BlockRowLabel.tsx'
 import { default as default_3baff53da50f9c5ccb5f6c18d399aca9 } from '../../../../src/payload/collections/CustomPages/CancelToDashboardButton.tsx'
 import { default as default_17ca3f6b2636ac0759afd28b5fbd9451 } from '../../../../src/payload/collections/CustomPages/DoneToListButton.tsx'
 import { default as default_58e59a9c023b9646ed7227811de2e9fa } from '../../../../src/payload/collections/CustomPages/EditView.tsx'
@@ -76,17 +75,16 @@ import { default as default_11ce7de4cdd6c161823ab65911e207a4 } from '../../../..
 import { default as default_bbb4d0cfca141ec99f8553120f15b14e } from '../../../../src/payload/collections/GetHelpNow/CancelToDashboardButton.tsx'
 import { default as default_5a6450c684af7c49de91b235b66cee93 } from '../../../../src/payload/collections/GetHelpNow/DoneToListButton.tsx'
 import { default as default_8a90e0f56f7d88e44ba6dd08ad3db4ca } from '../../../../src/payload/collections/GetHelpNow/EditView.tsx'
+import { default as default_1984c987818bf5fef7a9a6efbf131842 } from '../../../../src/payload/collections/CustomPages/TitleAlignmentField.tsx'
 import { default as default_015db43890ec4fd0759f106472cfb6a7 } from '../../../../src/payload/collections/MissionPage/CancelToDashboardButton.tsx'
 import { default as default_9b60535ca21064260bab2c5008a55b0c } from '../../../../src/payload/collections/MissionPage/DoneToListButton.tsx'
 import { default as default_b3783d9fad9fa582346bbc830ab9a03d } from '../../../../src/payload/collections/MissionPage/EditView.tsx'
-import { default as default_5b3049fd892558b24300e9b5bc176dc4 } from '../../../../src/payload/collections/Donate/BlockRowLabel.tsx'
 import { default as default_63c5fb8fd23bae5f71a0d607c694ede4 } from '../../../../src/payload/collections/Donate/CancelToDashboardButton.tsx'
 import { default as default_f9fe33a23084e1f0fe7274419542dc1c } from '../../../../src/payload/collections/Donate/DoneToListButton.tsx'
 import { default as default_b480e6a4623521c97ef432b42617b6f5 } from '../../../../src/payload/collections/Donate/EditView.tsx'
 import { default as default_3226e0d2c8e56e8807ddb9ce6a7b06eb } from '../../../../src/payload/collections/Board/CancelToDashboardButton.tsx'
 import { default as default_cb9c7a6df18238a84ac29350285f9b8a } from '../../../../src/payload/collections/Board/DoneToListButton.tsx'
 import { default as default_c75f67b01273843b9738ce13d98c2992 } from '../../../../src/payload/collections/CustomPages/PreviewField.tsx'
-import { default as default_1984c987818bf5fef7a9a6efbf131842 } from '../../../../src/payload/collections/CustomPages/TitleAlignmentField.tsx'
 import { default as default_007993a190cb92e5affbe8d7d76c7c53 } from '../../../../src/payload/collections/CustomPages/ColumnsField.tsx'
 import { default as default_cd99ffc9c8d972182ca8188cf7006282 } from '../../../../src/payload/collections/CustomPages/DirectLinkField.tsx'
 import { default as default_0dda18def457283302775b43747f5a9f } from '../../../../src/payload/collections/UsersCancelToDashboardButton.tsx'
@@ -118,6 +116,7 @@ import { default as default_affbcb01d7c37135bda62799520840e5 } from '../../../..
 import { default as default_b3a14a0640f60ac5042c64c794da4b88 } from '../../../../src/payload/components/DashboardWelcomeBanner.tsx'
 import { default as default_2d93c0f1ec8c2928bf72abe31dfe79d2 } from '../../../../src/payload/components/LoginNotice.tsx'
 import { default as default_8bffbe8c340a21ef392942cece6c6d0c } from '../../../../src/payload/components/NavClosedOnLoginProvider.tsx'
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 import { default as default_93115a163f211dca91015775c3f5f710 } from '../../../../src/payload/components/ForgotPasswordView.tsx'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -163,14 +162,14 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "./src/payload/fields/YouTubeUrlField.tsx#default": default_6f3e05a027a844c5250cf0d325175072,
-  "./src/payload/collections/Events/BlockRowLabel.tsx#default": default_f1ca57aa7dba24613cc7c7e44d2d5bbd,
+  "./src/payload/fields/ContentBlocks/BlockOptionField.tsx#default": default_111f1f58fb00d3f96f15698a5642db2e,
+  "./src/payload/fields/ContentBlocks/RowLabel.tsx#default": default_b2aecd73ce1bffe059cb1b712e6f7072,
   "./src/payload/fields/ContactSelect/PhoneField.tsx#default": default_4e49b4194b19d8eb6aa0d3e1c3a2d3d1,
   "./src/payload/fields/ContactSelect/EmailField.tsx#default": default_bcf58fb3c735697e29276de8c79cca4d,
   "./src/payload/collections/Events/CancelToDashboardButton.tsx#default": default_ba23fe87f40460cfacd78b7ad3ca2ada,
   "./src/payload/collections/Events/DoneToListButton.tsx#default": default_efa9dffc52114b53adee79502de11280,
   "./src/payload/collections/Events/EditView.tsx#default": default_a96ef3bf66508d75aa2839ab2d277713,
   "./src/payload/collections/Stories/StoryPreviewField.tsx#default": default_660143d5cb63932c9c1a40c4d5011928,
-  "./src/payload/collections/Stories/BodyRowLabel.tsx#default": default_ccd3294f607e0fcee28fd4ebda9d64c7,
   "./src/payload/collections/Stories/StatusBadge.tsx#default": default_47954ccfb5dbe947504533b622505f64,
   "./src/payload/collections/Stories/CancelToDashboardButton.tsx#default": default_36bcfac68caf385e35e8afbdf797e0e1,
   "./src/payload/collections/Stories/DoneToListButton.tsx#default": default_26ae039daab2c0974bf13f4adc662368,
@@ -178,7 +177,6 @@ export const importMap = {
   "./src/payload/collections/Faq/CancelToDashboardButton.tsx#default": default_282593289973f99a281e676160689059,
   "./src/payload/collections/Faq/DoneToListButton.tsx#default": default_d8f3cbc3e7520639191eb7740c405938,
   "./src/payload/collections/Faq/EditView.tsx#default": default_6277f6300f53a64de60cd0166499c377,
-  "./src/payload/collections/CustomPages/BlockRowLabel.tsx#default": default_2cca5cc940b58ed57d9c98c3075e0d7d,
   "./src/payload/collections/CustomPages/CancelToDashboardButton.tsx#default": default_3baff53da50f9c5ccb5f6c18d399aca9,
   "./src/payload/collections/CustomPages/DoneToListButton.tsx#default": default_17ca3f6b2636ac0759afd28b5fbd9451,
   "./src/payload/collections/CustomPages/EditView.tsx#default": default_58e59a9c023b9646ed7227811de2e9fa,
@@ -201,17 +199,16 @@ export const importMap = {
   "./src/payload/collections/GetHelpNow/CancelToDashboardButton.tsx#default": default_bbb4d0cfca141ec99f8553120f15b14e,
   "./src/payload/collections/GetHelpNow/DoneToListButton.tsx#default": default_5a6450c684af7c49de91b235b66cee93,
   "./src/payload/collections/GetHelpNow/EditView.tsx#default": default_8a90e0f56f7d88e44ba6dd08ad3db4ca,
+  "./src/payload/collections/CustomPages/TitleAlignmentField.tsx#default": default_1984c987818bf5fef7a9a6efbf131842,
   "./src/payload/collections/MissionPage/CancelToDashboardButton.tsx#default": default_015db43890ec4fd0759f106472cfb6a7,
   "./src/payload/collections/MissionPage/DoneToListButton.tsx#default": default_9b60535ca21064260bab2c5008a55b0c,
   "./src/payload/collections/MissionPage/EditView.tsx#default": default_b3783d9fad9fa582346bbc830ab9a03d,
-  "./src/payload/collections/Donate/BlockRowLabel.tsx#default": default_5b3049fd892558b24300e9b5bc176dc4,
   "./src/payload/collections/Donate/CancelToDashboardButton.tsx#default": default_63c5fb8fd23bae5f71a0d607c694ede4,
   "./src/payload/collections/Donate/DoneToListButton.tsx#default": default_f9fe33a23084e1f0fe7274419542dc1c,
   "./src/payload/collections/Donate/EditView.tsx#default": default_b480e6a4623521c97ef432b42617b6f5,
   "./src/payload/collections/Board/CancelToDashboardButton.tsx#default": default_3226e0d2c8e56e8807ddb9ce6a7b06eb,
   "./src/payload/collections/Board/DoneToListButton.tsx#default": default_cb9c7a6df18238a84ac29350285f9b8a,
   "./src/payload/collections/CustomPages/PreviewField.tsx#default": default_c75f67b01273843b9738ce13d98c2992,
-  "./src/payload/collections/CustomPages/TitleAlignmentField.tsx#default": default_1984c987818bf5fef7a9a6efbf131842,
   "./src/payload/collections/CustomPages/ColumnsField.tsx#default": default_007993a190cb92e5affbe8d7d76c7c53,
   "./src/payload/collections/CustomPages/DirectLinkField.tsx#default": default_cd99ffc9c8d972182ca8188cf7006282,
   "./src/payload/collections/UsersCancelToDashboardButton.tsx#default": default_0dda18def457283302775b43747f5a9f,
@@ -243,6 +240,7 @@ export const importMap = {
   "./src/payload/components/DashboardWelcomeBanner.tsx#default": default_b3a14a0640f60ac5042c64c794da4b88,
   "./src/payload/components/LoginNotice.tsx#default": default_2d93c0f1ec8c2928bf72abe31dfe79d2,
   "./src/payload/components/NavClosedOnLoginProvider.tsx#default": default_8bffbe8c340a21ef392942cece6c6d0c,
+  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
   "./src/payload/components/ForgotPasswordView.tsx#default": default_93115a163f211dca91015775c3f5f710,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

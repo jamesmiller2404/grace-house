@@ -1,13 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
 import { formatStoryDate, storyDateLabel } from "@/lib/formatStoryDate";
 import type { StoryProfile as StoryProfileData } from "@/content/storyProfiles";
 import { pillars } from "@/content/pillars";
 import MemoriesGallery from "@/components/MemoriesGallery";
-import { RichText } from "@payloadcms/richtext-lexical/react";
-import YouTubeEmbed from "@/components/YouTubeEmbed";
-import DividerImage from "@/components/DividerImage";
+import ContentBlocks from "@/components/ContentBlocks";
 
 export type StoryProfileProps = {
   profile: StoryProfileData;
@@ -92,98 +89,13 @@ export default function StoryProfile({
         </div>
       </header>
 
-      {/* Story body: narrow column, drop cap on the opening paragraph */}
-      <article className="mx-auto max-w-[65ch] px-6 py-14 text-lg leading-relaxed">
-        {profile.body.map((block, i) => {
-          if (block.type === "h2") {
-            return (
-              <h2 key={i} className="font-heading text-anchor mt-10 text-3xl">
-                {block.text}
-              </h2>
-            );
-          }
-          if (block.type === "divider") {
-            return (
-              <DividerImage
-                key={i}
-                image={block.image}
-                alt={block.alt}
-                align={block.align}
-              />
-            );
-          }
-          if (block.type === "video") {
-            return (
-              <YouTubeEmbed
-                key={i}
-                videoUrl={block.videoUrl}
-                caption={block.caption}
-              />
-            );
-          }
-          if (block.type === "photo") {
-            return (
-              <figure key={i} className="my-8">
-                <div className="inline-block max-w-full overflow-hidden rounded-lg">
-                  <Image
-                    src={block.image}
-                    alt={block.caption || ""}
-                    width={1200}
-                    height={800}
-                    className="block h-auto max-h-[80vh] w-auto max-w-full"
-                    style={
-                      block.imageZoom && block.imageZoom > 100
-                        ? {
-                            transform: `scale(${block.imageZoom / 100})`,
-                            transformOrigin: `${block.imagePositionX ?? 50}% ${block.imagePositionY ?? 50}%`,
-                          }
-                        : undefined
-                    }
-                  />
-                </div>
-                {block.caption && (
-                  <figcaption className="text-ink/70 mt-2 text-sm italic">
-                    {block.caption}
-                  </figcaption>
-                )}
-              </figure>
-            );
-          }
-          const isFirst = profile.body.findIndex((b) => b.type === "p") === i;
-          if (block.content) {
-            return (
-              <div
-                key={i}
-                className={`mt-6 leading-relaxed [&_p]:mb-4 [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4 ${isFirst ? "[&_p:first-child]:drop-cap" : ""}`}
-              >
-                <RichText data={block.content as never} />
-              </div>
-            );
-          }
-          // A blank line starts a new paragraph; a single line break remains
-          // a line break within the current paragraph.
-          const paragraphs = block.text
-            .split(/\r?\n(?:[ \t]*\r?\n)+/)
-            .map((paragraph) => paragraph.trim())
-            .filter(Boolean);
-
-          return paragraphs.map((paragraph, paragraphIndex) => {
-            const lines = paragraph.split(/\r?\n/);
-            return (
-              <p
-                key={`${i}-${paragraphIndex}`}
-                className={`mt-6 ${isFirst && paragraphIndex === 0 ? "drop-cap" : ""}`}
-              >
-                {lines.map((line, lineIndex) => (
-                  <Fragment key={lineIndex}>
-                    {line}
-                    {lineIndex < lines.length - 1 && <br />}
-                  </Fragment>
-                ))}
-              </p>
-            );
-          });
-        })}
+      {/* Story body: standardized blocks inside the full page container (default centered) */}
+      <article className="mx-auto max-w-6xl px-6 py-14 text-lg leading-relaxed">
+        <ContentBlocks
+          blocks={profile.body}
+          headingTone="anchor"
+          defaultBlockAlign="center"
+        />
       </article>
 
       {/* Optional full-width pull-quote band */}

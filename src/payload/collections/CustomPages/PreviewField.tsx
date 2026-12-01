@@ -1,8 +1,9 @@
 "use client";
 
 import { useForm, useFormFields } from "@payloadcms/ui";
-import type { CustomPageBlock, CustomPageContent } from "@/content/customPages";
+import type { CustomPageContent } from "@/content/customPages";
 import { customPageSlug } from "@/content/customPages";
+import { mapPayloadBlocks } from "@/lib/contentBlocks";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 type Data = Record<string, unknown>;
@@ -58,51 +59,14 @@ export default function CustomPagesPreviewField() {
 
   const preview = useMemo<CustomPageContent>(() => {
     const title = text(data.title, "Page Name");
-    const blocks: CustomPageBlock[] = rows(data.blocks).flatMap<CustomPageBlock>((block): CustomPageBlock[] => {
-      if (block.type === "Divider") {
-        const image = text(block.dividerImagePath).trim();
-        if (!image) return [];
-        const rawAlign = text(block.dividerAlign, "center");
-        const align: "left" | "center" | "right" =
-          rawAlign === "left" || rawAlign === "right" ? rawAlign : "center";
-        return [{
-          type: "divider" as const,
-          image,
-          alt: "",
-          align,
-        }];
-      }
-      if (block.type === "Video") {
-        const videoUrl = text(block.videoUrl);
-        if (!videoUrl) return [];
-        return [{
-          type: "video" as const,
-          videoUrl,
-          caption: text(block.caption) || undefined,
-        }];
-      }
-      if (block.type === "Photo") {
-        const image = mediaUrl(block.image) || resolvedMedia[mediaId(block.image)] || "";
-        if (!image) return [];
-        const media = record(block.image);
-        return [{
-          type: "photo" as const,
-          image,
+    const blocks = mapPayloadBlocks(rows(data.blocks), {
+      resolveImage: (image) => {
+        const media = record(image);
+        return {
+          url: mediaUrl(image) || resolvedMedia[mediaId(image)] || "",
           alt: text(media.alt),
-          caption: text(block.caption) || undefined,
-          imagePositionX: typeof block.imagePositionX === "number" ? block.imagePositionX : 50,
-          imagePositionY: typeof block.imagePositionY === "number" ? block.imagePositionY : 50,
-          imageZoom: typeof block.imageZoom === "number" ? block.imageZoom : 100,
-        }];
-      }
-      const body = text(block.text);
-      if (!body.trim()) return [];
-      return [{
-        type: block.type === "Heading" ? "heading" as const : "paragraph" as const,
-        text: body,
-        linkLabel: text(block.linkLabel) || undefined,
-        linkHref: text(block.linkHref) || undefined,
-      }];
+        };
+      },
     });
     const rawColumns = text(data.columns, "1");
     const columns: "1" | "2" | "3" =

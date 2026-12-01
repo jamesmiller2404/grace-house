@@ -1,6 +1,7 @@
 "use client";
 import { useForm, useFormFields } from "@payloadcms/ui";
 import type { EventDetail } from "@/content/events";
+import { mapPayloadBlocks } from "@/lib/contentBlocks";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 type Data = Record<string, unknown>;
 const record = (v: unknown): Data => v && typeof v === "object" && !Array.isArray(v) ? v as Data : {};
@@ -76,28 +77,11 @@ export default function EventsPreviewField() {
       imagePositionX: typeof data.imagePositionX === "number" ? data.imagePositionX : 50,
       imagePositionY: typeof data.imagePositionY === "number" ? data.imagePositionY : 50,
       imageZoom: typeof data.imageZoom === "number" ? data.imageZoom : 100,
-      blocks: rows(data.blocks).flatMap<EventDetail["blocks"][number]>((block): EventDetail["blocks"][number][] => {
-        if (block.type === "Video") {
-          const videoUrl = text(block.videoUrl);
-          return videoUrl ? [{ type: "Video" as const, videoUrl, caption: text(block.caption) || undefined }] : [];
-        }
-        if (block.type === "Photo") {
-          const image = imageFor(block.image);
-          return image
-            ? [
-                {
-                  type: "Photo" as const,
-                  image,
-                  caption: text(block.caption),
-                  imagePositionX: typeof block.imagePositionX === "number" ? block.imagePositionX : 50,
-                  imagePositionY: typeof block.imagePositionY === "number" ? block.imagePositionY : 50,
-                  imageZoom: typeof block.imageZoom === "number" ? block.imageZoom : 100,
-                },
-              ]
-            : [];
-        }
-        if (block.type === "Heading" || block.type === "Paragraph") return [{ type: block.type, text: text(block.text) }];
-        return [];
+      blocks: mapPayloadBlocks(rows(data.blocks), {
+        resolveImage: (image) => ({
+          url: imageFor(image),
+          alt: text(record(image).alt),
+        }),
       }),
       contact: { questions: "Questions?", phone: "Call " + phone + " or", email: "Email " + email },
     };

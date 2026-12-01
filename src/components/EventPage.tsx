@@ -1,10 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { EventDetail } from "@/content/events";
-import { splitBlockParagraphs } from "@/lib/splitBlockParagraphs";
-import { RichText } from "@payloadcms/richtext-lexical/react";
-import YouTubeEmbed from "@/components/YouTubeEmbed";
-import DividerImage from "@/components/DividerImage";
+import ContentBlocks from "@/components/ContentBlocks";
 
 export type EventPageProps = {
   event: EventDetail;
@@ -156,80 +153,7 @@ export default function EventPage({ event }: EventPageProps) {
             )}
 
             <section className="mt-10">
-              {event.blocks.map((block, index) => {
-                if (block.type === "Divider") {
-                  return (
-                    <DividerImage
-                      key={index}
-                      image={block.image}
-                      alt={block.alt}
-                      align={block.align}
-                    />
-                  );
-                }
-                if (block.type === "Video") {
-                  return (
-                    <YouTubeEmbed
-                      key={index}
-                      videoUrl={block.videoUrl}
-                      caption={block.caption}
-                    />
-                  );
-                }
-                if (block.type === "Photo") {
-                  return (
-                    <figure key={index} className="my-8">
-                      <div className="inline-block max-w-full overflow-hidden rounded-lg">
-                        <Image
-                          src={block.image}
-                          alt={block.caption || ""}
-                          width={1200}
-                          height={800}
-                          className="block h-auto max-h-[80vh] w-auto max-w-full"
-                          style={
-                            block.imageZoom && block.imageZoom > 100
-                              ? {
-                                  transform: `scale(${block.imageZoom / 100})`,
-                                  transformOrigin: `${block.imagePositionX ?? 50}% ${block.imagePositionY ?? 50}%`,
-                                }
-                              : undefined
-                          }
-                        />
-                      </div>
-                      {block.caption && (
-                        <figcaption className="text-ink/70 mt-2 text-sm italic">
-                          {block.caption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  );
-                }
-                if (block.type === "Heading") {
-                  return (
-                    <h2 key={index} className="font-heading text-anchor text-3xl">
-                      {block.text}
-                    </h2>
-                  );
-                }
-                if (block.content) {
-                  return (
-                    <div
-                      key={index}
-                      className="mt-3 max-w-prose [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4 [&_p]:mt-3"
-                    >
-                      <RichText data={block.content as never} />
-                    </div>
-                  );
-                }
-                return splitBlockParagraphs(block.text).map((paragraph, paragraphIndex) => (
-                  <p
-                    key={`${index}-${paragraphIndex}`}
-                    className="mt-3 max-w-prose whitespace-pre-line"
-                  >
-                    {paragraph}
-                  </p>
-                ));
-              })}
+              <ContentBlocks blocks={event.blocks} headingTone="anchor" />
             </section>
           </div>
 

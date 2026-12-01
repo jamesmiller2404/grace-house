@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import CustomPageBlocks from "@/components/CustomPageBlocks";
+import ContentBlocks from "@/components/ContentBlocks";
 import { getCustomPageBySlug } from "@/payload/queries";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -74,11 +74,8 @@ export default async function CustomPage({ params }: Params) {
           <h1 className="font-heading text-ink text-5xl">{page.title}</h1>
         </div>
 
-        {/* The page body — blocks in the order the editor stacked them
-            (shared with the home page's "Custom Page" section). */}
-        <div className={page.columns === "2" || page.columns === "3" ? "" : "max-w-[70ch]"}>
-          <CustomPageBlocks blocks={page.blocks} columns={page.columns} />
-        </div>
+        {/* The page body — standardized blocks in the order the editor stacked them. */}
+        <ContentBlocks blocks={page.blocks} columns={page.columns} />
       </div>
     </main>
   );

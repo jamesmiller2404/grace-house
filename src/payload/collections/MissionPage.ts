@@ -1,8 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { BlockTypeButtonsField } from "@/payload/fields/BlockTypeButtons";
-import { DividerBlockFields } from "@/payload/fields/DividerImage";
-import { PhotoBlockFramingFields } from "@/payload/fields/ImagePosition";
-import { isValidVideoUrl } from "@/lib/videoEmbed";
+import { contentBlocksField } from "@/payload/fields/ContentBlocks";
 
 /**
  * Mission page copy — the Payload version of `missionPage` in
@@ -76,17 +73,46 @@ export const MissionPage: CollectionConfig = {
   },
   fields: [
     {
-      name: "title",
-      type: "text",
-      required: true,
-      // Placeholder-only look, like the Events and Hero forms (the required
-      // marker is painted by the Edit view — see ./MissionPage/EditView.tsx).
-      label: false,
+      type: "row",
       admin: {
-        placeholder: "Title...",
-        description:
-          "The page heading (e.g. \"Mission\") and breadcrumb label.",
+        className: "gh-cp-title-row",
       },
+      fields: [
+        {
+          name: "title",
+          type: "text",
+          required: true,
+          // Placeholder-only look, like the Events and Hero forms (the required
+          // marker is painted by the Edit view — see ./MissionPage/EditView.tsx).
+          label: false,
+          admin: {
+            placeholder: "Title...",
+            description:
+              'The page heading (e.g. "Mission") and breadcrumb label.',
+          },
+        },
+        {
+          name: "titleAlignment",
+          type: "select",
+          label: false,
+          defaultValue: "center",
+          options: [
+            { label: "Left", value: "left" },
+            { label: "Center", value: "center" },
+            { label: "Right", value: "right" },
+          ],
+          admin: {
+            custom: {
+              defaultAlignment: "center",
+            },
+            components: {
+              Field: {
+                path: "./src/payload/collections/CustomPages/TitleAlignmentField.tsx",
+              },
+            },
+          },
+        },
+      ],
     },
     {
       // Keep the original text column for existing content and migration
@@ -106,118 +132,10 @@ export const MissionPage: CollectionConfig = {
         hidden: true,
       },
     },
-    {
-      name: "blocks",
-      type: "array",
-      labels: {
-        singular: "Block",
-        plural: "Blocks",
-      },
-      admin: {
-        initCollapsed: false,
-        description:
-          "Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on the Mission page.",
-        components: {
-          RowLabel: {
-            path: "./src/payload/collections/CustomPages/BlockRowLabel.tsx",
-          },
-        },
-      },
-      fields: [
-        {
-          ...BlockTypeButtonsField({
-            name: "type",
-            options: [
-              { label: "Heading", value: "Heading" },
-              { label: "Paragraph", value: "Paragraph" },
-              { label: "Photo", value: "Photo" },
-              { label: "Video", value: "Video" },
-              { label: "Divider", value: "Divider" },
-            ],
-            defaultValue: "Paragraph",
-            required: true,
-          }),
-        },
-        ...DividerBlockFields(),
-        {
-          name: "text",
-          type: "textarea",
-          label: false,
-          admin: {
-            placeholder: "Heading...",
-            description: "The heading text.",
-            condition: (_data, siblingData) =>
-              (siblingData as { type?: string } | null)?.type === "Heading",
-            components: {
-              Field: { path: "./src/payload/fields/BlockTextInput/Field.tsx" },
-            },
-          },
-        },
-        {
-          name: "content",
-          type: "richText",
-          label: false,
-          admin: {
-            className: "gh-mission-body-input",
-            condition: (_data, siblingData) =>
-              (siblingData as { type?: string } | null)?.type === "Paragraph",
-          },
-        },
-        {
-          name: "image",
-          type: "upload",
-          relationTo: "media",
-          admin: {
-            components: {
-              Field: {
-                path: "./src/payload/fields/MediaPickerUploadField.tsx",
-              },
-            },
-            className: "gh-block-photo-input",
-            description: "The photo shown by this block.",
-            condition: (_data, siblingData) =>
-              (siblingData as { type?: string } | null)?.type === "Photo",
-          },
-        },
-        ...PhotoBlockFramingFields(),
-        {
-          name: "videoUrl",
-          type: "text",
-          label: "Video Link",
-          admin: {
-            components: {
-              Field: {
-                path: "./src/payload/fields/YouTubeUrlField.tsx",
-              },
-            },
-            placeholder:
-              "https://www.youtube.com/watch?v=... or https://vimeo.com/...",
-            description: "Paste a YouTube or Vimeo video link.",
-            condition: (_data, siblingData) =>
-              (siblingData as { type?: string } | null)?.type === "Video",
-          },
-          validate: (
-            value: unknown,
-            { siblingData }: { siblingData?: unknown },
-          ) =>
-            (siblingData as { type?: string } | null)?.type !== "Video" ||
-            (typeof value === "string" && isValidVideoUrl(value))
-              ? true
-              : "Enter a valid YouTube or Vimeo link for this Video block.",
-        },
-        {
-          name: "caption",
-          type: "text",
-          label: "Caption (optional)",
-          admin: {
-            placeholder: "Descriptive text shown below the photo or video...",
-            condition: (_data, siblingData) => {
-              const t = (siblingData as { type?: string } | null)?.type;
-              return t === "Photo" || t === "Video";
-            },
-          },
-        },
-      ],
-    },
+    contentBlocksField({
+      description:
+        "Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on the Mission page.",
+      richTextClassName: "gh-mission-body-input",
+    }),
   ],
 };

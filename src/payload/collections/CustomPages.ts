@@ -1,8 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { BlockTypeButtonsField } from "@/payload/fields/BlockTypeButtons";
-import { DividerBlockFields } from "@/payload/fields/DividerImage";
-import { PhotoBlockFramingFields } from "@/payload/fields/ImagePosition";
-import { isValidVideoUrl } from "@/lib/videoEmbed";
+import { contentBlocksField } from "@/payload/fields/ContentBlocks";
 
 /**
  * Custom pages an editor can create and manage without a fixed page limit.
@@ -200,127 +197,10 @@ access: {
         },
       },
     },
-    {
-      // The page body: an ordered list of blocks, each either a Paragraph, a
-      // Heading or a Photo (the same text-block pattern as the Donate page,
-      // extended with a photo block), so content can be added and stacked in
-      // any order. A Photo block is an image from the Media collection
-      // with an optional caption under it.
-      name: "blocks",
-      type: "array",
-      labels: {
-        singular: "Block",
-        plural: "Blocks",
-      },
-      admin: {
-        // Keep every block open so the order is visible at a glance.
-        initCollapsed: false,
-        description:
-          'Add headings, paragraphs and photos in the order they should appear. In a paragraph or heading, newlines render as line breaks. A "Photo" block shows an image from the Media collection.',
-        // Friendly row labels ("1. Heading: Our History", "2. Photo") instead
-        // of Payload's default "Block 01" — see ./CustomPages/BlockRowLabel.tsx.
-        components: {
-          RowLabel: {
-            path: "./src/payload/collections/CustomPages/BlockRowLabel.tsx",
-          },
-        },
-      },
-      fields: [
-        {
-          // The same dropdown the Donate blocks and Stories body use,
-          // extended with the "Photo" choice.
-          ...BlockTypeButtonsField({
-            name: "type",
-            options: [
-              { label: "Heading", value: "Heading" },
-              { label: "Paragraph", value: "Paragraph" },
-              { label: "Photo", value: "Photo" },
-              { label: "Video", value: "Video" },
-              { label: "Divider", value: "Divider" },
-            ],
-            defaultValue: "Paragraph",
-            required: true,
-          }),
-        },
-        ...DividerBlockFields(),
-        {
-          // Headings remain plain text; paragraph copy uses Lexical formatting.
-          name: "text",
-          type: "textarea",
-          label: false,
-          admin: {
-            placeholder: "Heading...",
-            description: "The heading text.",
-            condition: (_data, siblingData) =>
-              (siblingData as { type?: string } | null)?.type === "Heading",
-            components: { Field: { path: "./src/payload/fields/BlockTextInput/Field.tsx" } },
-          },
-        },
-        {
-          name: "content",
-          type: "richText",
-          label: false,
-          admin: {
-            className: "gh-custom-page-paragraph-input",
-            condition: (_data, siblingData) =>
-              (siblingData as { type?: string } | null)?.type === "Paragraph",
-          },
-        },
-        {
-          // The photo — only for Photo blocks. Must be uploaded to the Media
-          // collection first (admin panel -> Media).
-          name: "image",
-          type: "upload",
-          relationTo: "media",
-          admin: {
-            components: {
-              Field: {
-                path: "./src/payload/fields/MediaPickerUploadField.tsx",
-              },
-            },
-            className: "gh-block-photo-input",
-            description: "The photo shown by this block.",
-            condition: (_data, siblingData) =>
-              (siblingData as { type?: string } | null)?.type === "Photo",
-          },
-        },
-        ...PhotoBlockFramingFields(),
-        {
-          name: "videoUrl",
-          type: "text",
-          label: "Video Link",
-          admin: {
-            components: {
-              Field: {
-                path: "./src/payload/fields/YouTubeUrlField.tsx",
-              },
-            },
-            placeholder: "https://www.youtube.com/watch?v=... or https://vimeo.com/...",
-            description: "Paste a YouTube or Vimeo video link shown by this block.",
-            condition: (_data, siblingData) =>
-              (siblingData as { type?: string } | null)?.type === "Video",
-          },
-          validate: (value: unknown, { siblingData }: { siblingData?: unknown }) =>
-            (siblingData as { type?: string } | null)?.type !== "Video" ||
-            (typeof value === "string" && isValidVideoUrl(value))
-              ? true
-              : "Enter a valid YouTube or Vimeo link for this Video block.",
-        },
-        {
-          // Optional caption under the photo or video.
-          name: "caption",
-          type: "text",
-          label: "Caption (optional)",
-          admin: {
-            placeholder: "Descriptive text shown below the photo or video...",
-            description: "Optional descriptive text displayed on the webpage below the photo or video.",
-            condition: (_data, siblingData) => {
-              const type = (siblingData as { type?: string } | null)?.type;
-              return type === "Photo" || type === "Video";
-            },
-          },
-        },
-      ],
-    },
+    contentBlocksField({
+      description:
+        "Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on this page.",
+      richTextClassName: "gh-custom-page-paragraph-input",
+    }),
   ],
 };

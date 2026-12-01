@@ -1,18 +1,13 @@
 import type { CollectionConfig, PayloadRequest } from "payload";
 import { storySlug } from "@/lib/storySlug";
-import {
-  ImagePositionField,
-  PhotoBlockFramingFields,
-} from "@/payload/fields/ImagePosition";
-import { BlockTypeButtonsField } from "@/payload/fields/BlockTypeButtons";
-import { DividerBlockFields } from "@/payload/fields/DividerImage";
+import { ImagePositionField } from "@/payload/fields/ImagePosition";
+import { contentBlocksField } from "@/payload/fields/ContentBlocks";
 import { StatusSelectField } from "@/payload/fields/StatusSelect";
 import { pillars } from "@/content/pillars";
 import {
   createAdminNotification,
   formatActorName,
 } from "@/payload/lib/notifications";
-import { isValidVideoUrl } from "@/lib/videoEmbed";
 
 /**
  * Lives Changed / Stories — the Payload version of `StoryProfile` in
@@ -308,132 +303,18 @@ export const Stories: CollectionConfig = {
         { aspectRatio: "4 / 5", zoomField: "imageZoom" },
       ),
     },
-    {
-      // The story body: an ordered list of Paragraph and Heading blocks. The
-      // site renders headings as subheadings and paragraphs as body text, and
-      // gives the first paragraph the drop cap (see
-      // src/components/StoryProfile.tsx).
+    contentBlocksField({
       name: "body",
-      type: "array",
       label: "Their Story",
-      labels: {
-        singular: "Block",
-        plural: "Story Blocks",
-      },
-      admin: {
-        className: "gh-story-body-field",
-        // Keep every block open so the paragraph/heading order is visible at
-        // a glance.
-        initCollapsed: false,
-        description:
-          "Add headers, paragraphs and photos in the order you would like them to appear. The first paragraph gets the drop cap on the first letter.",
-        // Friendly row labels ("1. Paragraph") instead of Payload's default
-        // "Block 01" — see ./Stories/BodyRowLabel.tsx.
-        components: {
-          RowLabel: {
-            path: "./src/payload/collections/Stories/BodyRowLabel.tsx",
-          },
-        },
-      },
-      fields: [
-        {
-          ...BlockTypeButtonsField({
-            name: "type",
-            options: [
-              { label: "Heading", value: "Heading" },
-              { label: "Paragraph", value: "Paragraph" },
-              { label: "Photo", value: "Photo" },
-              { label: "Video", value: "Video" },
-              { label: "Divider", value: "Divider" },
-            ],
-            defaultValue: "Paragraph",
-            required: true,
-          }),
-        },
-        ...DividerBlockFields(),
-        {
-          name: "text",
-          type: "textarea",
-          label: false,
-          admin: {
-            condition: (_data, siblingData) => (siblingData as { type?: string } | undefined)?.type === "Heading",
-            components: {
-              Field: { path: "./src/payload/fields/BlockTextInput/Field.tsx" },
-            },
-            placeholder: "Heading...",
-          },
-          validate: (value: unknown, { siblingData }: { siblingData?: unknown }) =>
-            (siblingData as { type?: string } | undefined)?.type !== "Heading" ||
-            (typeof value === "string" && value.trim().length > 0)
-              ? true
-              : "Enter text for this Heading block.",
-        },
-        {
-          name: "content",
-          type: "richText",
-          label: false,
-          admin: {
-            className: "gh-story-paragraph-input",
-            condition: (_data, siblingData) => (siblingData as { type?: string } | undefined)?.type === "Paragraph",
-          },
-        },
-        {
-          name: "image",
-          type: "upload",
-          relationTo: "media",
-          label: false,
-          admin: {
-            components: {
-              Field: {
-                path: "./src/payload/fields/MediaPickerUploadField.tsx",
-              },
-            },
-            className: "gh-block-photo-input",
-            condition: (_data, siblingData) => (siblingData as { type?: string } | undefined)?.type === "Photo",
-            description: "Choose the photo shown inline in the story.",
-          },
-          validate: (value: unknown, { siblingData }: { siblingData?: unknown }) =>
-            (siblingData as { type?: string } | undefined)?.type !== "Photo" || value
-              ? true
-              : "Choose a photo for this Photo block.",
-        },
-        ...PhotoBlockFramingFields(),
-        {
-          name: "videoUrl",
-          type: "text",
-          label: false,
-          admin: {
-            components: {
-              Field: {
-                path: "./src/payload/fields/YouTubeUrlField.tsx",
-              },
-            },
-            condition: (_data, siblingData) =>
-              (siblingData as { type?: string } | undefined)?.type === "Video",
-            placeholder: "https://www.youtube.com/watch?v=... or https://vimeo.com/...",
-            description: "Paste a YouTube or Vimeo video link to embed in the story.",
-          },
-          validate: (value: unknown, { siblingData }: { siblingData?: unknown }) =>
-            (siblingData as { type?: string } | undefined)?.type !== "Video" ||
-            (typeof value === "string" && isValidVideoUrl(value))
-              ? true
-              : "Enter a valid YouTube or Vimeo link for this Video block.",
-        },
-        {
-          name: "caption",
-          type: "text",
-          label: "Caption (optional)",
-          admin: {
-            condition: (_data, siblingData) => {
-              const type = (siblingData as { type?: string } | undefined)?.type;
-              return type === "Photo" || type === "Video";
-            },
-            placeholder: "Descriptive text shown below the photo or video...",
-            description: "Optional descriptive text displayed on the webpage below the photo or video.",
-          },
-        },
-      ],
-    },
+      pluralLabel: "Story Blocks",
+      arrayClassName: "gh-story-body-field",
+      description:
+        "Add headings, paragraphs, photos, videos, and divider graphics in the order you would like them to appear.",
+      richTextClassName: "gh-story-paragraph-input",
+      defaultBlockAlign: "center",
+      requireHeadingText: true,
+      requirePhotoImage: true,
+    }),
     {
       name: "showPullQuote",
       type: "checkbox",

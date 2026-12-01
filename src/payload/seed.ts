@@ -101,7 +101,7 @@ export async function seedEvents(payload: Payload): Promise<void> {
         image: imageId,
         blocks: await Promise.all(
           detail.blocks.map(async (block) => {
-            if (block.type === "Photo") {
+            if (block.type === "photo") {
               return {
                 type: "Photo" as const,
                 image: await uploadSeedImage(
@@ -112,17 +112,20 @@ export async function seedEvents(payload: Payload): Promise<void> {
                 caption: block.caption,
               };
             }
-            if (block.type === "Divider") {
+            if (block.type === "divider") {
               return { type: "Divider" as const, dividerAlign: block.align ?? "center" };
             }
-            if (block.type === "Video") {
+            if (block.type === "video") {
               return {
                 type: "Video" as const,
                 videoUrl: block.videoUrl,
                 caption: block.caption,
               };
             }
-            return { type: block.type, text: block.text };
+            return {
+              type: block.type === "heading" ? ("Heading" as const) : ("Paragraph" as const),
+              text: block.text,
+            };
           }),
         ),
         contact: {
@@ -151,7 +154,8 @@ export async function seedMissionPage(payload: Payload): Promise<void> {
     collection: "mission-page",
     data: {
       title: missionPage.missionHeading,
-      body: missionPage.missionStatement,
+      titleAlignment: "center",
+      blocks: [],
     },
   });
 
@@ -596,7 +600,7 @@ export async function seedStories(payload: Payload): Promise<void> {
               };
             }
             return {
-              type: block.type === "h2" ? ("Heading" as const) : ("Paragraph" as const),
+              type: block.type === "heading" ? ("Heading" as const) : ("Paragraph" as const),
               text: block.text,
             };
           }),
@@ -651,7 +655,7 @@ export async function seedDonate(payload: Payload): Promise<void> {
       },
       blocks: await Promise.all(
         d.blocks.map(async (block) => {
-          if (block.type === "Photo") {
+          if (block.type === "photo") {
             return {
               type: "Photo" as const,
               image: await uploadSeedImage(
@@ -662,8 +666,18 @@ export async function seedDonate(payload: Payload): Promise<void> {
               caption: block.caption,
             };
           }
+          if (block.type === "divider") {
+            return { type: "Divider" as const, dividerAlign: block.align ?? "center" };
+          }
+          if (block.type === "video") {
+            return {
+              type: "Video" as const,
+              videoUrl: block.videoUrl,
+              caption: block.caption,
+            };
+          }
           return {
-            type: block.type,
+            type: block.type === "heading" ? ("Heading" as const) : ("Paragraph" as const),
             text: block.text || "",
             linkLabel: block.linkLabel,
             linkHref: block.linkHref,
