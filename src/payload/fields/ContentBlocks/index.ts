@@ -35,9 +35,9 @@ const blockType = (siblingData: unknown): string =>
   (siblingData as { type?: string } | null | undefined)?.type ?? "Paragraph";
 
 /**
- * Standardized Payload array field for Heading / Paragraph / Photo / Video /
- * Divider blocks across all site collections. Every block type shares the same
- * alignment, sizing, framing, drop-cap, and validation controls from one place.
+ * Standardized Payload array field for Heading, Paragraph, Photo, Video,
+ * Divider, Button/CTA, Callout/Quote, Image+Text, and Spacer blocks across
+ * all site collections.
  */
 export function contentBlocksField(
   options: ContentBlocksFieldOptions = {},
@@ -48,7 +48,7 @@ export function contentBlocksField(
     arrayClassName,
     singularLabel = "Block",
     pluralLabel = "Blocks",
-    description = "Add headings, paragraphs, photos, videos, and divider graphics in the order they should appear on the page.",
+    description = "Add headings, paragraphs, photos, videos, callouts, buttons, side-by-side image+text sections, spacers, and dividers in the order they should appear on the page.",
     richTextClassName = "gh-block-paragraph-input",
     defaultBlockAlign = "left",
     defaultPhotoBorder = true,
@@ -66,13 +66,19 @@ export function contentBlocksField(
           { label: "Paragraph", value: "Paragraph" },
           { label: "Photo", value: "Photo" },
           { label: "Video", value: "Video" },
+          { label: "Image + Text", value: "ImageText" },
+          { label: "Callout / Quote", value: "Callout" },
+          { label: "Button / CTA", value: "Button" },
           { label: "Divider", value: "Divider" },
+          { label: "Spacer", value: "Spacer" },
         ],
         defaultValue: "Paragraph",
         required: true,
       }),
     },
     ...DividerBlockFields(),
+
+    // --- Heading ---
     {
       name: "text",
       type: "textarea",
@@ -98,52 +104,8 @@ export function contentBlocksField(
           }
         : {}),
     },
-    {
-      name: "content",
-      type: "richText",
-      label: false,
-      admin: {
-        className: richTextClassName,
-        condition: (_data, siblingData) =>
-          blockType(siblingData) === "Paragraph",
-      },
-    },
-    {
-      name: "dropCap",
-      type: "checkbox",
-      label: "Drop cap first letter",
-      defaultValue: false,
-      admin: {
-        description:
-          "Style the first letter of the first word in this paragraph as a drop cap.",
-        condition: (_data, siblingData) =>
-          blockType(siblingData) === "Paragraph",
-      },
-    },
-    ...(includeLegacyLinks
-      ? ([
-          {
-            name: "linkLabel",
-            type: "text",
-            label: "Link Text (optional)",
-            admin: {
-              hidden: true,
-              condition: (_data, siblingData) =>
-                blockType(siblingData) !== "Photo",
-            },
-          },
-          {
-            name: "linkHref",
-            type: "text",
-            label: "Link URL (optional)",
-            admin: {
-              hidden: true,
-              condition: (_data, siblingData) =>
-                blockType(siblingData) !== "Photo",
-            },
-          },
-        ] satisfies Field[])
-      : []),
+
+    // --- Photo & Image+Text upload + framing ---
     {
       name: "image",
       type: "upload",
@@ -157,7 +119,10 @@ export function contentBlocksField(
         },
         className: "gh-block-photo-input",
         description: "Choose the photo shown by this block.",
-        condition: (_data, siblingData) => blockType(siblingData) === "Photo",
+        condition: (_data, siblingData) => {
+          const t = blockType(siblingData);
+          return t === "Photo" || t === "ImageText";
+        },
       },
       ...(requirePhotoImage
         ? {
@@ -179,9 +144,105 @@ export function contentBlocksField(
       defaultValue: defaultPhotoBorder,
       admin: {
         description: "Draw the signature border frame around this photo.",
-        condition: (_data, siblingData) => blockType(siblingData) === "Photo",
+        condition: (_data, siblingData) => {
+          const t = blockType(siblingData);
+          return t === "Photo" || t === "ImageText";
+        },
       },
     },
+
+    // --- Rich-text body (Paragraph, Callout, Image+Text) ---
+    {
+      name: "content",
+      type: "richText",
+      label: false,
+      admin: {
+        className: richTextClassName,
+        condition: (_data, siblingData) => {
+          const t = blockType(siblingData);
+          return t === "Paragraph" || t === "Callout" || t === "ImageText";
+        },
+      },
+    },
+    {
+      name: "dropCap",
+      type: "checkbox",
+      label: "Drop cap first letter",
+      defaultValue: false,
+      admin: {
+        description:
+          "Style the first letter of the first word in this paragraph as a drop cap.",
+        condition: (_data, siblingData) => {
+          const t = blockType(siblingData);
+          return t === "Paragraph" || t === "ImageText";
+        },
+      },
+    },
+
+    // --- Callout attribution ---
+    {
+      name: "calloutAttribution",
+      type: "text",
+      label: "Attribution (optional)",
+      admin: {
+        placeholder: "e.g. Proverbs 3:5–6 or — Grace House Graduate",
+        description: "Optional author, scripture reference, or source shown under the quote.",
+        condition: (_data, siblingData) => blockType(siblingData) === "Callout",
+      },
+    },
+
+    // --- Button / CTA ---
+    {
+      type: "row",
+      admin: {
+        condition: (_data, siblingData) => blockType(siblingData) === "Button",
+      },
+      fields: [
+        {
+          name: "buttonLabel",
+          type: "text",
+          label: "Button Label",
+          admin: {
+            placeholder: "e.g. Donate Now, Apply Today, Learn More",
+          },
+          validate: (
+            value: unknown,
+            { siblingData }: { siblingData?: unknown },
+          ) =>
+            blockType(siblingData) !== "Button" ||
+            (typeof value === "string" && value.trim().length > 0)
+              ? true
+              : "Enter a label for this Button block.",
+        },
+        {
+          name: "buttonUrl",
+          type: "text",
+          label: "Button Link URL",
+          admin: {
+            placeholder: "/support, https://..., tel:..., or mailto:...",
+          },
+          validate: (
+            value: unknown,
+            { siblingData }: { siblingData?: unknown },
+          ) =>
+            blockType(siblingData) !== "Button" ||
+            (typeof value === "string" && value.trim().length > 0)
+              ? true
+              : "Enter a destination URL for this Button block.",
+        },
+      ],
+    },
+    {
+      name: "buttonNewTab",
+      type: "checkbox",
+      label: "Open link in a new tab",
+      defaultValue: false,
+      admin: {
+        condition: (_data, siblingData) => blockType(siblingData) === "Button",
+      },
+    },
+
+    // --- Video ---
     {
       name: "videoUrl",
       type: "text",
@@ -214,14 +275,68 @@ export function contentBlocksField(
         placeholder: "Descriptive text shown below the photo or video...",
         condition: (_data, siblingData) => {
           const t = blockType(siblingData);
-          return t === "Photo" || t === "Video";
+          return t === "Photo" || t === "Video" || t === "ImageText";
         },
       },
     },
+
+    // --- Spacer ---
+    {
+      name: "spacerSize",
+      type: "select",
+      label: "Spacer Height",
+      defaultValue: "medium",
+      options: [
+        { label: "Small", value: "small" },
+        { label: "Medium", value: "medium" },
+        { label: "Large", value: "large" },
+      ],
+      admin: {
+        description: "Vertical breathing room added between surrounding blocks.",
+        condition: (_data, siblingData) => blockType(siblingData) === "Spacer",
+        custom: { mode: "spacerSize", defaultValue: "medium" },
+        components: {
+          Field: {
+            path: "./src/payload/fields/ContentBlocks/BlockOptionField.tsx",
+          },
+        },
+      },
+    },
+
+    // --- Legacy hidden link columns (preserved for Donate & Feeding the Streets) ---
+    ...(includeLegacyLinks
+      ? ([
+          {
+            name: "linkLabel",
+            type: "text",
+            label: "Link Text (optional)",
+            admin: {
+              hidden: true,
+              condition: (_data, siblingData) =>
+                blockType(siblingData) !== "Photo",
+            },
+          },
+          {
+            name: "linkHref",
+            type: "text",
+            label: "Link URL (optional)",
+            admin: {
+              hidden: true,
+              condition: (_data, siblingData) =>
+                blockType(siblingData) !== "Photo",
+            },
+          },
+        ] satisfies Field[])
+      : []),
+
+    // --- Layout & Style Options Row ---
     {
       type: "row",
       admin: {
-        condition: (_data, siblingData) => blockType(siblingData) !== "Divider",
+        condition: (_data, siblingData) => {
+          const t = blockType(siblingData);
+          return t !== "Divider" && t !== "Spacer";
+        },
       },
       fields: [
         {
@@ -236,7 +351,32 @@ export function contentBlocksField(
           ],
           admin: {
             description: "Horizontal placement of this block on the page.",
+            condition: (_data, siblingData) => {
+              const t = blockType(siblingData);
+              return t !== "Divider" && t !== "Spacer" && t !== "ImageText";
+            },
             custom: { mode: "blockAlign", defaultValue: defaultBlockAlign },
+            components: {
+              Field: {
+                path: "./src/payload/fields/ContentBlocks/BlockOptionField.tsx",
+              },
+            },
+          },
+        },
+        {
+          name: "imageSide",
+          type: "select",
+          label: "Image Side",
+          defaultValue: "left",
+          options: [
+            { label: "Image Left", value: "left" },
+            { label: "Image Right", value: "right" },
+          ],
+          admin: {
+            description: "Which side the photo sits on (stacks automatically on mobile).",
+            condition: (_data, siblingData) =>
+              blockType(siblingData) === "ImageText",
+            custom: { mode: "imageSide", defaultValue: "left" },
             components: {
               Field: {
                 path: "./src/payload/fields/ContentBlocks/BlockOptionField.tsx",
@@ -256,8 +396,10 @@ export function contentBlocksField(
           ],
           admin: {
             description: "Alignment of sentences inside the paragraph.",
-            condition: (_data, siblingData) =>
-              blockType(siblingData) === "Paragraph",
+            condition: (_data, siblingData) => {
+              const t = blockType(siblingData);
+              return t === "Paragraph" || t === "ImageText";
+            },
             custom: { mode: "textAlign", defaultValue: "left" },
             components: {
               Field: {
@@ -269,7 +411,7 @@ export function contentBlocksField(
         {
           name: "textWidth",
           type: "select",
-          label: "Paragraph Width",
+          label: "Block Width",
           defaultValue: "standard",
           options: [
             { label: "Narrow", value: "narrow" },
@@ -277,9 +419,11 @@ export function contentBlocksField(
             { label: "Wide", value: "wide" },
           ],
           admin: {
-            description: "Width of the text column.",
-            condition: (_data, siblingData) =>
-              blockType(siblingData) === "Paragraph",
+            description: "Width of the text or callout column.",
+            condition: (_data, siblingData) => {
+              const t = blockType(siblingData);
+              return t === "Paragraph" || t === "Callout";
+            },
             custom: { mode: "textWidth", defaultValue: "standard" },
             components: {
               Field: {
@@ -328,6 +472,49 @@ export function contentBlocksField(
               return t === "Photo" || t === "Video";
             },
             custom: { mode: "mediaSize", defaultValue: "large" },
+            components: {
+              Field: {
+                path: "./src/payload/fields/ContentBlocks/BlockOptionField.tsx",
+              },
+            },
+          },
+        },
+        {
+          name: "buttonStyle",
+          type: "select",
+          label: "Button Style",
+          defaultValue: "primary",
+          options: [
+            { label: "Terracotta", value: "primary" },
+            { label: "Gold", value: "secondary" },
+            { label: "Outline", value: "outline" },
+          ],
+          admin: {
+            description: "Color theme of the button.",
+            condition: (_data, siblingData) =>
+              blockType(siblingData) === "Button",
+            custom: { mode: "buttonStyle", defaultValue: "primary" },
+            components: {
+              Field: {
+                path: "./src/payload/fields/ContentBlocks/BlockOptionField.tsx",
+              },
+            },
+          },
+        },
+        {
+          name: "calloutStyle",
+          type: "select",
+          label: "Callout Style",
+          defaultValue: "quote",
+          options: [
+            { label: "Gold Bar Quote", value: "quote" },
+            { label: "Highlight Card", value: "card" },
+          ],
+          admin: {
+            description: "Visual style for this callout or quote.",
+            condition: (_data, siblingData) =>
+              blockType(siblingData) === "Callout",
+            custom: { mode: "calloutStyle", defaultValue: "quote" },
             components: {
               Field: {
                 path: "./src/payload/fields/ContentBlocks/BlockOptionField.tsx",

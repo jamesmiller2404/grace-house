@@ -9,7 +9,11 @@ type OptionMode =
   | "blockAlign"
   | "headingSize"
   | "textWidth"
-  | "mediaSize";
+  | "mediaSize"
+  | "buttonStyle"
+  | "calloutStyle"
+  | "imageSide"
+  | "spacerSize";
 
 type OptionItem = {
   value: string;
@@ -108,6 +112,48 @@ const OPTIONS_BY_MODE: Record<OptionMode, OptionItem[]> = {
     { value: "large", label: "Large", title: "Large width (default)" },
     { value: "full", label: "Full", title: "Full container width" },
   ],
+  buttonStyle: [
+    { value: "primary", label: "Terracotta", title: "Primary terracotta button" },
+    { value: "secondary", label: "Gold", title: "Secondary gold highlight button" },
+    { value: "outline", label: "Outline", title: "Clean bordered outline button" },
+  ],
+  calloutStyle: [
+    { value: "quote", label: "Gold Bar Quote", title: "Editorial pull-quote with gold accent bar" },
+    { value: "card", label: "Highlight Card", title: "Tinted callout card with border" },
+  ],
+  imageSide: [
+    {
+      value: "left",
+      label: "Image Left",
+      title: "Photo on the left, text on the right",
+      icon: (
+        <svg width="16" height="14" viewBox="0 0 20 16" fill="none" aria-hidden="true">
+          <rect x="1" y="2" width="8" height="12" rx="1.5" fill="currentColor" />
+          <rect x="11" y="3" width="8" height="2" rx="1" fill="currentColor" fillOpacity="0.65" />
+          <rect x="11" y="7" width="6" height="2" rx="1" fill="currentColor" fillOpacity="0.65" />
+          <rect x="11" y="11" width="7" height="2" rx="1" fill="currentColor" fillOpacity="0.65" />
+        </svg>
+      ),
+    },
+    {
+      value: "right",
+      label: "Image Right",
+      title: "Text on the left, photo on the right",
+      icon: (
+        <svg width="16" height="14" viewBox="0 0 20 16" fill="none" aria-hidden="true">
+          <rect x="1" y="3" width="8" height="2" rx="1" fill="currentColor" fillOpacity="0.65" />
+          <rect x="1" y="7" width="6" height="2" rx="1" fill="currentColor" fillOpacity="0.65" />
+          <rect x="1" y="11" width="7" height="2" rx="1" fill="currentColor" fillOpacity="0.65" />
+          <rect x="11" y="2" width="8" height="12" rx="1.5" fill="currentColor" />
+        </svg>
+      ),
+    },
+  ],
+  spacerSize: [
+    { value: "small", label: "Small", title: "Small vertical gap (24px)" },
+    { value: "medium", label: "Medium", title: "Medium vertical gap (48px)" },
+    { value: "large", label: "Large", title: "Large vertical gap (80px)" },
+  ],
 };
 
 const DEFAULT_VALUE_BY_MODE: Record<OptionMode, string> = {
@@ -116,6 +162,10 @@ const DEFAULT_VALUE_BY_MODE: Record<OptionMode, string> = {
   headingSize: "medium",
   textWidth: "standard",
   mediaSize: "large",
+  buttonStyle: "primary",
+  calloutStyle: "quote",
+  imageSide: "left",
+  spacerSize: "medium",
 };
 
 const BlockOptionField: SelectFieldClientComponent = ({ field, path }) => {

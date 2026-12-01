@@ -106,7 +106,10 @@ export function PhotoBlockFramingFields(): Field[] {
   const isPhoto = (
     _data: Record<string, unknown>,
     siblingData: Record<string, unknown>,
-  ) => (siblingData as { type?: string } | null)?.type === "Photo";
+  ) => {
+    const t = (siblingData as { type?: string } | null)?.type;
+    return t === "Photo" || t === "ImageText";
+  };
 
   return [
     {

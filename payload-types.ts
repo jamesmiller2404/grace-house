@@ -344,13 +344,24 @@ export interface Event {
    */
   blocks?:
     | {
-        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'Divider';
+        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'ImageText' | 'Callout' | 'Button' | 'Divider' | 'Spacer';
         dividerImagePath?: string | null;
         dividerAlign?: ('left' | 'center' | 'right') | null;
         /**
          * The heading text.
          */
         text?: string | null;
+        /**
+         * Choose the photo shown by this block.
+         */
+        image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
+        /**
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
         content?: {
           root: {
             type: string;
@@ -371,31 +382,35 @@ export interface Event {
          */
         dropCap?: boolean | null;
         /**
-         * Choose the photo shown by this block.
+         * Optional author, scripture reference, or source shown under the quote.
          */
-        image?: (number | null) | Media;
-        imagePositionX?: number | null;
-        imageZoom?: number | null;
-        imagePositionY?: number | null;
-        /**
-         * Draw the signature border frame around this photo.
-         */
-        showBorder?: boolean | null;
+        calloutAttribution?: string | null;
+        buttonLabel?: string | null;
+        buttonUrl?: string | null;
+        buttonNewTab?: boolean | null;
         /**
          * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
         caption?: string | null;
         /**
+         * Vertical breathing room added between surrounding blocks.
+         */
+        spacerSize?: ('small' | 'medium' | 'large') | null;
+        /**
          * Horizontal placement of this block on the page.
          */
         blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Which side the photo sits on (stacks automatically on mobile).
+         */
+        imageSide?: ('left' | 'right') | null;
         /**
          * Alignment of sentences inside the paragraph.
          */
         textAlign?: ('left' | 'justify' | 'right') | null;
         /**
-         * Width of the text column.
+         * Width of the text or callout column.
          */
         textWidth?: ('narrow' | 'standard' | 'wide') | null;
         /**
@@ -406,6 +421,14 @@ export interface Event {
          * Display width of the photo or video.
          */
         mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
+        /**
+         * Color theme of the button.
+         */
+        buttonStyle?: ('primary' | 'secondary' | 'outline') | null;
+        /**
+         * Visual style for this callout or quote.
+         */
+        calloutStyle?: ('quote' | 'card') | null;
         id?: string | null;
       }[]
     | null;
@@ -452,13 +475,24 @@ export interface Story {
    */
   body?:
     | {
-        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'Divider';
+        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'ImageText' | 'Callout' | 'Button' | 'Divider' | 'Spacer';
         dividerImagePath?: string | null;
         dividerAlign?: ('left' | 'center' | 'right') | null;
         /**
          * The heading text.
          */
         text?: string | null;
+        /**
+         * Choose the photo shown by this block.
+         */
+        image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
+        /**
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
         content?: {
           root: {
             type: string;
@@ -479,31 +513,35 @@ export interface Story {
          */
         dropCap?: boolean | null;
         /**
-         * Choose the photo shown by this block.
+         * Optional author, scripture reference, or source shown under the quote.
          */
-        image?: (number | null) | Media;
-        imagePositionX?: number | null;
-        imageZoom?: number | null;
-        imagePositionY?: number | null;
-        /**
-         * Draw the signature border frame around this photo.
-         */
-        showBorder?: boolean | null;
+        calloutAttribution?: string | null;
+        buttonLabel?: string | null;
+        buttonUrl?: string | null;
+        buttonNewTab?: boolean | null;
         /**
          * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
         caption?: string | null;
         /**
+         * Vertical breathing room added between surrounding blocks.
+         */
+        spacerSize?: ('small' | 'medium' | 'large') | null;
+        /**
          * Horizontal placement of this block on the page.
          */
         blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Which side the photo sits on (stacks automatically on mobile).
+         */
+        imageSide?: ('left' | 'right') | null;
         /**
          * Alignment of sentences inside the paragraph.
          */
         textAlign?: ('left' | 'justify' | 'right') | null;
         /**
-         * Width of the text column.
+         * Width of the text or callout column.
          */
         textWidth?: ('narrow' | 'standard' | 'wide') | null;
         /**
@@ -514,6 +552,14 @@ export interface Story {
          * Display width of the photo or video.
          */
         mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
+        /**
+         * Color theme of the button.
+         */
+        buttonStyle?: ('primary' | 'secondary' | 'outline') | null;
+        /**
+         * Visual style for this callout or quote.
+         */
+        calloutStyle?: ('quote' | 'card') | null;
         id?: string | null;
       }[]
     | null;
@@ -624,13 +670,24 @@ export interface FeedingTheStreet {
    */
   blocks?:
     | {
-        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'Divider';
+        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'ImageText' | 'Callout' | 'Button' | 'Divider' | 'Spacer';
         dividerImagePath?: string | null;
         dividerAlign?: ('left' | 'center' | 'right') | null;
         /**
          * The heading text.
          */
         text?: string | null;
+        /**
+         * Choose the photo shown by this block.
+         */
+        image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
+        /**
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
         content?: {
           root: {
             type: string;
@@ -650,34 +707,38 @@ export interface FeedingTheStreet {
          * Style the first letter of the first word in this paragraph as a drop cap.
          */
         dropCap?: boolean | null;
-        linkLabel?: string | null;
-        linkHref?: string | null;
         /**
-         * Choose the photo shown by this block.
+         * Optional author, scripture reference, or source shown under the quote.
          */
-        image?: (number | null) | Media;
-        imagePositionX?: number | null;
-        imageZoom?: number | null;
-        imagePositionY?: number | null;
-        /**
-         * Draw the signature border frame around this photo.
-         */
-        showBorder?: boolean | null;
+        calloutAttribution?: string | null;
+        buttonLabel?: string | null;
+        buttonUrl?: string | null;
+        buttonNewTab?: boolean | null;
         /**
          * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
         caption?: string | null;
         /**
+         * Vertical breathing room added between surrounding blocks.
+         */
+        spacerSize?: ('small' | 'medium' | 'large') | null;
+        linkLabel?: string | null;
+        linkHref?: string | null;
+        /**
          * Horizontal placement of this block on the page.
          */
         blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Which side the photo sits on (stacks automatically on mobile).
+         */
+        imageSide?: ('left' | 'right') | null;
         /**
          * Alignment of sentences inside the paragraph.
          */
         textAlign?: ('left' | 'justify' | 'right') | null;
         /**
-         * Width of the text column.
+         * Width of the text or callout column.
          */
         textWidth?: ('narrow' | 'standard' | 'wide') | null;
         /**
@@ -688,6 +749,14 @@ export interface FeedingTheStreet {
          * Display width of the photo or video.
          */
         mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
+        /**
+         * Color theme of the button.
+         */
+        buttonStyle?: ('primary' | 'secondary' | 'outline') | null;
+        /**
+         * Visual style for this callout or quote.
+         */
+        calloutStyle?: ('quote' | 'card') | null;
         id?: string | null;
       }[]
     | null;
@@ -751,13 +820,24 @@ export interface Intro {
    */
   blocks?:
     | {
-        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'Divider';
+        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'ImageText' | 'Callout' | 'Button' | 'Divider' | 'Spacer';
         dividerImagePath?: string | null;
         dividerAlign?: ('left' | 'center' | 'right') | null;
         /**
          * The heading text.
          */
         text?: string | null;
+        /**
+         * Choose the photo shown by this block.
+         */
+        image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
+        /**
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
         content?: {
           root: {
             type: string;
@@ -778,31 +858,35 @@ export interface Intro {
          */
         dropCap?: boolean | null;
         /**
-         * Choose the photo shown by this block.
+         * Optional author, scripture reference, or source shown under the quote.
          */
-        image?: (number | null) | Media;
-        imagePositionX?: number | null;
-        imageZoom?: number | null;
-        imagePositionY?: number | null;
-        /**
-         * Draw the signature border frame around this photo.
-         */
-        showBorder?: boolean | null;
+        calloutAttribution?: string | null;
+        buttonLabel?: string | null;
+        buttonUrl?: string | null;
+        buttonNewTab?: boolean | null;
         /**
          * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
         caption?: string | null;
         /**
+         * Vertical breathing room added between surrounding blocks.
+         */
+        spacerSize?: ('small' | 'medium' | 'large') | null;
+        /**
          * Horizontal placement of this block on the page.
          */
         blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Which side the photo sits on (stacks automatically on mobile).
+         */
+        imageSide?: ('left' | 'right') | null;
         /**
          * Alignment of sentences inside the paragraph.
          */
         textAlign?: ('left' | 'justify' | 'right') | null;
         /**
-         * Width of the text column.
+         * Width of the text or callout column.
          */
         textWidth?: ('narrow' | 'standard' | 'wide') | null;
         /**
@@ -813,6 +897,14 @@ export interface Intro {
          * Display width of the photo or video.
          */
         mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
+        /**
+         * Color theme of the button.
+         */
+        buttonStyle?: ('primary' | 'secondary' | 'outline') | null;
+        /**
+         * Visual style for this callout or quote.
+         */
+        calloutStyle?: ('quote' | 'card') | null;
         id?: string | null;
       }[]
     | null;
@@ -984,13 +1076,24 @@ export interface MissionPage {
    */
   blocks?:
     | {
-        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'Divider';
+        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'ImageText' | 'Callout' | 'Button' | 'Divider' | 'Spacer';
         dividerImagePath?: string | null;
         dividerAlign?: ('left' | 'center' | 'right') | null;
         /**
          * The heading text.
          */
         text?: string | null;
+        /**
+         * Choose the photo shown by this block.
+         */
+        image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
+        /**
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
         content?: {
           root: {
             type: string;
@@ -1011,31 +1114,35 @@ export interface MissionPage {
          */
         dropCap?: boolean | null;
         /**
-         * Choose the photo shown by this block.
+         * Optional author, scripture reference, or source shown under the quote.
          */
-        image?: (number | null) | Media;
-        imagePositionX?: number | null;
-        imageZoom?: number | null;
-        imagePositionY?: number | null;
-        /**
-         * Draw the signature border frame around this photo.
-         */
-        showBorder?: boolean | null;
+        calloutAttribution?: string | null;
+        buttonLabel?: string | null;
+        buttonUrl?: string | null;
+        buttonNewTab?: boolean | null;
         /**
          * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
         caption?: string | null;
         /**
+         * Vertical breathing room added between surrounding blocks.
+         */
+        spacerSize?: ('small' | 'medium' | 'large') | null;
+        /**
          * Horizontal placement of this block on the page.
          */
         blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Which side the photo sits on (stacks automatically on mobile).
+         */
+        imageSide?: ('left' | 'right') | null;
         /**
          * Alignment of sentences inside the paragraph.
          */
         textAlign?: ('left' | 'justify' | 'right') | null;
         /**
-         * Width of the text column.
+         * Width of the text or callout column.
          */
         textWidth?: ('narrow' | 'standard' | 'wide') | null;
         /**
@@ -1046,6 +1153,14 @@ export interface MissionPage {
          * Display width of the photo or video.
          */
         mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
+        /**
+         * Color theme of the button.
+         */
+        buttonStyle?: ('primary' | 'secondary' | 'outline') | null;
+        /**
+         * Visual style for this callout or quote.
+         */
+        calloutStyle?: ('quote' | 'card') | null;
         id?: string | null;
       }[]
     | null;
@@ -1173,13 +1288,24 @@ export interface Donate {
    */
   blocks?:
     | {
-        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'Divider';
+        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'ImageText' | 'Callout' | 'Button' | 'Divider' | 'Spacer';
         dividerImagePath?: string | null;
         dividerAlign?: ('left' | 'center' | 'right') | null;
         /**
          * The heading text.
          */
         text?: string | null;
+        /**
+         * Choose the photo shown by this block.
+         */
+        image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
+        /**
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
         content?: {
           root: {
             type: string;
@@ -1199,34 +1325,38 @@ export interface Donate {
          * Style the first letter of the first word in this paragraph as a drop cap.
          */
         dropCap?: boolean | null;
-        linkLabel?: string | null;
-        linkHref?: string | null;
         /**
-         * Choose the photo shown by this block.
+         * Optional author, scripture reference, or source shown under the quote.
          */
-        image?: (number | null) | Media;
-        imagePositionX?: number | null;
-        imageZoom?: number | null;
-        imagePositionY?: number | null;
-        /**
-         * Draw the signature border frame around this photo.
-         */
-        showBorder?: boolean | null;
+        calloutAttribution?: string | null;
+        buttonLabel?: string | null;
+        buttonUrl?: string | null;
+        buttonNewTab?: boolean | null;
         /**
          * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
         caption?: string | null;
         /**
+         * Vertical breathing room added between surrounding blocks.
+         */
+        spacerSize?: ('small' | 'medium' | 'large') | null;
+        linkLabel?: string | null;
+        linkHref?: string | null;
+        /**
          * Horizontal placement of this block on the page.
          */
         blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Which side the photo sits on (stacks automatically on mobile).
+         */
+        imageSide?: ('left' | 'right') | null;
         /**
          * Alignment of sentences inside the paragraph.
          */
         textAlign?: ('left' | 'justify' | 'right') | null;
         /**
-         * Width of the text column.
+         * Width of the text or callout column.
          */
         textWidth?: ('narrow' | 'standard' | 'wide') | null;
         /**
@@ -1237,6 +1367,14 @@ export interface Donate {
          * Display width of the photo or video.
          */
         mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
+        /**
+         * Color theme of the button.
+         */
+        buttonStyle?: ('primary' | 'secondary' | 'outline') | null;
+        /**
+         * Visual style for this callout or quote.
+         */
+        calloutStyle?: ('quote' | 'card') | null;
         id?: string | null;
       }[]
     | null;
@@ -1319,13 +1457,24 @@ export interface CustomPage {
    */
   blocks?:
     | {
-        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'Divider';
+        type: 'Heading' | 'Paragraph' | 'Photo' | 'Video' | 'ImageText' | 'Callout' | 'Button' | 'Divider' | 'Spacer';
         dividerImagePath?: string | null;
         dividerAlign?: ('left' | 'center' | 'right') | null;
         /**
          * The heading text.
          */
         text?: string | null;
+        /**
+         * Choose the photo shown by this block.
+         */
+        image?: (number | null) | Media;
+        imagePositionX?: number | null;
+        imageZoom?: number | null;
+        imagePositionY?: number | null;
+        /**
+         * Draw the signature border frame around this photo.
+         */
+        showBorder?: boolean | null;
         content?: {
           root: {
             type: string;
@@ -1346,31 +1495,35 @@ export interface CustomPage {
          */
         dropCap?: boolean | null;
         /**
-         * Choose the photo shown by this block.
+         * Optional author, scripture reference, or source shown under the quote.
          */
-        image?: (number | null) | Media;
-        imagePositionX?: number | null;
-        imageZoom?: number | null;
-        imagePositionY?: number | null;
-        /**
-         * Draw the signature border frame around this photo.
-         */
-        showBorder?: boolean | null;
+        calloutAttribution?: string | null;
+        buttonLabel?: string | null;
+        buttonUrl?: string | null;
+        buttonNewTab?: boolean | null;
         /**
          * Paste a YouTube or Vimeo video link.
          */
         videoUrl?: string | null;
         caption?: string | null;
         /**
+         * Vertical breathing room added between surrounding blocks.
+         */
+        spacerSize?: ('small' | 'medium' | 'large') | null;
+        /**
          * Horizontal placement of this block on the page.
          */
         blockAlign?: ('left' | 'center' | 'right') | null;
+        /**
+         * Which side the photo sits on (stacks automatically on mobile).
+         */
+        imageSide?: ('left' | 'right') | null;
         /**
          * Alignment of sentences inside the paragraph.
          */
         textAlign?: ('left' | 'justify' | 'right') | null;
         /**
-         * Width of the text column.
+         * Width of the text or callout column.
          */
         textWidth?: ('narrow' | 'standard' | 'wide') | null;
         /**
@@ -1381,6 +1534,14 @@ export interface CustomPage {
          * Display width of the photo or video.
          */
         mediaSize?: ('small' | 'medium' | 'large' | 'full') | null;
+        /**
+         * Color theme of the button.
+         */
+        buttonStyle?: ('primary' | 'secondary' | 'outline') | null;
+        /**
+         * Visual style for this callout or quote.
+         */
+        calloutStyle?: ('quote' | 'card') | null;
         id?: string | null;
       }[]
     | null;
@@ -1643,20 +1804,28 @@ export interface EventsSelect<T extends boolean = true> {
         dividerImagePath?: T;
         dividerAlign?: T;
         text?: T;
-        content?: T;
-        dropCap?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
         showBorder?: T;
+        content?: T;
+        dropCap?: T;
+        calloutAttribution?: T;
+        buttonLabel?: T;
+        buttonUrl?: T;
+        buttonNewTab?: T;
         videoUrl?: T;
         caption?: T;
+        spacerSize?: T;
         blockAlign?: T;
+        imageSide?: T;
         textAlign?: T;
         textWidth?: T;
         headingSize?: T;
         mediaSize?: T;
+        buttonStyle?: T;
+        calloutStyle?: T;
         id?: T;
       };
   contact?:
@@ -1691,20 +1860,28 @@ export interface StoriesSelect<T extends boolean = true> {
         dividerImagePath?: T;
         dividerAlign?: T;
         text?: T;
-        content?: T;
-        dropCap?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
         showBorder?: T;
+        content?: T;
+        dropCap?: T;
+        calloutAttribution?: T;
+        buttonLabel?: T;
+        buttonUrl?: T;
+        buttonNewTab?: T;
         videoUrl?: T;
         caption?: T;
+        spacerSize?: T;
         blockAlign?: T;
+        imageSide?: T;
         textAlign?: T;
         textWidth?: T;
         headingSize?: T;
         mediaSize?: T;
+        buttonStyle?: T;
+        calloutStyle?: T;
         id?: T;
       };
   showPullQuote?: T;
@@ -1774,22 +1951,30 @@ export interface FeedingTheStreetsSelect<T extends boolean = true> {
         dividerImagePath?: T;
         dividerAlign?: T;
         text?: T;
-        content?: T;
-        dropCap?: T;
-        linkLabel?: T;
-        linkHref?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
         showBorder?: T;
+        content?: T;
+        dropCap?: T;
+        calloutAttribution?: T;
+        buttonLabel?: T;
+        buttonUrl?: T;
+        buttonNewTab?: T;
         videoUrl?: T;
         caption?: T;
+        spacerSize?: T;
+        linkLabel?: T;
+        linkHref?: T;
         blockAlign?: T;
+        imageSide?: T;
         textAlign?: T;
         textWidth?: T;
         headingSize?: T;
         mediaSize?: T;
+        buttonStyle?: T;
+        calloutStyle?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -1857,20 +2042,28 @@ export interface IntroSelect<T extends boolean = true> {
         dividerImagePath?: T;
         dividerAlign?: T;
         text?: T;
-        content?: T;
-        dropCap?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
         showBorder?: T;
+        content?: T;
+        dropCap?: T;
+        calloutAttribution?: T;
+        buttonLabel?: T;
+        buttonUrl?: T;
+        buttonNewTab?: T;
         videoUrl?: T;
         caption?: T;
+        spacerSize?: T;
         blockAlign?: T;
+        imageSide?: T;
         textAlign?: T;
         textWidth?: T;
         headingSize?: T;
         mediaSize?: T;
+        buttonStyle?: T;
+        calloutStyle?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -1930,20 +2123,28 @@ export interface MissionPageSelect<T extends boolean = true> {
         dividerImagePath?: T;
         dividerAlign?: T;
         text?: T;
-        content?: T;
-        dropCap?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
         showBorder?: T;
+        content?: T;
+        dropCap?: T;
+        calloutAttribution?: T;
+        buttonLabel?: T;
+        buttonUrl?: T;
+        buttonNewTab?: T;
         videoUrl?: T;
         caption?: T;
+        spacerSize?: T;
         blockAlign?: T;
+        imageSide?: T;
         textAlign?: T;
         textWidth?: T;
         headingSize?: T;
         mediaSize?: T;
+        buttonStyle?: T;
+        calloutStyle?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -1993,22 +2194,30 @@ export interface DonateSelect<T extends boolean = true> {
         dividerImagePath?: T;
         dividerAlign?: T;
         text?: T;
-        content?: T;
-        dropCap?: T;
-        linkLabel?: T;
-        linkHref?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
         showBorder?: T;
+        content?: T;
+        dropCap?: T;
+        calloutAttribution?: T;
+        buttonLabel?: T;
+        buttonUrl?: T;
+        buttonNewTab?: T;
         videoUrl?: T;
         caption?: T;
+        spacerSize?: T;
+        linkLabel?: T;
+        linkHref?: T;
         blockAlign?: T;
+        imageSide?: T;
         textAlign?: T;
         textWidth?: T;
         headingSize?: T;
         mediaSize?: T;
+        buttonStyle?: T;
+        calloutStyle?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -2051,20 +2260,28 @@ export interface CustomPagesSelect<T extends boolean = true> {
         dividerImagePath?: T;
         dividerAlign?: T;
         text?: T;
-        content?: T;
-        dropCap?: T;
         image?: T;
         imagePositionX?: T;
         imageZoom?: T;
         imagePositionY?: T;
         showBorder?: T;
+        content?: T;
+        dropCap?: T;
+        calloutAttribution?: T;
+        buttonLabel?: T;
+        buttonUrl?: T;
+        buttonNewTab?: T;
         videoUrl?: T;
         caption?: T;
+        spacerSize?: T;
         blockAlign?: T;
+        imageSide?: T;
         textAlign?: T;
         textWidth?: T;
         headingSize?: T;
         mediaSize?: T;
+        buttonStyle?: T;
+        calloutStyle?: T;
         id?: T;
       };
   updatedAt?: T;

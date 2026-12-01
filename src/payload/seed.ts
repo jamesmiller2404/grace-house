@@ -122,9 +122,12 @@ export async function seedEvents(payload: Payload): Promise<void> {
                 caption: block.caption,
               };
             }
+            if (block.type === "heading") {
+              return { type: "Heading" as const, text: block.text };
+            }
             return {
-              type: block.type === "heading" ? ("Heading" as const) : ("Paragraph" as const),
-              text: block.text,
+              type: "Paragraph" as const,
+              text: block.type === "paragraph" ? block.text : "",
             };
           }),
         ),
@@ -241,10 +244,10 @@ export async function seedIntro(payload: Payload): Promise<void> {
         caption: block.caption,
       };
     }
-    if (block.content) {
+    if (block.type === "paragraph" && block.content) {
       return { type: "Paragraph" as const, content: block.content };
     }
-    const text = block.text ?? "";
+    const text = block.type === "paragraph" ? (block.text ?? "") : "";
     return {
       type: "Paragraph" as const,
       content: ({
@@ -599,9 +602,12 @@ export async function seedStories(payload: Payload): Promise<void> {
                 caption: block.caption,
               };
             }
+            if (block.type === "heading") {
+              return { type: "Heading" as const, text: block.text };
+            }
             return {
-              type: block.type === "heading" ? ("Heading" as const) : ("Paragraph" as const),
-              text: block.text,
+              type: "Paragraph" as const,
+              text: block.type === "paragraph" ? block.text : "",
             };
           }),
         ),
@@ -676,11 +682,19 @@ export async function seedDonate(payload: Payload): Promise<void> {
               caption: block.caption,
             };
           }
+          if (block.type === "heading") {
+            return {
+              type: "Heading" as const,
+              text: block.text || "",
+              linkLabel: block.linkLabel,
+              linkHref: block.linkHref,
+            };
+          }
           return {
-            type: block.type === "heading" ? ("Heading" as const) : ("Paragraph" as const),
-            text: block.text || "",
-            linkLabel: block.linkLabel,
-            linkHref: block.linkHref,
+            type: "Paragraph" as const,
+            text: block.type === "paragraph" ? block.text || "" : "",
+            linkLabel: block.type === "paragraph" ? block.linkLabel : undefined,
+            linkHref: block.type === "paragraph" ? block.linkHref : undefined,
           };
         }),
       ),
