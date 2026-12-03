@@ -1910,10 +1910,27 @@ html[data-theme] .global-edit__main-wrapper {
     box-sizing: border-box;
   }
 
-  .doc-controls__controls-wrapper,
+  .doc-controls__controls-wrapper {
+    height: auto !important;
+    min-height: var(--doc-controls-height);
+    padding: 8px var(--gutter-h, 12px) !important;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    max-width: 100%;
+  }
+
   .doc-controls__controls {
     flex-wrap: wrap;
+    overflow: visible !important;
+    padding-left: 0 !important;
+    row-gap: 8px;
+    column-gap: 6px;
     max-width: 100%;
+  }
+
+  .doc-controls__controls::after {
+    display: none !important;
   }
 
   html[data-theme] .collection-edit__main-wrapper,
