@@ -228,7 +228,7 @@ const css = `
   min-width: 0;
   margin: 0;
 }
-.gh-event-edit .field-type.select {
+.gh-event-edit .field-type.select:not(.gh-block-option-field) {
   display: grid;
   grid-template-columns: 105px minmax(0, 1fr);
   align-items: center;
@@ -236,16 +236,16 @@ const css = `
   width: 100%;
   min-width: 0;
 }
-.gh-event-edit .field-type.select > .field-label {
+.gh-event-edit .field-type.select:not(.gh-block-option-field) > .field-label {
   justify-self: start;
   margin: 0;
   white-space: nowrap;
 }
-.gh-event-edit .field-type.select > .field-type__wrap {
+.gh-event-edit .field-type.select:not(.gh-block-option-field) > .field-type__wrap {
   width: 100%;
   min-width: 0;
 }
-.gh-event-edit .field-type.select .rs__control {
+.gh-event-edit .field-type.select:not(.gh-block-option-field) .rs__control {
   width: 100%;
 }
 
@@ -294,7 +294,7 @@ const css = `
    30px parent offset remains in place, so labels do not move again and all
    input right edges remain aligned. Include the custom TimePicker wrapper. */
 .gh-event-edit .gh-event-primary-field > .field-type__wrap,
-.gh-event-edit .field-type.select > .field-type__wrap,
+.gh-event-edit .field-type.select:not(.gh-block-option-field) > .field-type__wrap,
 .gh-event-edit .gh-event-time-row .field-type.text > div:not(.field-description) {
   position: relative;
   left: -30px;
@@ -367,6 +367,23 @@ const css = `
   }
   .gh-event-edit .field-type.row .row__fields > *:last-of-type {
     margin-bottom: 0;
+  }
+}
+/* Mobile: remove the desktop -30px horizontal shifts so Events fields and
+   content blocks stay squarely inside the card frame on narrow viewports. */
+@media (max-width: 768px) {
+  .gh-event-edit .collection-edit__main-wrapper .field-type:not(.field-type .field-type),
+  .gh-event-edit .gh-event-primary-field > .field-type__wrap,
+  .gh-event-edit .field-type.select:not(.gh-block-option-field) > .field-type__wrap,
+  .gh-event-edit .gh-event-time-row .field-type.text > div:not(.field-description),
+  .gh-event-edit .upload__createNewToggler,
+  .gh-event-edit .upload__listToggler {
+    left: 0;
+  }
+  .gh-event-edit .field-type.row:has(#field-status) > .row__fields {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+    width: 100%;
   }
 }
 /* Field helper text */

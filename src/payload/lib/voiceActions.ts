@@ -175,6 +175,46 @@ export function triggerSaveAction(mode: "save" | "draft" | "publish"): ActionRes
   };
 }
 
+export function hasOpenPayloadConfirmationModal(): boolean {
+  const modal = findTopmostVisible(".confirmation-modal");
+  if (!modal) return false;
+  return Boolean(
+    modal.querySelector("#confirm-action") || modal.querySelector("#confirm-cancel"),
+  );
+}
+
+export function triggerPayloadConfirmationModal(
+  decision: "confirm" | "cancel",
+): ActionResult {
+  const modal = findTopmostVisible(".confirmation-modal");
+  if (!modal) {
+    return { ok: false, message: "No confirmation dialog is open." };
+  }
+
+  const selector = decision === "confirm" ? "#confirm-action" : "#confirm-cancel";
+  const btn = modal.querySelector<HTMLElement>(selector);
+  if (!btn || !isVisible(btn) || isDisabled(btn)) {
+    return {
+      ok: false,
+      message:
+        decision === "confirm"
+          ? "Confirm button is not available right now."
+          : "Cancel button is not available right now.",
+    };
+  }
+
+  const label = (btn.textContent || "").replace(/\s+/g, " ").trim();
+  btn.click();
+  return {
+    ok: true,
+    message: label
+      ? `Selected "${label}".`
+      : decision === "confirm"
+        ? "Confirmed."
+        : "Canceled.",
+  };
+}
+
 export function triggerDocControlAction(control: "cancel" | "done"): ActionResult {
   // If an overlay modal or drawer is open, "cancel" closes it first.
   if (control === "cancel") {

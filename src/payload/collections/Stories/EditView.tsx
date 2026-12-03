@@ -199,18 +199,18 @@ const css = `
    the control); flip it to a horizontal row here so the label sits to the
    left of the dropdown. These rules are unlayered, so they beat Payload's
    @layer payload-default styles at every breakpoint. */
-.gh-stories-edit .field-type.select {
+.gh-stories-edit .field-type.select:not(.gh-block-option-field) {
   display: flex;
   flex-direction: row;
   align-items: center;
   column-gap: calc(var(--base, 16px) * 0.5);
 }
-.gh-stories-edit .field-type.select > .field-label {
+.gh-stories-edit .field-type.select:not(.gh-block-option-field) > .field-label {
   margin-bottom: 0;
   flex-shrink: 0;
   white-space: nowrap;
 }
-.gh-stories-edit .field-type.select > .field-type__wrap {
+.gh-stories-edit .field-type.select:not(.gh-block-option-field) > .field-type__wrap {
   flex: 1 1 auto;
   min-width: 0;
 }

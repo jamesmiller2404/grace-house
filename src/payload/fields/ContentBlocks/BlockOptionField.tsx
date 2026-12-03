@@ -188,29 +188,12 @@ const BlockOptionField: SelectFieldClientComponent = ({ field, path }) => {
       : undefined;
 
   return (
-    <div
-      className="field-type select gh-block-option-field"
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-      }}
-    >
+    <div className="field-type select gh-block-option-field">
       <FieldLabel label={field.label || ""} path={path} />
       <div
         role="radiogroup"
         aria-label={typeof field.label === "string" ? field.label : mode}
-        style={{
-          display: "inline-flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: "4px",
-          padding: "3px",
-          borderRadius: "8px",
-          border: "1px solid var(--gh-border-subtle, #312a3d)",
-          background: "var(--theme-elevation-0, #100d14)",
-          width: "fit-content",
-        }}
+        className="gh-block-option-field__group"
       >
         {options.map((opt) => {
           const active = current === opt.value;
@@ -222,26 +205,7 @@ const BlockOptionField: SelectFieldClientComponent = ({ field, path }) => {
               aria-checked={active}
               title={opt.title}
               onClick={() => setValue(opt.value)}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                padding: "5px 10px",
-                borderRadius: "5px",
-                fontSize: "0.82rem",
-                fontWeight: active ? 700 : 500,
-                border: active
-                  ? "1px solid var(--gh-accent, #c9a45c)"
-                  : "1px solid transparent",
-                background: active
-                  ? "var(--gh-accent, #c9a45c)"
-                  : "transparent",
-                color: active
-                  ? "var(--gh-accent-ink, #141118)"
-                  : "var(--gh-text-primary, #f6f3eb)",
-                cursor: "pointer",
-                transition: "all 140ms ease",
-              }}
+              className={`gh-block-option-field__btn${active ? " is-active" : ""}`}
             >
               {opt.icon}
               <span>{opt.label}</span>
@@ -250,10 +214,7 @@ const BlockOptionField: SelectFieldClientComponent = ({ field, path }) => {
         })}
       </div>
       {description && (
-        <div
-          className="field-description"
-          style={{ marginTop: "6px", fontSize: "0.78rem" }}
-        >
+        <div className="field-description gh-block-option-field__desc">
           {description}
         </div>
       )}

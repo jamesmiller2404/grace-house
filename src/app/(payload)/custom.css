@@ -339,15 +339,16 @@ html {
 
 
 /* ============================================================================
-   Grace House content-block editor controls (Heading / Paragraph / Photo)
-   Shared by Stories, Events, Donate, Custom Pages and Feeding the Streets.
+   Grace House content-block editor controls (9 block types + option controls)
+   Shared by Stories, Events, Donate, Custom Pages, Intro, Mission, Get Help Now,
+   and Feeding the Streets.
    ============================================================================ */
 
 .gh-block-type-field {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px 14px;
   width: 100%;
   margin: 0 0 12px;
   background-color: transparent !important;
@@ -355,7 +356,7 @@ html {
 
 .gh-block-type-field__label {
   color: var(--gh-text-primary, #f6f3eb);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1;
 }
@@ -364,23 +365,27 @@ html {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .gh-block-type-field__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 0;
-  min-height: 32px;
+  min-height: 34px;
   padding: 6px 14px;
-  margin: 4px 2px;
+  margin: 0;
   border: 1px solid var(--gh-border-strong, #4a405c) !important;
   border-radius: 999px !important;
   background: var(--theme-elevation-100, #241f2d) !important;
   color: var(--theme-elevation-900, #f6f3eb) !important;
   box-shadow: none;
   font: inherit;
-  font-size: 0.88em;
+  font-size: 0.88rem;
   font-weight: 500;
   line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 140ms ease;
 }
@@ -407,6 +412,62 @@ html {
 .gh-block-type-field__button:disabled {
   cursor: not-allowed;
   opacity: 0.45;
+}
+
+/* Segmented option controls inside ContentBlocks (Block Alignment, Width, Size, etc.) */
+html[data-theme] .gh-block-option-field {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100%;
+  min-width: 0;
+}
+
+.gh-block-option-field__group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--gh-border-subtle, #312a3d);
+  background: var(--theme-elevation-0, #100d14);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.gh-block-option-field__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gh-text-primary, #f6f3eb);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.gh-block-option-field__btn:hover:not(.is-active) {
+  background: var(--gh-aubergine-soft, rgba(255, 255, 255, 0.06));
+}
+
+.gh-block-option-field__btn.is-active {
+  font-weight: 700;
+  border-color: var(--gh-accent, #c9a45c);
+  background: var(--gh-accent, #c9a45c);
+  color: var(--gh-accent-ink, #141118);
+}
+
+.gh-block-option-field__desc {
+  margin-top: 6px;
+  font-size: 0.78rem;
 }
 
 .gh-block-text-input {
@@ -505,22 +566,73 @@ html {
 
 @media (max-width: 640px) {
   .gh-block-type-field {
-    align-items: flex-start;
+    align-items: stretch;
     flex-direction: column;
-    gap: 10px;
-  }
-
-  .gh-block-type-field__choices {
-    width: 100%;
     gap: 8px;
   }
 
+  .gh-block-type-field__choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
   .gh-block-type-field__button {
+    width: 100%;
     min-height: 44px;
-    flex: 1 1 0;
-    padding: 10px 12px;
-    margin: 4px 1px;
-    font-size: 0.9em;
+    padding: 6px 6px;
+    margin: 0;
+    border-radius: 10px !important;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .gh-block-option-field__group {
+    display: flex;
+    width: 100%;
+  }
+
+  .gh-block-option-field__btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+
+  .array-field__row .collapsible__content {
+    padding: 0.85rem !important;
+  }
+
+  .gh-block-row-label {
+    flex-wrap: nowrap;
+    gap: 6px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .gh-block-row-num,
+  .gh-block-row-type,
+  .gh-block-row-active-tag {
+    flex: 0 0 auto;
+  }
+
+  .gh-block-row-snippet {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .gh-block-type-field__choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 /* Grace House array card & collapsible styling — distinct cards + active focus highlight */
@@ -1773,6 +1885,44 @@ html[data-theme] .global-edit__main-wrapper {
   padding: 28px !important;
 }
 
+@media (max-width: 767px) {
+  /* Prevent mobile edit/create views from widening the layout viewport past
+     100vw (which would push position:fixed bottom-right controls off-screen). */
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  .template-default__wrap,
+  .collection-edit,
+  .global-edit,
+  .collection-edit__main,
+  .global-edit__main,
+  .collection-edit__main-wrapper,
+  .global-edit__main-wrapper,
+  .render-fields,
+  .field-type,
+  .array-field,
+  .array-field__row {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .doc-controls__controls-wrapper,
+  .doc-controls__controls {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  html[data-theme] .collection-edit__main-wrapper,
+  html[data-theme] .global-edit__main-wrapper {
+    border-radius: 12px !important;
+    padding: 16px 12px !important;
+  }
+}
+
 html[data-theme] .collection-edit__main-wrapper .field-label,
 html[data-theme] .global-edit__main-wrapper .field-label {
   color: var(--gh-text-primary, #f6f3eb);
@@ -2203,13 +2353,29 @@ html[data-theme] .gh-voice-header-btn.is-locked:not(.is-listening) {
   box-shadow: 0 0 0 3px var(--gh-accent-soft, rgba(201, 164, 92, 0.2));
 }
 
-.gh-voice-fab-group {
+.gh-voice-dock {
   position: fixed;
-  right: max(18px, env(safe-area-inset-right, 0px));
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  left: max(12px, env(safe-area-inset-left, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   z-index: 9990;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.gh-voice-dock > * {
+  pointer-events: auto;
+}
+
+.gh-voice-fab-group {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
   gap: 8px;
 }
 
@@ -2281,16 +2447,34 @@ html[data-theme] .gh-voice-fab.is-listening {
   }
 }
 
-html[data-theme] .gh-voice-listening-pill,
+/* Compact inline listening / locked pill sitting on the same row as ?, Lock, Mic */
+html[data-theme] .gh-voice-listening-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(300px, calc(100% - 148px));
+  min-height: 38px;
+  padding: 5px 8px 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--gh-danger-border, #6b3434);
+  background: var(--gh-surface-card, #1d1825);
+  color: var(--theme-elevation-950, #f9f6f1);
+  box-shadow: var(--gh-shadow-card, 0 6px 20px rgba(0, 0, 0, 0.42));
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
 html[data-theme] .gh-voice-toast {
   position: fixed;
-  right: max(18px, env(safe-area-inset-right, 0px));
-  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  right: max(14px, env(safe-area-inset-right, 0px));
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px));
   z-index: 9995;
   display: flex;
   align-items: center;
   gap: 10px;
-  max-width: min(380px, calc(100vw - 36px));
+  max-width: min(380px, calc(100vw - 28px));
   padding: 10px 14px;
   border-radius: 12px;
   border: 1px solid var(--gh-border-strong, #4a405c);
@@ -2301,13 +2485,9 @@ html[data-theme] .gh-voice-toast {
   line-height: 1.35;
 }
 
-html[data-theme] .gh-voice-listening-pill {
-  border-color: var(--gh-danger-border, #6b3434);
-}
-
 .gh-voice-pulse-dot {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--gh-danger, #c45645);
   flex: 0 0 auto;
@@ -2326,16 +2506,13 @@ html[data-theme] .gh-voice-listening-pill {
   }
 }
 
-.gh-voice-listening-pill__content {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
 .gh-voice-listening-pill__text {
-  word-break: break-word;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
 }
 
 .gh-voice-pulse-dot.is-paused {
@@ -2345,30 +2522,26 @@ html[data-theme] .gh-voice-listening-pill {
 
 html[data-theme] .gh-voice-listening-pill__resume {
   flex: 0 0 auto;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
   border: 1px solid var(--gh-accent, #c9a45c);
   background: var(--gh-accent, #c9a45c);
   color: var(--gh-accent-ink, #141118);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 html[data-theme] .gh-voice-listening-pill__stop {
   flex: 0 0 auto;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
   border: 1px solid var(--gh-danger-border, #6b3434);
   background: var(--gh-danger-bg, #3a2323);
   color: var(--gh-danger-text, #fecaca);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
-}
-
-html[data-theme] .gh-voice-toast.is-stacked {
-  bottom: calc(148px + env(safe-area-inset-bottom, 0px));
 }
 
 /* Centered destructive block-removal confirmation modal */
@@ -2455,8 +2628,8 @@ html[data-theme] .array-field__row.gh-voice-block-target {
 /* Multi-match entity search picker */
 html[data-theme] .gh-voice-matches {
   position: fixed;
-  right: max(18px, env(safe-area-inset-right, 0px));
-  bottom: calc(148px + env(safe-area-inset-bottom, 0px));
+  right: max(14px, env(safe-area-inset-right, 0px));
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px));
   z-index: 9996;
   width: min(380px, calc(100vw - 36px));
   max-height: min(46dvh, 320px);
@@ -2841,11 +3014,42 @@ html[data-theme] .gh-voice-panel__toggle {
     padding-right: 16px;
   }
 
-  html[data-theme] .gh-voice-listening-pill,
+  .gh-voice-dock {
+    left: max(10px, env(safe-area-inset-left, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: 6px;
+    max-width: calc(100vw - 20px);
+  }
+
+  .gh-voice-fab-group {
+    gap: 6px;
+  }
+
+  html[data-theme] .gh-voice-fab-help,
+  html[data-theme] .gh-voice-fab-lock {
+    width: 36px;
+    height: 36px;
+  }
+
+  html[data-theme] .gh-voice-fab {
+    width: 48px;
+    height: 48px;
+  }
+
+  html[data-theme] .gh-voice-listening-pill {
+    max-width: calc(100% - 138px);
+    min-height: 36px;
+    padding: 4px 7px 4px 10px;
+    gap: 6px;
+    font-size: 0.78rem;
+  }
+
   html[data-theme] .gh-voice-toast,
   html[data-theme] .gh-voice-matches {
     left: 12px;
     right: 12px;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
     width: auto;
     max-width: none;
   }

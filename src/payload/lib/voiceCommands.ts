@@ -422,7 +422,7 @@ export function parseConfirmationResponse(
   if (!normalized) return null;
 
   if (
-    /^(?:yes|yeah|yep|yup|sure|confirm|confirmed|do it|go ahead|delete|delete it|remove|remove it|proceed)$/.test(
+    /^(?:yes|yeah|yep|yup|sure|ok|okay|confirm|confirmed|continue|proceed|do it|go ahead|leave|leave anyway|leave page|leave without saving|discard|discard changes|delete|delete it|remove|remove it)$/.test(
       normalized,
     )
   ) {
@@ -430,7 +430,7 @@ export function parseConfirmationResponse(
   }
 
   if (
-    /^(?:no|nope|nah|cancel|stop|never mind|nevermind|dont|do not|keep|keep it|abort)$/.test(
+    /^(?:no|nope|nah|stay|stay here|stay on page|stay on this page|keep editing|cancel|stop|never mind|nevermind|dont|do not|keep|keep it|abort)$/.test(
       normalized,
     )
   ) {
@@ -574,6 +574,15 @@ export function parseVoiceCommand(rawTranscript: string): VoiceCommand | null {
     /^(?:view|open|show|visit)\s+(?:the\s+)?(?:site|website)$/.test(normalized)
   ) {
     return { type: "navigate", path: "/", label: "Live Site", external: true };
+  }
+
+  // --- Go Home / Return to Dashboard ---
+  if (
+    /^(?:(?:go|return|back|head|take\s+me)\s+(?:to\s+)?(?:the\s+)?(?:home|dashboard|admin\s+home|admin\s+dashboard|main\s+menu))$/.test(
+      normalized,
+    )
+  ) {
+    return { type: "navigate", path: "/", label: "Dashboard" };
   }
 
   // --- Go Back (previous browser page) ---

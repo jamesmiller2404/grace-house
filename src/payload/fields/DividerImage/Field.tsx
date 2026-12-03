@@ -119,9 +119,9 @@ const DividerImageField: TextFieldClientComponent = ({ field, path }) => {
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  width: "26px",
-                  height: "26px",
-                  borderRadius: "5px",
+                  minWidth: "34px",
+                  minHeight: "34px",
+                  borderRadius: "6px",
                   border: active
                     ? "1px solid var(--gh-accent, #c9a45c)"
                     : "1px solid transparent",
@@ -153,7 +153,7 @@ const DividerImageField: TextFieldClientComponent = ({ field, path }) => {
           aria-label="Choose a divider image"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(135px, 1fr))",
             gap: "10px",
           }}
         >

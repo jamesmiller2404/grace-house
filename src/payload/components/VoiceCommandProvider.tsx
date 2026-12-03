@@ -19,6 +19,7 @@ import {
   clearBlockDeleteHighlight,
   executeDeleteBlockRow,
   getCurrentCollectionSlug,
+  hasOpenPayloadConfirmationModal,
   insertDictatedText,
   resolveBlockForDeletion,
   searchEntitiesByName,
@@ -27,6 +28,7 @@ import {
   triggerCreateNewInContextAction,
   triggerDocControlAction,
   triggerNotificationsAction,
+  triggerPayloadConfirmationModal,
   triggerPreviewAction,
   triggerSaveAction,
   type BlockDeleteCandidate,
@@ -484,6 +486,21 @@ export default function VoiceCommandProvider({
         clearPendingDelete();
       }
 
+      // If a Payload system confirmation modal is open (e.g. "Leave without saving?"
+      // or document delete confirmation), let the user answer it by voice.
+      if (hasOpenPayloadConfirmationModal()) {
+        const decision = parseConfirmationResponse(cleaned);
+        if (decision) {
+          const result = triggerPayloadConfirmationModal(decision);
+          showFeedback({
+            tone: result.ok ? "success" : "info",
+            heard: cleaned,
+            text: result.message,
+          });
+          return;
+        }
+      }
+
       const command = parseVoiceCommand(cleaned);
       if (!command) {
         showFeedback(
@@ -588,6 +605,19 @@ export default function VoiceCommandProvider({
             heard: cleaned,
             text: result.message,
           });
+          if (result.ok) {
+            window.setTimeout(() => {
+              if (hasOpenPayloadConfirmationModal()) {
+                showFeedback(
+                  {
+                    tone: "info",
+                    text: 'Say "Yes" / "Leave" to confirm, or "Stay" / "No" to keep editing.',
+                  },
+                  5000,
+                );
+              }
+            }, 140);
+          }
           return;
         }
         case "add-block": {
@@ -1098,8 +1128,7 @@ export default function VoiceCommandProvider({
       if (!(target instanceof Element)) return;
       if (
         target.closest(".gh-voice-header-wrap") ||
-        target.closest(".gh-voice-fab-group") ||
-        target.closest(".gh-voice-listening-pill") ||
+        target.closest(".gh-voice-dock") ||
         panelRef.current?.contains(target)
       ) {
         return;
@@ -1269,54 +1298,10 @@ export default function VoiceCommandProvider({
               </div>
             )}
 
-            {/* Live listening / lock-on status pill */}
-            {showListeningBar && (
-              <div
-                className={`gh-voice-listening-pill${micLocked ? " is-locked" : ""}`}
-                role="status"
-              >
-                <span
-                  className={`gh-voice-pulse-dot${lockPausedForGesture ? " is-paused" : ""}`}
-                  aria-hidden="true"
-                />
-                <div className="gh-voice-listening-pill__content">
-                  <span className="gh-voice-listening-pill__text">
-                    {lockPausedForGesture
-                      ? "Mic lock paused — tap Resume to continue"
-                      : interimTranscript ||
-                        (pendingDelete
-                          ? `Say "Yes" to remove ${pendingDelete.label} or "Cancel"`
-                          : micLocked
-                            ? 'Mic locked on · say a command or "Stop listening"'
-                            : "Listening... say a command")}
-                  </span>
-                </div>
-                {lockPausedForGesture ? (
-                  <button
-                    type="button"
-                    className="gh-voice-listening-pill__resume"
-                    onClick={handleMicTap}
-                  >
-                    Resume
-                  </button>
-                ) : null}
-                <button
-                  type="button"
-                  className="gh-voice-listening-pill__stop"
-                  onClick={() =>
-                    unlockAndStop(false, micLocked ? "Mic unlocked." : undefined)
-                  }
-                  aria-label={micLocked ? "Unlock and stop listening" : "Stop listening"}
-                >
-                  {micLocked ? "Unlock" : "Stop"}
-                </button>
-              </div>
-            )}
-
             {/* Post-command feedback toast */}
             {feedback && !pendingDelete && (
               <div
-                className={`gh-voice-toast gh-voice-toast--${feedback.tone}${showListeningBar ? " is-stacked" : ""}`}
+                className={`gh-voice-toast gh-voice-toast--${feedback.tone}`}
                 role="status"
               >
                 <div className="gh-voice-toast__body">
@@ -1476,59 +1461,104 @@ export default function VoiceCommandProvider({
               </div>
             )}
 
-            {/* Thumb-reachable floating tap-to-talk + lock-on buttons for smartphones */}
-            {fabEnabled && (
-              <div className="gh-voice-fab-group">
-                <button
-                  type="button"
-                  className="gh-voice-fab-help"
-                  onClick={() => setPanelOpen((prev) => !prev)}
-                  aria-label="Open voice command guide"
-                  aria-expanded={panelOpen}
-                  title="Voice commands guide"
-                >
-                  ?
-                </button>
-                <button
-                  type="button"
-                  className={`gh-voice-fab-lock${micLocked ? " is-locked" : ""}`}
-                  onClick={toggleMicLock}
-                  aria-label={
-                    micLocked
-                      ? "Unlock hands-free microphone"
-                      : "Lock microphone on for hands-free commands"
-                  }
-                  aria-pressed={micLocked}
-                  title={
-                    micLocked
-                      ? "Mic locked on — tap to unlock"
-                      : "Lock mic on for hands-free commands"
-                  }
-                >
-                  <LockIcon locked={micLocked} size={16} />
-                </button>
-                <button
-                  type="button"
-                  className={`gh-voice-fab${listening ? " is-listening" : ""}${micLocked ? " is-locked" : ""}`}
-                  onClick={handleMicTap}
-                  aria-label={
-                    listening
-                      ? "Stop voice command"
-                      : lockPausedForGesture
-                        ? "Resume locked voice command"
-                        : "Start voice command"
-                  }
-                  aria-pressed={listening}
-                  title={
-                    listening
-                      ? "Tap to stop listening"
-                      : lockPausedForGesture
-                        ? "Tap to resume hands-free mic"
-                        : "Tap to speak a command"
-                  }
-                >
-                  <MicIcon size={22} />
-                </button>
+            {/* Unified bottom dock: compact inline status pill + ?, Lock, and Mic on one row */}
+            {(fabEnabled || showListeningBar) && (
+              <div className="gh-voice-dock">
+                {showListeningBar && (
+                  <div
+                    className={`gh-voice-listening-pill${micLocked ? " is-locked" : ""}`}
+                    role="status"
+                  >
+                    <span
+                      className={`gh-voice-pulse-dot${lockPausedForGesture ? " is-paused" : ""}`}
+                      aria-hidden="true"
+                    />
+                    <span className="gh-voice-listening-pill__text">
+                      {lockPausedForGesture
+                        ? "Paused"
+                        : interimTranscript ||
+                          (pendingDelete
+                            ? 'Say "Yes" or "Cancel"'
+                            : micLocked
+                              ? "Locked"
+                              : "Listening...")}
+                    </span>
+                    {lockPausedForGesture ? (
+                      <button
+                        type="button"
+                        className="gh-voice-listening-pill__resume"
+                        onClick={handleMicTap}
+                      >
+                        Resume
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      className="gh-voice-listening-pill__stop"
+                      onClick={() =>
+                        unlockAndStop(false, micLocked ? "Mic unlocked." : undefined)
+                      }
+                      aria-label={micLocked ? "Unlock and stop listening" : "Stop listening"}
+                    >
+                      {micLocked ? "Unlock" : "Stop"}
+                    </button>
+                  </div>
+                )}
+
+                {fabEnabled && (
+                  <div className="gh-voice-fab-group">
+                    <button
+                      type="button"
+                      className="gh-voice-fab-help"
+                      onClick={() => setPanelOpen((prev) => !prev)}
+                      aria-label="Open voice command guide"
+                      aria-expanded={panelOpen}
+                      title="Voice commands guide"
+                    >
+                      ?
+                    </button>
+                    <button
+                      type="button"
+                      className={`gh-voice-fab-lock${micLocked ? " is-locked" : ""}`}
+                      onClick={toggleMicLock}
+                      aria-label={
+                        micLocked
+                          ? "Unlock hands-free microphone"
+                          : "Lock microphone on for hands-free commands"
+                      }
+                      aria-pressed={micLocked}
+                      title={
+                        micLocked
+                          ? "Mic locked on — tap to unlock"
+                          : "Lock mic on for hands-free commands"
+                      }
+                    >
+                      <LockIcon locked={micLocked} size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      className={`gh-voice-fab${listening ? " is-listening" : ""}${micLocked ? " is-locked" : ""}`}
+                      onClick={handleMicTap}
+                      aria-label={
+                        listening
+                          ? "Stop voice command"
+                          : lockPausedForGesture
+                            ? "Resume locked voice command"
+                            : "Start voice command"
+                      }
+                      aria-pressed={listening}
+                      title={
+                        listening
+                          ? "Tap to stop listening"
+                          : lockPausedForGesture
+                            ? "Tap to resume hands-free mic"
+                            : "Tap to speak a command"
+                      }
+                    >
+                      <MicIcon size={22} />
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>,
