@@ -174,6 +174,9 @@ export default buildConfig({
     components: {
       actions: [
         {
+          path: "./src/payload/components/VoiceCommandControl.tsx",
+        },
+        {
           path: "./src/payload/components/ThemeToggle.tsx",
         },
         {
@@ -183,6 +186,9 @@ export default buildConfig({
       providers: [
         {
           path: "./src/payload/components/NavClosedOnLoginProvider.tsx",
+        },
+        {
+          path: "./src/payload/components/VoiceCommandProvider.tsx",
         },
       ],
       beforeLogin: [

@@ -112,6 +112,7 @@ import { default as default_42a288946efec5e795c971376ff074e7 } from '../../../..
 import { default as default_d39f46a9eafb259942ecd6a68a351629 } from '../../../../src/payload/components/LogoutButton.tsx'
 import { default as default_f9482e1d1f62b86eb2f14f958402b3b6 } from '../../../../src/payload/components/GraceHouseAdminIcon.tsx'
 import { default as default_66503311d18cbd1c2f53a067abbb8a72 } from '../../../../src/payload/components/GraceHouseAdminLogo.tsx'
+import { default as default_e784fab0936f0c6f03d7033cf3ea57fc } from '../../../../src/payload/components/VoiceCommandControl.tsx'
 import { default as default_a44568bc9ade9275e399a5c83b1aacb6 } from '../../../../src/payload/components/ThemeToggle.tsx'
 import { default as default_7fd216f408baafbddf5675b0bf43d76d } from '../../../../src/payload/components/NotificationBell.tsx'
 import { default as default_49b8dc6111fde1914ac88e7ac816bfa4 } from '../../../../src/payload/components/DashboardLogoutButton.tsx'
@@ -120,6 +121,8 @@ import { default as default_affbcb01d7c37135bda62799520840e5 } from '../../../..
 import { default as default_b3a14a0640f60ac5042c64c794da4b88 } from '../../../../src/payload/components/DashboardWelcomeBanner.tsx'
 import { default as default_2d93c0f1ec8c2928bf72abe31dfe79d2 } from '../../../../src/payload/components/LoginNotice.tsx'
 import { default as default_8bffbe8c340a21ef392942cece6c6d0c } from '../../../../src/payload/components/NavClosedOnLoginProvider.tsx'
+import { default as default_aea8f55f95c64e0d320e797146b181f9 } from '../../../../src/payload/components/VoiceCommandProvider.tsx'
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 import { default as default_93115a163f211dca91015775c3f5f710 } from '../../../../src/payload/components/ForgotPasswordView.tsx'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -239,6 +242,7 @@ export const importMap = {
   "./src/payload/components/LogoutButton.tsx#default": default_d39f46a9eafb259942ecd6a68a351629,
   "./src/payload/components/GraceHouseAdminIcon.tsx#default": default_f9482e1d1f62b86eb2f14f958402b3b6,
   "./src/payload/components/GraceHouseAdminLogo.tsx#default": default_66503311d18cbd1c2f53a067abbb8a72,
+  "./src/payload/components/VoiceCommandControl.tsx#default": default_e784fab0936f0c6f03d7033cf3ea57fc,
   "./src/payload/components/ThemeToggle.tsx#default": default_a44568bc9ade9275e399a5c83b1aacb6,
   "./src/payload/components/NotificationBell.tsx#default": default_7fd216f408baafbddf5675b0bf43d76d,
   "./src/payload/components/DashboardLogoutButton.tsx#default": default_49b8dc6111fde1914ac88e7ac816bfa4,
@@ -247,6 +251,8 @@ export const importMap = {
   "./src/payload/components/DashboardWelcomeBanner.tsx#default": default_b3a14a0640f60ac5042c64c794da4b88,
   "./src/payload/components/LoginNotice.tsx#default": default_2d93c0f1ec8c2928bf72abe31dfe79d2,
   "./src/payload/components/NavClosedOnLoginProvider.tsx#default": default_8bffbe8c340a21ef392942cece6c6d0c,
+  "./src/payload/components/VoiceCommandProvider.tsx#default": default_aea8f55f95c64e0d320e797146b181f9,
+  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
   "./src/payload/components/ForgotPasswordView.tsx#default": default_93115a163f211dca91015775c3f5f710,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

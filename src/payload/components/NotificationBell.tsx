@@ -86,14 +86,26 @@ export default function NotificationBell() {
 
     const onFocus = () => void loadFeed();
     const onCustomRefresh = () => void loadFeed();
+    const onVoiceNotifications = (event: Event) => {
+      const detail = (event as CustomEvent<{ target?: "open" | "close" | "toggle" }>).detail;
+      const target = detail?.target ?? "open";
+      event.preventDefault();
+      setOpen((prev) => {
+        const next = target === "toggle" ? !prev : target === "open";
+        if (next) void loadFeed();
+        return next;
+      });
+    };
     window.addEventListener("focus", onFocus);
     window.addEventListener("gh:notifications-updated", onCustomRefresh);
+    window.addEventListener("gh:voice-notifications", onVoiceNotifications);
 
     return () => {
       window.clearTimeout(initialTimer);
       window.clearInterval(interval);
       window.removeEventListener("focus", onFocus);
       window.removeEventListener("gh:notifications-updated", onCustomRefresh);
+      window.removeEventListener("gh:voice-notifications", onVoiceNotifications);
     };
   }, [user, loadFeed]);
 
